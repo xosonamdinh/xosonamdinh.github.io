@@ -6826,11 +6826,11 @@ H. Nam Trực: 400_449`;
             
             let planFooterSummaryHtml = '';
             if (hasBothPlans) {
-                planFooterSummaryHtml = `📅 Tháng ${thang}/${nam} — KH1: <b>${chiTieuDisp1}</b> (TB: <b>${tbNgayDisp1}</b>) | KH2: <b>${chiTieuDisp2}</b> (TB: <b>${tbNgayDisp2}</b>) (${mt.daysInMonth} ngày)`;
+                planFooterSummaryHtml = `📅 Tháng ${thang}/${nam} — KH1:<br class="mobile-br"> <b>${chiTieuDisp1}</b> (TB: <b>${tbNgayDisp1}</b>) |<br class="mobile-br"> KH2:<br class="mobile-br"> <b>${chiTieuDisp2}</b> (TB: <b>${tbNgayDisp2}</b>) (${mt.daysInMonth} ngày)`;
             } else if (!hasKH1 && hasKH2) {
-                planFooterSummaryHtml = `📅 Tháng ${thang}/${nam} — KH2: <b>${chiTieuDisp2}</b> (${mt.daysInMonth} ngày, TB: <b>${tbNgayDisp2}</b>)`;
+                planFooterSummaryHtml = `📅 Tháng ${thang}/${nam} — KH2:<br class="mobile-br"> <b>${chiTieuDisp2}</b> (${mt.daysInMonth} ngày, TB: <b>${tbNgayDisp2}</b>)`;
             } else if (hasKH1) {
-                planFooterSummaryHtml = `📅 Tháng ${thang}/${nam} — KH1: <b>${chiTieuDisp1}</b> (${mt.daysInMonth} ngày, TB: <b>${tbNgayDisp1}</b>)`;
+                planFooterSummaryHtml = `📅 Tháng ${thang}/${nam} — KH1:<br class="mobile-br"> <b>${chiTieuDisp1}</b> (${mt.daysInMonth} ngày, TB: <b>${tbNgayDisp1}</b>)`;
             } else {
                 planFooterSummaryHtml = `📅 Tháng ${thang}/${nam} — Chưa có kế hoạch (${mt.daysInMonth} ngày)`;
             }
