@@ -842,17 +842,17 @@
             /* Thu nhỏ 2 dòng cuối bảng trên Mobile */
             .daily-summary-footer td.summary-footer-cell {
                 padding: 2.5px 5px !important;
-                font-size: 7.5px !important;
-                line-height: 1.3 !important;
+                font-size: 9px !important;
+                line-height: 1.35 !important;
             }
             .daily-summary-footer .footer-text-main {
-                font-size: 7.5px !important;
-                line-height: 1.3 !important;
+                font-size: 9px !important;
+                line-height: 1.35 !important;
             }
             .daily-summary-footer .footer-text-sub {
                 font-size: 9px !important;
                 margin-top: 1.5px !important;
-                line-height: 1.3 !important;
+                line-height: 1.35 !important;
             }
             .daily-summary-footer .footer-veboc-input {
                 width: 48px !important;
@@ -1221,6 +1221,11 @@
                 background: #ffffff !important;
             }
 
+        }
+    
+        .mobile-br { display: none; }
+        @media (max-width: 768px) {
+            .mobile-br { display: inline; }
         }
     </style>
 </head>
@@ -6578,7 +6583,8 @@ H. Nam Trực: 400_449`;
                 const chiTieu = target.chiTieu;
                 const chiTieu2 = target.chiTieu2 || 0;
                 const veBocKeHoach = target.veBoc;
-                monthlyTotals.set(mkey, { nam, thang, totRev:0, daysWithData:0, daysInMonth, chiTieu, chiTieu2, veBocKeHoach });
+                const veBocTH = target.veBocTH || 0;
+                monthlyTotals.set(mkey, { nam, thang, totRev:0, daysWithData:0, daysInMonth, chiTieu, chiTieu2, veBocKeHoach, veBocTH });
             }
             const mt = monthlyTotals.get(mkey);
             mt.totRev += d.totRev; mt.daysWithData += 1;
@@ -6756,7 +6762,10 @@ H. Nam Trực: 400_449`;
                 });
             }
 
-            const veBocKeHoach = mt.veBocKeHoach || 0;
+            const veBocTH = mt.veBocTH || 0;
+            const isVeBocTH = veBocTH > 0;
+            const veBocKeHoach = isVeBocTH ? veBocTH : (mt.veBocKeHoach || 0);
+            const veBocLabel = isVeBocTH ? 'Vé bóc TH' : 'Vé bóc KH';
             const veBocVND = veBocKeHoach * 1000;
             const mTotRevEffective = mTotRev + veBocVND;
 
@@ -6828,7 +6837,7 @@ H. Nam Trực: 400_449`;
 
             let veBocTextHtml = '';
             if (veBocKeHoach > 0) {
-                veBocTextHtml = `<div class="footer-text-main" style="color:#1d4ed8; font-weight:600;">🎟️ Vé bóc ước tính: <b>${fmtNum(veBocKeHoach)}</b></div>`;
+                veBocTextHtml = `<div class="footer-text-main" style="color:#1d4ed8; font-weight:600;">🎟️ ${veBocLabel}: <b>${fmtNum(veBocKeHoach)}</b></div>`;
             } else {
                 veBocTextHtml = `<div class="footer-text-main" style="color:#64748b; font-weight:500;">🎟️ Chưa tính vé bóc</div>`;
             }
@@ -6845,7 +6854,7 @@ H. Nam Trực: 400_449`;
             </tr>`;
 
             if (mt.chiTieu > 0 || (mt.chiTieu2 || 0) > 0) {
-                const veBocExtraText = veBocKeHoach > 0 ? ` (gồm ${fmtNum(veBocKeHoach)} Vé bóc ước tính)` : '';
+                const veBocExtraText = veBocKeHoach > 0 ? ` (gồm ${fmtNum(veBocKeHoach)} ${veBocLabel})` : '';
                 const lastDayStr = days[days.length - 1];
                 const lastDay = lastDayStr ? new Date(lastDayStr + 'T00:00:00').getDate() : days.length;
                 const remainDays = mt.daysInMonth - lastDay;
@@ -6870,29 +6879,29 @@ H. Nam Trực: 400_449`;
                     if (isMonthlySummary) {
                         if (ev.remain > 0) {
                             return `<div style="padding: 2px 0;">
-                                <div class="footer-text-main" style="color:${mainColor}; font-weight:700;">⚡ [${label}] (Gộp cả tháng): Đã đạt <strong>${fmtK(mTotRevEffective)}${veBocExtraText} / ${fmtNum(ev.targetVal)} (${ev.pctDone}%)</strong></div>
+                                <div class="footer-text-main" style="color:${mainColor}; font-weight:700;">⚡ [${label}] (Gộp cả tháng):<br class="mobile-br"> Đã đạt <strong>${fmtK(mTotRevEffective)}${veBocExtraText} / ${fmtNum(ev.targetVal)} (${ev.pctDone}%)</strong></div>
                                 <div class="footer-text-sub" style="color:${mainColor};">Chưa đạt chỉ tiêu (còn thiếu <strong>${fmtK(ev.remain)}</strong>)</div>
                             </div>`;
                         } else {
                             return `<div style="padding: 2px 0;">
-                                <div class="footer-text-main" style="color:${successColor}; font-weight:700;">✅ [${label}] (Gộp cả tháng): Đã HOÀN THÀNH (${ev.pctDone}%)</div>
+                                <div class="footer-text-main" style="color:${successColor}; font-weight:700;">✅ [${label}] (Gộp cả tháng):<br class="mobile-br"> Đã HOÀN THÀNH (${ev.pctDone}%)</div>
                                 <div class="footer-text-sub" style="color:${successColor};">Vượt <strong>${fmtK(Math.abs(ev.remain))}</strong>${veBocExtraText}</div>
                             </div>`;
                         }
                     } else {
                         if (ev.remain > 0 && remainDays > 0) {
                             return `<div style="padding: 2px 0;">
-                                <div class="footer-text-main" style="color:${mainColor}; font-weight:700;">⚡ [${label}] Tháng ${thang}/${nam}: Đã đạt <strong>${fmtK(mTotRevEffective)}${veBocExtraText} / ${fmtNum(ev.targetVal)} (${ev.pctDone}%)</strong></div>
+                                <div class="footer-text-main" style="color:${mainColor}; font-weight:700;">⚡ [${label}] Tháng ${thang}/${nam}:<br class="mobile-br"> Đã đạt <strong>${fmtK(mTotRevEffective)}${veBocExtraText} / ${fmtNum(ev.targetVal)} (${ev.pctDone}%)</strong></div>
                                 <div class="footer-text-sub" style="color:${mainColor};">Còn thiếu <strong>${fmtK(ev.remain)}</strong> (${remainDays} ngày còn lại, cần TB <strong>${fmtK(ev.needed)}/ngày</strong>)</div>
                             </div>`;
                         } else if (ev.remain > 0 && remainDays <= 0) {
                             return `<div style="padding: 2px 0;">
-                                <div class="footer-text-main" style="color:${mainColor}; font-weight:700;">⚡ [${label}] Tháng ${thang}/${nam}: Đã đạt <strong>${fmtK(mTotRevEffective)}${veBocExtraText} / ${fmtNum(ev.targetVal)} (${ev.pctDone}%)</strong></div>
+                                <div class="footer-text-main" style="color:${mainColor}; font-weight:700;">⚡ [${label}] Tháng ${thang}/${nam}:<br class="mobile-br"> Đã đạt <strong>${fmtK(mTotRevEffective)}${veBocExtraText} / ${fmtNum(ev.targetVal)} (${ev.pctDone}%)</strong></div>
                                 <div class="footer-text-sub" style="color:${mainColor};">Chưa đạt chỉ tiêu (còn thiếu <strong>${fmtK(ev.remain)}</strong>)</div>
                             </div>`;
                         } else {
                             return `<div style="padding: 2px 0;">
-                                <div class="footer-text-main" style="color:${successColor}; font-weight:700;">✅ [${label}] Tháng ${thang}/${nam}: Đã HOÀN THÀNH (${ev.pctDone}%)</div>
+                                <div class="footer-text-main" style="color:${successColor}; font-weight:700;">✅ [${label}] Tháng ${thang}/${nam}:<br class="mobile-br"> Đã HOÀN THÀNH (${ev.pctDone}%)</div>
                                 <div class="footer-text-sub" style="color:${successColor};">Vượt <strong>${fmtK(Math.abs(ev.remain))}</strong>${veBocExtraText}</div>
                             </div>`;
                         }
@@ -6979,14 +6988,46 @@ H. Nam Trực: 400_449`;
                         });
                     }
                     let ytdVeBoc = 0;
+                    const vbThMonths = [], vbKhMonths = [];
+                    let vbThSum = 0, vbKhSum = 0;
                     for (let m = 1; m <= thang; m++) {
-                        ytdVeBoc += (getKeHoachTarget(selectedToName, nam, m).veBoc || 0);
+                        const tM = getKeHoachTarget(selectedToName, nam, m);
+                        if ((tM.veBocTH || 0) > 0) {
+                            ytdVeBoc += tM.veBocTH;
+                            vbThSum += tM.veBocTH;
+                            vbThMonths.push(m);
+                        } else if ((tM.veBoc || 0) > 0) {
+                            ytdVeBoc += tM.veBoc;
+                            vbKhSum += tM.veBoc;
+                            vbKhMonths.push(m);
+                        }
                     }
+                    const fmtMonthRanges = (arr) => {
+                        if (!arr.length) return '';
+                        const ranges = [];
+                        let s = arr[0], p = arr[0];
+                        for (let i = 1; i < arr.length; i++) {
+                            if (arr[i] === p + 1) { p = arr[i]; }
+                            else { ranges.push(s === p ? `T${s}` : `T${s}–T${p}`); s = p = arr[i]; }
+                        }
+                        ranges.push(s === p ? `T${s}` : `T${s}–T${p}`);
+                        return ranges.join(', ');
+                    };
+                    let vbExplainHtml = '';
+                    if (ytdVeBoc > 0) {
+                        const parts = [];
+                        if (vbThMonths.length > 0) parts.push(`Vé bóc TH ${fmtMonthRanges(vbThMonths)} (<b>${fmtNum(vbThSum)}</b>)`);
+                        if (vbKhMonths.length > 0) parts.push(`Vé bóc KH ${fmtMonthRanges(vbKhMonths)} (<b>${fmtNum(vbKhSum)}</b>)`);
+                        const totalPrefix = (vbThMonths.length > 0 && vbKhMonths.length > 0) ? ` (<b>${fmtNum(ytdVeBoc)}</b>)` : '';
+                        vbExplainHtml = `<div class="footer-text-sub" style="color:#475569; margin-top:2px;">🎟️ Đã tính vé bóc đến hết T${thang}${totalPrefix}:<br class="mobile-br"> ${parts.join(' + ')}</div>`;
+                    } else {
+                        vbExplainHtml = `<div class="footer-text-sub" style="color:#64748b; margin-top:2px;">🎟️ Chưa tính vé bóc (T1–T${thang})</div>`;
+                    }
+
                     const ytdRevEffective = ytdRev + ytdVeBoc * 1000;
                     const endOfYear = new Date(nam, 11, 31);
                     const curDt = new Date(cutoffDateStr + 'T00:00:00');
                     const remainDaysYear = Math.max(0, Math.round((endOfYear - curDt) / 86400000));
-                    const veBocYtdNote = ytdVeBoc > 0 ? ` • Gồm ${fmtNum(ytdVeBoc)} vé bóc` : '';
 
                     const renderYtdLine = (yearTargetVal, label, colorHex) => {
                         const targetVND = yearTargetVal * 1000;
@@ -6995,16 +7036,18 @@ H. Nam Trực: 400_449`;
                         if (remain > 0) {
                             const neededPerDay = remainDaysYear > 0 ? remain / remainDaysYear : 0;
                             const daysNote = remainDaysYear > 0
-                                ? ` (${remainDaysYear} ngày, TB <strong>${fmtK(neededPerDay)}/ngày</strong>)`
+                                ? ` (${remainDaysYear} ngày, TB <strong style="color:#dc2626;">${fmtK(neededPerDay)}</strong>/ngày)`
                                 : '';
                             return `<div style="padding:2px 0;">
-                                <div class="footer-text-main" style="color:${colorHex}; font-weight:700;">📈 [${label}] 01/01 → ${cutoffDisp}: <strong>${fmtK(ytdRevEffective)} / ${fmtNum(yearTargetVal)} (${pct}% KH năm)</strong></div>
-                                <div class="footer-text-main" style="color:#dc2626;">Thiếu <strong>${fmtK(remain)}</strong>${daysNote}</div>
+                                <div class="footer-text-main" style="color:${colorHex}; font-weight:700;">📈 [${label}] 01/01 → ${cutoffDisp}:<br><strong>${fmtK(ytdRevEffective)} / ${fmtNum(yearTargetVal)} (${pct}% KH năm)</strong></div>
+                                <div class="footer-text-main" style="color:#0f172a;">Thiếu <strong style="color:#dc2626;">${fmtK(remain)}</strong>${daysNote}</div>
+                                ${vbExplainHtml}
                             </div>`;
                         } else {
                             return `<div style="padding:2px 0;">
-                                <div class="footer-text-main" style="color:#15803d; font-weight:700;">🏆 [${label}] 01/01 → ${cutoffDisp}: <strong>HOÀN THÀNH (${pct}% KH năm)</strong></div>
-                                <div class="footer-text-main" style="color:#15803d;">Vượt <strong>${fmtK(Math.abs(remain))}</strong> (${fmtK(ytdRevEffective)} / ${fmtNum(yearTargetVal)})</div>
+                                <div class="footer-text-main" style="color:#15803d; font-weight:700;">🏆 [${label}] 01/01 → ${cutoffDisp}:<br><strong>HOÀN THÀNH (${pct}% KH năm)</strong></div>
+                                <div class="footer-text-main" style="color:#0f172a;">Vượt <strong style="color:#15803d;">${fmtK(Math.abs(remain))}</strong> (${fmtK(ytdRevEffective)} / ${fmtNum(yearTargetVal)})</div>
+                                ${vbExplainHtml}
                             </div>`;
                         }
                     };
@@ -7085,14 +7128,14 @@ H. Nam Trực: 400_449`;
 
     // ==================== KẾ HOẠCH — TẢI TỪ FIREBASE ====================
     function getKeHoachTarget(tenTo, nam, thang) {
-        if (!kehoachData) return { chiTieu: 0, chiTieu2: 0, veBoc: 0 };
+        if (!kehoachData) return { chiTieu: 0, chiTieu2: 0, veBoc: 0, veBocTH: 0 };
         // Độc lập 100%: Mỗi đơn vị / tổ / 'Tất Cả' chỉ lấy duy nhất kế hoạch được nhập riêng cho chính nó
         const targetKey = (tenTo === 'all' || !tenTo) ? 'Tất Cả' : tenTo;
         const key = `${targetKey}|${nam}|${thang}`;
         const item = kehoachData[key];
-        if (!item) return { chiTieu: 0, chiTieu2: 0, veBoc: 0 };
-        if (typeof item === 'number') return { chiTieu: item, chiTieu2: 0, veBoc: 0 };
-        return { chiTieu: item.chiTieu || 0, chiTieu2: item.chiTieu2 || 0, veBoc: item.veBoc || 0 };
+        if (!item) return { chiTieu: 0, chiTieu2: 0, veBoc: 0, veBocTH: 0 };
+        if (typeof item === 'number') return { chiTieu: item, chiTieu2: 0, veBoc: 0, veBocTH: 0 };
+        return { chiTieu: item.chiTieu || 0, chiTieu2: item.chiTieu2 || 0, veBoc: item.veBoc || 0, veBocTH: item.veBocTH || 0 };
     }
     window.getKeHoachTarget = getKeHoachTarget;
 
@@ -7133,7 +7176,8 @@ H. Nam Trực: 400_449`;
                 kehoachData[key] = {
                     chiTieu: parseFloat(item.chi_tieu) || 0,
                     chiTieu2: parseFloat(item.chi_tieu_2) || 0,
-                    veBoc: parseFloat(item.ve_boc) || 0
+                    veBoc: parseFloat(item.ve_boc) || 0,
+                    veBocTH: parseFloat(item.ve_boc_th) || 0
                 };
             });
             populateKeHoachYears();
@@ -7257,11 +7301,13 @@ H. Nam Trực: 400_449`;
             const target = getKeHoachTarget(tenTo, nam, thang);
             const valCT1 = target.chiTieu > 0 ? target.chiTieu.toLocaleString('vi-VN') : '';
             const valCT2 = target.chiTieu2 > 0 ? target.chiTieu2.toLocaleString('vi-VN') : '';
-            const valVB  = target.veBoc > 0 ? target.veBoc.toLocaleString('vi-VN') : '';
+            const valVB   = target.veBoc > 0 ? target.veBoc.toLocaleString('vi-VN') : '';
+            const valVBTH = target.veBocTH > 0 ? target.veBocTH.toLocaleString('vi-VN') : '';
 
-            const nextFromCT1 = `kh2_${thang}`;
-            const nextFromCT2 = `kh_vb_${thang}`;
-            const nextFromVB  = thang < 12 ? `kh_${thang + 1}` : 'btnSaveKeHoach';
+            const nextFromCT1  = `kh2_${thang}`;
+            const nextFromCT2  = `kh_vb_${thang}`;
+            const nextFromVB   = `kh_vb_th_${thang}`;
+            const nextFromVBTH = thang < 12 ? `kh_${thang + 1}` : 'btnSaveKeHoach';
 
             return `<div style="display:flex; flex-direction:column; gap:5px; background:#f8fafc; padding:8px 10px; border:1.5px solid #cbd5e1; border-radius:8px;">
                 <div style="font-size:13px; font-weight:700; color:#1e293b; border-bottom:1px solid #e2e8f0; padding-bottom:3px;">${label}</div>
@@ -7292,6 +7338,15 @@ H. Nam Trực: 400_449`;
                         style="padding:5px 7px; border:1.5px solid #cbd5e1; border-radius:6px; font-size:13px; font-weight:600; width:100%; box-sizing:border-box; background:#fff; color:#0f172a;"
                         placeholder="0">
                 </div>
+                <div>
+                    <label style="font-size:11px; font-weight:600; color:#7c3aed;">Vé bóc TH (kđ):</label>
+                    <input type="text" inputmode="numeric" id="kh_vb_th_${thang}"
+                        value="${valVBTH}"
+                        oninput="window.formatInputThousands(this)"
+                        onkeydown="window.handleKeHoachEnter(event, '${nextFromVBTH}')"
+                        style="padding:5px 7px; border:1.5px solid #ddd6fe; border-radius:6px; font-size:13px; font-weight:600; width:100%; box-sizing:border-box; background:#faf5ff; color:#4c1d95;"
+                        placeholder="0">
+                </div>
             </div>`;
         }).join('');
         updateKeHoachYearCompare();
@@ -7309,25 +7364,28 @@ H. Nam Trực: 400_449`;
         };
         const upsertRows = [];
         for (let thang = 0; thang <= 12; thang++) {
-            const inpCT1 = document.getElementById(`kh_${thang}`);
-            const inpCT2 = document.getElementById(`kh2_${thang}`);
-            const inpVB  = document.getElementById(`kh_vb_${thang}`);
-            if (!inpCT1 && !inpCT2 && !inpVB) continue;
+            const inpCT1  = document.getElementById(`kh_${thang}`);
+            const inpCT2  = document.getElementById(`kh2_${thang}`);
+            const inpVB   = document.getElementById(`kh_vb_${thang}`);
+            const inpVBTH = document.getElementById(`kh_vb_th_${thang}`);
+            if (!inpCT1 && !inpCT2 && !inpVB && !inpVBTH) continue;
             
-            const strCT1 = inpCT1 ? inpCT1.value.trim() : '';
-            const strCT2 = inpCT2 ? inpCT2.value.trim() : '';
-            const strVB  = inpVB ? inpVB.value.trim() : '';
-            const target = getKeHoachTarget(tenTo, nam, thang);
+            const strCT1  = inpCT1 ? inpCT1.value.trim() : '';
+            const strCT2  = inpCT2 ? inpCT2.value.trim() : '';
+            const strVB   = inpVB ? inpVB.value.trim() : '';
+            const strVBTH = inpVBTH ? inpVBTH.value.trim() : '';
+            const target  = getKeHoachTarget(tenTo, nam, thang);
             
-            const valCT1 = parseNum(strCT1);
-            const valCT2 = parseNum(strCT2);
-            const valVB  = parseNum(strVB);
+            const valCT1  = parseNum(strCT1);
+            const valCT2  = parseNum(strCT2);
+            const valVB   = parseNum(strVB);
+            const valVBTH = parseNum(strVBTH);
             
-            const hasCurrentVal = (valCT1 > 0 || valCT2 > 0 || valVB > 0);
-            const hadPreviousVal = ((target.chiTieu || 0) > 0 || (target.chiTieu2 || 0) > 0 || (target.veBoc || 0) > 0);
+            const hasCurrentVal = (valCT1 > 0 || valCT2 > 0 || valVB > 0 || valVBTH > 0);
+            const hadPreviousVal = ((target.chiTieu || 0) > 0 || (target.chiTieu2 || 0) > 0 || (target.veBoc || 0) > 0 || (target.veBocTH || 0) > 0);
             
             if (hasCurrentVal || hadPreviousVal) {
-                upsertRows.push({ ten_to: tenTo, nam, thang, chi_tieu: valCT1, chi_tieu_2: valCT2, ve_boc: valVB });
+                upsertRows.push({ ten_to: tenTo, nam, thang, chi_tieu: valCT1, chi_tieu_2: valCT2, ve_boc: valVB, ve_boc_th: valVBTH });
             }
         }
         if (!upsertRows.length) { showNotification('Không có dữ liệu để lưu.', 'error'); return; }
@@ -8323,7 +8381,8 @@ H. Nam Trực: 400_449`;
                         "Tháng": d.thang,
                         "Chỉ tiêu kỳ 1": d.chi_tieu,
                         "Chỉ tiêu kỳ 2": d.chi_tieu_2 || 0,
-                        "Vé bóc": d.ve_boc || 0
+                        "Vé bóc": d.ve_boc || 0,
+                        "Vé bóc TH": d.ve_boc_th || 0
                     }));
                     const wb = XLSX.utils.book_new();
                     const ws = XLSX.utils.json_to_sheet(flatRows);
@@ -8714,7 +8773,8 @@ H. Nam Trực: 400_449`;
                             thang: thang,
                             chi_tieu: parseFloat(row["Chỉ tiêu kỳ 1"] || row["chi_tieu"] || 0),
                             chi_tieu_2: parseFloat(row["Chỉ tiêu kỳ 2"] || row["chi_tieu_2"] || 0),
-                            ve_boc: parseFloat(row["Vé bóc"] || row["ve_boc"] || 0)
+                            ve_boc: parseFloat(row["Vé bóc"] || row["ve_boc"] || 0),
+                            ve_boc_th: parseFloat(row["Vé bóc TH"] || row["ve_boc_th"] || 0)
                         }, { merge: true });
                         countKH++;
                     }
