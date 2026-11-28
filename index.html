@@ -6237,7 +6237,7 @@ H. Nam Trực: 400_449`;
             DOM.dailySummaryContainer.innerHTML = '<p style="padding:20px; color:#64748b; text-align:center;">Không có đại lý nào có số liệu XSKT phù hợp với bộ lọc hiện tại.</p>';
             const titleTo = regVal !== 'all' ? `: ${regVal}` : '';
             if (DOM.dailySummaryTitle) DOM.dailySummaryTitle.textContent = 'Tổng Hợp Theo Ngày — Chỉ XSKT (0 đại lý)' + titleTo;
-            if (DOM.dailySummarySubtitle) DOM.dailySummarySubtitle.textContent = dateRangeText;
+            if (DOM.dailySummarySubtitle) DOM.dailySummarySubtitle.textContent = (typeof getFormattedDateRange === 'function' ? getFormattedDateRange(sortedDays) : dateRangeText);
             return;
         }
 
