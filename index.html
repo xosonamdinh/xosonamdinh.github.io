@@ -1223,9 +1223,11 @@
 
         }
     
-        .mobile-br { display: none; }
+        .mobile-br { display: inline; }
+        .desktop-sep { display: none; }
         @media (max-width: 768px) {
             .mobile-br { display: inline; }
+            .desktop-sep { display: none; }
         }
     </style>
 </head>
@@ -6237,7 +6239,7 @@ H. Nam Trực: 400_449`;
             DOM.dailySummaryContainer.innerHTML = '<p style="padding:20px; color:#64748b; text-align:center;">Không có đại lý nào có số liệu XSKT phù hợp với bộ lọc hiện tại.</p>';
             const titleTo = regVal !== 'all' ? `: ${regVal}` : '';
             if (DOM.dailySummaryTitle) DOM.dailySummaryTitle.textContent = 'Tổng Hợp Theo Ngày — Chỉ XSKT (0 đại lý)' + titleTo;
-            if (DOM.dailySummarySubtitle) DOM.dailySummarySubtitle.textContent = (typeof getFormattedDateRange === 'function' ? getFormattedDateRange(sortedDays) : dateRangeText);
+            if (DOM.dailySummarySubtitle) DOM.dailySummarySubtitle.textContent = (typeof getFormattedDateRange === 'function' ? getFormattedDateRange(globalSelectedDates) : dateRangeText);
             return;
         }
 
@@ -6252,6 +6254,14 @@ H. Nam Trực: 400_449`;
         const sortedDays = Array.from(distinctDates).sort();
 
         // Gom ngày theo tháng
+        const allAvailDaysByIsoMonth = new Map();
+        currentDbData.forEach(r => {
+            if (!r || !r.ngay) return;
+            const mk = r.ngay.substring(0, 7);
+            if (!allAvailDaysByIsoMonth.has(mk)) allAvailDaysByIsoMonth.set(mk, new Set());
+            allAvailDaysByIsoMonth.get(mk).add(r.ngay);
+        });
+
         const daysByMonth = new Map();
         sortedDays.forEach(ngay => {
             const dt = new Date(ngay + 'T00:00:00');
@@ -6322,7 +6332,9 @@ H. Nam Trực: 400_449`;
             const [yStr, mStr] = mkey.split('|');
             const nam = parseInt(yStr, 10), thang = parseInt(mStr, 10);
             const isoMKey = `${nam}-${String(thang).padStart(2,'0')}`;
-            const isMonthlySummary = periodMonths.has(isoMKey) || (days.length === 1);
+            const totalAvailInMonth = allAvailDaysByIsoMonth.has(isoMKey) ? allAvailDaysByIsoMonth.get(isoMKey).size : days.length;
+            const isPartialMonthFilter = (globalSelectedDates.length > 0) && (days.length < totalAvailInMonth);
+            const isMonthlySummary = !isPartialMonthFilter && (periodMonths.has(isoMKey) || (days.length === 1 && totalAvailInMonth === 1));
 
             if (monthIdx > 0) {
                 html += `<tr style="background:#e2e8f0; height:6px;">
@@ -6385,7 +6397,7 @@ H. Nam Trực: 400_449`;
 
         const titleTo = regVal !== 'all' ? `: ${regVal}` : '';
         if (DOM.dailySummaryTitle) DOM.dailySummaryTitle.textContent = `Tổng Hợp Theo Ngày — Chỉ XSKT (${sortedAgents.length} đại lý bán)` + titleTo;
-        if (DOM.dailySummarySubtitle) DOM.dailySummarySubtitle.textContent = dateRangeText;
+        if (DOM.dailySummarySubtitle) DOM.dailySummarySubtitle.textContent = (typeof getFormattedDateRange === 'function' ? getFormattedDateRange(globalSelectedDates) : dateRangeText);
 
         DOM.dailySummaryContainer.innerHTML = html;
     }
@@ -6651,6 +6663,14 @@ H. Nam Trực: 400_449`;
             </thead>
             <tbody>`;
 
+        const allAvailDaysByIsoMonth = new Map();
+        currentDbData.forEach(r => {
+            if (!r || !r.ngay) return;
+            const mk = r.ngay.substring(0, 7);
+            if (!allAvailDaysByIsoMonth.has(mk)) allAvailDaysByIsoMonth.set(mk, new Set());
+            allAvailDaysByIsoMonth.get(mk).add(r.ngay);
+        });
+
         const daysByMonth = new Map();
         sortedDays.forEach(ngay => {
             const dt = new Date(ngay + 'T00:00:00');
@@ -6668,7 +6688,9 @@ H. Nam Trực: 400_449`;
             const chiTieuNgay = mt.daysInMonth > 0 ? (chiTieuThang / mt.daysInMonth) : 0;
             const chiTieuNgayK = Math.round(chiTieuNgay / 1000);
             const isoMKey = `${nam}-${String(thang).padStart(2,'0')}`;
-            const isMonthlySummary = periodMonths.has(isoMKey) || (days.length === 1);
+            const totalAvailInMonth = allAvailDaysByIsoMonth.has(isoMKey) ? allAvailDaysByIsoMonth.get(isoMKey).size : days.length;
+            const isPartialMonthFilter = (globalSelectedDates.length > 0) && (days.length < totalAvailInMonth);
+            const isMonthlySummary = !isPartialMonthFilter && (periodMonths.has(isoMKey) || (days.length === 1 && totalAvailInMonth === 1));
 
             if (monthIdx > 0) {
                 html += `<tr style="background:#e2e8f0; height:8px;">
@@ -6764,13 +6786,15 @@ H. Nam Trực: 400_449`;
 
             const veBocTH = mt.veBocTH || 0;
             const isVeBocTH = veBocTH > 0;
-            const veBocKeHoach = isVeBocTH ? veBocTH : (mt.veBocKeHoach || 0);
+            const veBocKeHoach = isPartialMonthFilter ? 0 : (isVeBocTH ? veBocTH : (mt.veBocKeHoach || 0));
             const veBocLabel = isVeBocTH ? 'Vé bóc TH' : 'Vé bóc KH';
             const veBocVND = veBocKeHoach * 1000;
             const mTotRevEffective = mTotRev + veBocVND;
 
-            const mDiffThangK = Math.round((mTotRevEffective - chiTieuThang) / 1000);
-            const mPct = chiTieuThang > 0 ? (mTotRevEffective / chiTieuThang * 100) : null;
+            const effChiTieu1VND = isPartialMonthFilter ? (chiTieuNgay * days.length) : chiTieuThang;
+            const effChiTieu1K   = Math.round(effChiTieu1VND / 1000);
+            const mDiffThangK = Math.round((mTotRevEffective - effChiTieu1VND) / 1000);
+            const mPct = effChiTieu1VND > 0 ? (mTotRevEffective / effChiTieu1VND * 100) : null;
             const mPctColor = mPct === null ? '' : (mPct >= 100 ? '#86efac' : (mPct >= 80 ? '#fde047' : '#fca5a5'));
             const mPctText = mPct === null ? (mt.chiTieu > 0 ? '—' : 'Chưa có KH') : `${mPct.toFixed(1)}%`;
 
@@ -6779,14 +6803,16 @@ H. Nam Trực: 400_449`;
                 const mDiffBadge = mDiffThangK >= 0
                     ? `<span style="color:#86efac; font-weight:700;">+${fmtNum(mDiffThangK)} (Vượt)</span>`
                     : `<span style="color:#fca5a5; font-weight:700;">${fmtNum(mDiffThangK)} (Thiếu)</span>`;
-                mKhCellHtml = `<div style="font-size:11px; color:#e2e8f0;">KH1: <b>${fmtNum(mt.chiTieu)}</b></div><div style="font-size:11px;">${mDiffBadge}</div>`;
+                mKhCellHtml = `<div style="font-size:11px; color:#e2e8f0;">KH1: <b>${fmtNum(effChiTieu1K)}</b></div><div style="font-size:11px;">${mDiffBadge}</div>`;
             }
 
             let mKhCellHtml2 = '—', mPctText2 = '—', mPctColor2 = '';
             if (hasKH2) {
                 const chiTieuThang2 = (mt.chiTieu2 || 0) * 1000;
-                const mDiffThangK2 = Math.round((mTotRevEffective - chiTieuThang2) / 1000);
-                const mPct2 = chiTieuThang2 > 0 ? (mTotRevEffective / chiTieuThang2 * 100) : null;
+                const effChiTieu2VND = isPartialMonthFilter ? ((mt.daysInMonth > 0 ? chiTieuThang2 / mt.daysInMonth : 0) * days.length) : chiTieuThang2;
+                const effChiTieu2K   = Math.round(effChiTieu2VND / 1000);
+                const mDiffThangK2 = Math.round((mTotRevEffective - effChiTieu2VND) / 1000);
+                const mPct2 = effChiTieu2VND > 0 ? (mTotRevEffective / effChiTieu2VND * 100) : null;
                 mPctColor2 = mPct2 === null ? '' : (mPct2 >= 100 ? '#86efac' : (mPct2 >= 80 ? '#fde047' : '#fca5a5'));
                 mPctText2 = mPct2 === null ? (mt.chiTieu2 > 0 ? '—' : 'Chưa có KH2') : `${mPct2.toFixed(1)}%`;
 
@@ -6794,13 +6820,14 @@ H. Nam Trực: 400_449`;
                     const mDiffBadge2 = mDiffThangK2 >= 0
                         ? `<span style="color:#86efac; font-weight:700;">+${fmtNum(mDiffThangK2)} (Vượt)</span>`
                         : `<span style="color:#fca5a5; font-weight:700;">${fmtNum(mDiffThangK2)} (Thiếu)</span>`;
-                    mKhCellHtml2 = `<div style="font-size:11px; color:#e2e8f0;">KH2: <b>${fmtNum(mt.chiTieu2)}</b></div><div style="font-size:11px;">${mDiffBadge2}</div>`;
+                    mKhCellHtml2 = `<div style="font-size:11px; color:#e2e8f0;">KH2: <b>${fmtNum(effChiTieu2K)}</b></div><div style="font-size:11px;">${mDiffBadge2}</div>`;
                 }
             }
 
             const stickyMonthTd = `position:sticky; left:0; z-index:6; min-width:56px; width:56px; max-width:56px; background-color:#0b592e !important; color:#ffffff !important; box-shadow: 2px 0 4px rgba(0,0,0,0.15);`;
-            html += `<tr style="background:#0b592e; color:#ffffff; font-weight:700;">
-                <td class="col-ngay" style="padding:6px 4px; text-align:center; border:1px solid #166534; white-space:nowrap; ${stickyMonthTd}">Tháng ${thang}</td>
+            const summaryRowLabel = isPartialMonthFilter ? `Tổng (${days.length}N)` : `Tháng ${thang}`;
+            if (!isPartialMonthFilter || days.length > 1) html += `<tr style="background:#0b592e; color:#ffffff; font-weight:700;">
+                <td class="col-ngay" style="padding:6px 4px; text-align:center; border:1px solid #166534; white-space:nowrap; ${stickyMonthTd}">${summaryRowLabel}</td>
                 ${showLotoDB  ? `<td style="padding:6px 6px; text-align:right; border:1px solid #166534; color:#ffffff; white-space:nowrap;">${fmtK(mLotoDB)}</td>` : ''}
                 ${showLotoCap ? `<td style="padding:6px 6px; text-align:right; border:1px solid #166534; color:#ffffff; white-space:nowrap;">${fmtK(mLotoCap)}</td>` : ''}
                 ${showC323    ? `<td style="padding:6px 6px; text-align:right; border:1px solid #166534; color:#ffffff; white-space:nowrap;">${fmtK(mC323)}</td>` : ''}
@@ -6823,14 +6850,28 @@ H. Nam Trực: 400_449`;
             const chiTieuDisp2 = mt.chiTieu2 > 0 ? fmtNum(mt.chiTieu2) : '—';
             const tbNgayDisp1  = mt.chiTieu > 0 ? fmtNum(Math.round(mt.chiTieu / mt.daysInMonth)) + '/ngày' : '—';
             const tbNgayDisp2  = mt.chiTieu2 > 0 ? fmtNum(Math.round(mt.chiTieu2 / mt.daysInMonth)) + '/ngày' : '—';
+
+            if (isPartialMonthFilter) {
+                const tbInfo = hasBothPlans
+                    ? `TB KH1: <b>${tbNgayDisp1}</b> | KH2: <b>${tbNgayDisp2}</b>`
+                    : (hasKH1 ? `Chỉ tiêu TB: <b>${tbNgayDisp1}</b>` : (hasKH2 ? `Chỉ tiêu TB KH2: <b>${tbNgayDisp2}</b>` : 'Chưa có kế hoạch'));
+                html += `<tr class="daily-summary-footer summary-footer-plan" style="background:#dbeafe;">
+                    <td class="summary-footer-cell" colspan="${totalCols}">
+                        <div class="footer-text-main" style="color:#1d4ed8; text-align:left;">
+                            📅 Đang lọc <b>${days.length} ngày</b> (Tháng ${thang}/${nam}) — ${tbInfo} <span style="font-weight:500; color:#475569;">(chưa tính vé bóc tháng; bỏ lọc ngày để xem tổng kết tháng &amp; năm)</span>
+                        </div>
+                    </td>
+                </tr>`;
+                return;
+            }
             
             let planFooterSummaryHtml = '';
             if (hasBothPlans) {
-                planFooterSummaryHtml = `📅 Tháng ${thang}/${nam} — KH1:<br class="mobile-br"> <b>${chiTieuDisp1}</b> (TB: <b>${tbNgayDisp1}</b>) |<br class="mobile-br"> KH2:<br class="mobile-br"> <b>${chiTieuDisp2}</b> (TB: <b>${tbNgayDisp2}</b>) (${mt.daysInMonth} ngày)`;
+                planFooterSummaryHtml = `📅 Tháng ${thang}/${nam} (${mt.daysInMonth} ngày):<br class="mobile-br"> KH1: <b>${chiTieuDisp1}</b> (TB: <b>${tbNgayDisp1}</b>)<span class="desktop-sep"> | </span><br class="mobile-br">KH2: <b>${chiTieuDisp2}</b> (TB: <b>${tbNgayDisp2}</b>)`;
             } else if (!hasKH1 && hasKH2) {
-                planFooterSummaryHtml = `📅 Tháng ${thang}/${nam} — KH2:<br class="mobile-br"> <b>${chiTieuDisp2}</b> (${mt.daysInMonth} ngày, TB: <b>${tbNgayDisp2}</b>)`;
+                planFooterSummaryHtml = `📅 Tháng ${thang}/${nam} (${mt.daysInMonth} ngày):<br class="mobile-br"> KH2: <b>${chiTieuDisp2}</b> (TB: <b>${tbNgayDisp2}</b>)`;
             } else if (hasKH1) {
-                planFooterSummaryHtml = `📅 Tháng ${thang}/${nam} — KH1:<br class="mobile-br"> <b>${chiTieuDisp1}</b> (${mt.daysInMonth} ngày, TB: <b>${tbNgayDisp1}</b>)`;
+                planFooterSummaryHtml = `📅 Tháng ${thang}/${nam} (${mt.daysInMonth} ngày):<br class="mobile-br"> KH1: <b>${chiTieuDisp1}</b> (TB: <b>${tbNgayDisp1}</b>)`;
             } else {
                 planFooterSummaryHtml = `📅 Tháng ${thang}/${nam} — Chưa có kế hoạch (${mt.daysInMonth} ngày)`;
             }
@@ -7072,7 +7113,7 @@ H. Nam Trực: 400_449`;
         const titleTo = regVal !== 'all' ? `: ${regVal}` : '';
         const modeLabel = isExcludeXSKT ? ' (Không XSKT)' : '';
         if (DOM.dailySummaryTitle) DOM.dailySummaryTitle.textContent = 'Tổng Hợp Theo Ngày' + titleTo + modeLabel;
-        if (DOM.dailySummarySubtitle) DOM.dailySummarySubtitle.textContent = dateRangeText;
+        if (DOM.dailySummarySubtitle) DOM.dailySummarySubtitle.textContent = (typeof getFormattedDateRange === 'function' ? getFormattedDateRange(sortedDays) : dateRangeText);
 
         DOM.dailySummaryContainer.innerHTML = html;
     }
