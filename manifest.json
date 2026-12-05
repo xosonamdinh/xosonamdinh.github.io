@@ -1,7 +1,7 @@
 {
-  "name": "Báo Cáo XSKT Nam Định",
-  "short_name": "XSKT Nam Định",
-  "description": "Hệ thống báo cáo doanh số & quản lý đại lý XSKT Nam Định",
+  "name": "Báo Cáo Xổ Số Ý Yên",
+  "short_name": "Xổ Số Ý Yên",
+  "description": "Hệ thống báo cáo doanh số & quản lý đại lý Xổ Số Ý Yên",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
