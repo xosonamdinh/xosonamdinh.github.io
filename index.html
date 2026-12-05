@@ -7,6 +7,12 @@
     <meta http-equiv="Pragma" content="no-cache">
     <meta http-equiv="Expires" content="0">
     <title>Báo cáo - NAM ĐỊNH</title>
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#0a246a">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <link rel="apple-touch-icon" href="icon-192.png">
+
 
     <script src="https://cdn.jsdelivr.net/npm/xlsx-js-style@1.2.0/dist/xlsx.bundle.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
@@ -1333,11 +1339,13 @@
                 <div style="display: flex; flex-direction: column; gap: 8px;">
                     <div style="display: flex; align-items: center; gap: 6px;">
                         <span style="font-size: 13px; font-weight: bold; color: #2c3e50; width: 42px; flex-shrink: 0;">Từ:</span>
-                        <select id="selFromMonthHome" style="flex: 1; font-weight: bold; border: 1px solid var(--border-color); padding: 6px 8px;"></select>
+                        <select id="selFromMonthHome" style="flex: 1; min-width: 0; font-weight: bold; border: 1px solid var(--border-color); padding: 6px 8px;"></select>
+                        <select id="selFromYearHome" style="width: 118px; flex-shrink: 0; font-weight: bold; border: 1px solid var(--border-color); padding: 6px 8px;"></select>
                     </div>
                     <div style="display: flex; align-items: center; gap: 6px;">
                         <span style="font-size: 13px; font-weight: bold; color: #2c3e50; width: 42px; flex-shrink: 0;">Đến:</span>
-                        <select id="selToMonthHome" style="flex: 1; font-weight: bold; border: 1px solid var(--border-color); padding: 6px 8px;"></select>
+                        <select id="selToMonthHome" style="flex: 1; min-width: 0; font-weight: bold; border: 1px solid var(--border-color); padding: 6px 8px;"></select>
+                        <select id="selToYearHome" style="width: 118px; flex-shrink: 0; font-weight: bold; border: 1px solid var(--border-color); padding: 6px 8px;"></select>
                     </div>
                 </div>
 
@@ -1418,11 +1426,13 @@
                     <span class="auth-session-badge" style="display:none; font-size:12px; font-weight:bold; background:#e0f2fe; color:#0369a1; padding:3px 8px; border-radius:4px; border:1px solid #bae6fd; align-items:center; gap:5px;"></span>
                 </div>
 
-                <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+                <div style="display: flex; align-items: center; gap: 6px; flex-wrap: wrap;">
                     <span style="font-size: 12.5px; font-weight: bold; color: #2c3e50;">Từ:</span>
                     <select id="selFromMonthMain" style="padding: 3px 6px; font-size: 12px; font-weight: bold; border-radius: 4px; border: 1.5px solid var(--primary-color); width: auto;"></select>
+                    <select id="selFromYearMain" style="padding: 3px 6px; font-size: 12px; font-weight: bold; border-radius: 4px; border: 1.5px solid var(--primary-color); width: auto;"></select>
                     <span style="font-size: 12.5px; font-weight: bold; color: #2c3e50;">Đến:</span>
                     <select id="selToMonthMain" style="padding: 3px 6px; font-size: 12px; font-weight: bold; border-radius: 4px; border: 1.5px solid var(--primary-color); width: auto;"></select>
+                    <select id="selToYearMain" style="padding: 3px 6px; font-size: 12px; font-weight: bold; border-radius: 4px; border: 1.5px solid var(--primary-color); width: auto;"></select>
                 </div>
             </div>
 
@@ -3060,7 +3070,9 @@
         cbExcludeNumeric_Detailed: document.getElementById('cbExcludeNumeric_Detailed'), cbExcludeXSKT_Detailed: document.getElementById('cbExcludeXSKT_Detailed'),
         cbOnlyXSKT_Detailed: document.getElementById('cbOnlyXSKT_Detailed'),
         selFromMonthHome: document.getElementById('selFromMonthHome'), selToMonthHome: document.getElementById('selToMonthHome'),
+        selFromYearHome: document.getElementById('selFromYearHome'), selToYearHome: document.getElementById('selToYearHome'),
         selFromMonthMain: document.getElementById('selFromMonthMain'), selToMonthMain: document.getElementById('selToMonthMain'),
+        selFromYearMain: document.getElementById('selFromYearMain'), selToYearMain: document.getElementById('selToYearMain'),
         btnFetchDataHome: document.getElementById('btnFetchDataHome'),
         cfgTableSelect: document.getElementById('cfgTableSelect'), cfgEditorList: document.getElementById('cfgEditorList'), cfgEditorTitle: document.getElementById('cfgEditorTitle'),
         btnGoToKeHoach: document.getElementById('btnGoToKeHoach'),
@@ -3445,15 +3457,27 @@ H. Nam Trực: 400_449`;
     }
 
     // ==================== TẢI DỮ LIỆU TỪ FIREBASE ====================
-    async function loadDataFromFirebase(fromMonth, toMonth) {
+    async function loadDataFromFirebase(fromMonth, toMonth, fromYear, toYear) {
         showLoading();
         try {
-            const startMonth = Math.min(parseInt(fromMonth, 10), parseInt(toMonth, 10));
-            const endMonth = Math.max(parseInt(fromMonth, 10), parseInt(toMonth, 10));
+            let y1 = parseInt(fromYear || DOM.selFromYearMain?.value || DOM.selFromYearHome?.value || new Date().getFullYear(), 10);
+            let m1 = parseInt(fromMonth, 10);
+            let y2 = parseInt(toYear || DOM.selToYearMain?.value || DOM.selToYearHome?.value || y1, 10);
+            let m2 = parseInt(toMonth, 10);
+            if (isNaN(y1)) y1 = new Date().getFullYear();
+            if (isNaN(y2)) y2 = y1;
+            if (isNaN(m1)) m1 = new Date().getMonth() + 1;
+            if (isNaN(m2)) m2 = m1;
+            if (y1 > y2 || (y1 === y2 && m1 > m2)) {
+                [y1, y2] = [y2, y1];
+                [m1, m2] = [m2, m1];
+            }
+            const startMonth = m1;
+            const endMonth = m2;
             
-            const startDate = `2026-${String(startMonth).padStart(2, '0')}-01`;
-            const lastDay = new Date(2026, endMonth, 0).getDate();
-            const endDate = `2026-${String(endMonth).padStart(2, '0')}-${String(lastDay).padStart(2, '0')}`;
+            const startDate = `${y1}-${String(m1).padStart(2, '0')}-01`;
+            const lastDay = new Date(y2, m2, 0).getDate();
+            const endDate = `${y2}-${String(m2).padStart(2, '0')}-${String(lastDay).padStart(2, '0')}`;
 
             let snapshot = await db.collection("daily_records")
                 .where("ngay", ">=", startDate)
@@ -3483,17 +3507,25 @@ H. Nam Trực: 400_449`;
                         allDocs.sort((a, b) => String(a.id).localeCompare(String(b.id)));
                         const latestDoc = allDocs[allDocs.length - 1];
                         const latestDateStr = String(latestDoc.data()?.ngay || latestDoc.id || '');
+                        const latestYear = parseInt(latestDateStr.split('-')[0], 10);
                         const latestMonth = parseInt(latestDateStr.split('-')[1], 10);
                         if (!isNaN(latestMonth) && latestMonth >= 1 && latestMonth <= 12) {
                             docsToProcess = allDocs.filter(d => {
                                 const dtStr = String(d.data()?.ngay || d.id || '');
-                                return parseInt(dtStr.split('-')[1], 10) === latestMonth;
+                                const parts = dtStr.split('-');
+                                return parseInt(parts[0], 10) === latestYear && parseInt(parts[1], 10) === latestMonth;
                             });
                             if (DOM.selFromMonthHome) DOM.selFromMonthHome.value = String(latestMonth);
                             if (DOM.selToMonthHome) DOM.selToMonthHome.value = String(latestMonth);
                             if (DOM.selFromMonthMain) DOM.selFromMonthMain.value = String(latestMonth);
                             if (DOM.selToMonthMain) DOM.selToMonthMain.value = String(latestMonth);
-                            autoSwitchedMonthMsg = ` (Tháng ${startMonth} chưa có dữ liệu — Đã tự động chuyển sang Tháng ${latestMonth})`;
+                            if (!isNaN(latestYear)) {
+                                if (DOM.selFromYearHome) DOM.selFromYearHome.value = String(latestYear);
+                                if (DOM.selToYearHome) DOM.selToYearHome.value = String(latestYear);
+                                if (DOM.selFromYearMain) DOM.selFromYearMain.value = String(latestYear);
+                                if (DOM.selToYearMain) DOM.selToYearMain.value = String(latestYear);
+                            }
+                            autoSwitchedMonthMsg = ` (Tháng ${startMonth}/${y1} chưa có dữ liệu — Đã tự động chuyển sang Tháng ${latestMonth}/${latestYear})`;
                         } else {
                             docsToProcess = allDocs;
                         }
@@ -3571,20 +3603,30 @@ H. Nam Trực: 400_449`;
     DOM.btnFetchDataHome.onclick = () => {
         const fromM = DOM.selFromMonthHome.value;
         const toM = DOM.selToMonthHome.value;
+        const fromY = DOM.selFromYearHome ? DOM.selFromYearHome.value : new Date().getFullYear();
+        const toY = DOM.selToYearHome ? DOM.selToYearHome.value : fromY;
         if (DOM.selFromMonthMain) DOM.selFromMonthMain.value = fromM;
         if (DOM.selToMonthMain) DOM.selToMonthMain.value = toM;
-        loadDataFromFirebase(fromM, toM);
+        if (DOM.selFromYearMain) DOM.selFromYearMain.value = fromY;
+        if (DOM.selToYearMain) DOM.selToYearMain.value = toY;
+        loadDataFromFirebase(fromM, toM, fromY, toY);
     };
 
     function handleMainMonthChange() {
         const fromM = DOM.selFromMonthMain.value;
         const toM = DOM.selToMonthMain.value;
+        const fromY = DOM.selFromYearMain ? DOM.selFromYearMain.value : new Date().getFullYear();
+        const toY = DOM.selToYearMain ? DOM.selToYearMain.value : fromY;
         if (DOM.selFromMonthHome) DOM.selFromMonthHome.value = fromM;
         if (DOM.selToMonthHome) DOM.selToMonthHome.value = toM;
-        loadDataFromFirebase(fromM, toM);
+        if (DOM.selFromYearHome) DOM.selFromYearHome.value = fromY;
+        if (DOM.selToYearHome) DOM.selToYearHome.value = toY;
+        loadDataFromFirebase(fromM, toM, fromY, toY);
     }
     DOM.selFromMonthMain.onchange = handleMainMonthChange;
     DOM.selToMonthMain.onchange = handleMainMonthChange;
+    if (DOM.selFromYearMain) DOM.selFromYearMain.onchange = handleMainMonthChange;
+    if (DOM.selToYearMain) DOM.selToYearMain.onchange = handleMainMonthChange;
 
     // ==================== BÓC TÁCH EXCEL THỦ CÔNG ====================
     async function readExcelFileAsync(file) {
@@ -7470,8 +7512,60 @@ H. Nam Trực: 400_449`;
             });
         };
         const curM = new Date().getMonth() + 1;
+        const curY = new Date().getFullYear();
         fill(DOM.selFromMonthHome, curM); fill(DOM.selToMonthHome, curM);
         fill(DOM.selFromMonthMain, curM); fill(DOM.selToMonthMain, curM);
+
+        window.populateDataYearDropdowns = function(yearsArr) {
+            const validYears = Array.from(new Set((yearsArr || []).map(Number).filter(y => !isNaN(y) && y >= 2000 && y <= 2100))).sort((a, b) => a - b);
+            if (validYears.length === 0) validYears.push(curY);
+            const fallbackY = validYears.includes(curY) ? curY : validYears[validYears.length - 1];
+            [DOM.selFromYearHome, DOM.selToYearHome, DOM.selFromYearMain, DOM.selToYearMain].forEach(el => {
+                if (!el) return;
+                const prevVal = parseInt(el.value, 10);
+                const targetVal = validYears.includes(prevVal) ? prevVal : fallbackY;
+                el.innerHTML = '';
+                validYears.forEach(y => {
+                    const opt = document.createElement('option');
+                    opt.value = String(y);
+                    opt.textContent = 'Năm ' + y;
+                    if (y === targetVal) opt.selected = true;
+                    el.appendChild(opt);
+                });
+            });
+        };
+
+        // Khởi tạo tức thì từ cache (nếu có) hoặc năm hiện tại, sau đó đồng bộ đúng các năm có dữ liệu từ Firebase
+        let cachedYears = [curY];
+        try {
+            const rawY = localStorage.getItem('zeng_available_data_years');
+            if (rawY) {
+                const parsedY = JSON.parse(rawY);
+                if (Array.isArray(parsedY) && parsedY.length > 0) cachedYears = parsedY;
+            }
+        } catch(e) {}
+        window.populateDataYearDropdowns(cachedYears);
+
+        window.syncAvailableDataYearsFromFirebase = async function() {
+            try {
+                if (typeof db === 'undefined') return;
+                const snap = await db.collection("daily_records").get();
+                const yearSet = new Set();
+                snap.forEach(doc => {
+                    const dtStr = String(doc.data()?.ngay || doc.id || '');
+                    const y = parseInt(dtStr.split('-')[0], 10);
+                    if (!isNaN(y) && y >= 2000 && y <= 2100) yearSet.add(y);
+                });
+                if (yearSet.size > 0) {
+                    const arr = Array.from(yearSet).sort((a, b) => a - b);
+                    try { localStorage.setItem('zeng_available_data_years', JSON.stringify(arr)); } catch(e) {}
+                    window.populateDataYearDropdowns(arr);
+                }
+            } catch(e) {
+                console.warn('Lỗi tải danh sách năm có dữ liệu:', e);
+            }
+        };
+        window.syncAvailableDataYearsFromFirebase();
     }
 
     // ==================== QUẢN LÝ CẤU HÌNH (TRẢI DÀI, SWIPE, NÚT SỬA) ====================
@@ -13661,6 +13755,14 @@ H. Nam Trực: 400_449`;
     initExtraSalesDateInputs();
     loadSelectedExtraSalesEditor();
 })();
+</script>
+
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js').catch(() => {});
+  });
+}
 </script>
 </body>
 </html>
