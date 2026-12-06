@@ -1235,6 +1235,63 @@
             .mobile-br { display: inline; }
             .desktop-sep { display: none; }
         }
+    
+        .mobile-only-br { display: none; }
+        .summary-date-part { display: inline-flex; align-items: center; gap: 5px; }
+        @media (max-width: 768px) {
+            .mobile-only-br { display: inline; }
+            .summary-nav-btns {
+                display: flex !important;
+                flex-wrap: nowrap !important;
+                width: 100% !important;
+                gap: 4px !important;
+            }
+            .summary-nav-btns .back-btn {
+                flex: 1 1 auto !important;
+                padding: 6px 4px !important;
+                font-size: 11px !important;
+                white-space: nowrap !important;
+                text-align: center !important;
+                justify-content: center !important;
+            }
+            .summary-date-range-bar {
+                width: 100% !important;
+                flex-direction: column !important;
+                align-items: stretch !important;
+                gap: 6px !important;
+            }
+            .summary-date-part {
+                display: flex !important;
+                align-items: center !important;
+                gap: 6px !important;
+                width: 100% !important;
+            }
+            .summary-date-part > span {
+                width: 34px !important;
+                flex-shrink: 0 !important;
+            }
+            .summary-date-part > select {
+                flex: 1 !important;
+                min-width: 0 !important;
+                padding: 4px 6px !important;
+            }
+            .combine-mode-bar {
+                flex-wrap: nowrap !important;
+                gap: 5px !important;
+            }
+            .combine-mode-bar .combine-mode-btn {
+                padding: 4px 7px !important;
+                font-size: 11px !important;
+                white-space: nowrap !important;
+            }
+            .combine-mode-bar #combineModeStatusBadge {
+                font-size: 10.5px !important;
+                padding: 4px 6px !important;
+                white-space: nowrap !important;
+                overflow: hidden !important;
+                text-overflow: ellipsis !important;
+            }
+        }
     </style>
 </head>
 <body>
@@ -1419,26 +1476,30 @@
         <!-- 1. PHÂN HỆ TỔNG HỢP -->
         <div id="summarySection" class="main-section" style="display: none;">
             <div class="nav-header" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;">
-                <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
+                <div class="summary-nav-btns" style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
                     <button class="back-btn" id="btnBackFromSummary">⬅ Quay lại Tra cứu</button>
                     <button class="back-btn" id="btnGoToKeHoach" style="background-color:#0078d4;">📋 Kế hoạch</button>
                     <button type="button" class="back-btn" onclick="openAgentDirectory()" style="background-color:#0b6a38 !important;">📇 DS Đại lý</button>
                     <span class="auth-session-badge" style="display:none; font-size:12px; font-weight:bold; background:#e0f2fe; color:#0369a1; padding:3px 8px; border-radius:4px; border:1px solid #bae6fd; align-items:center; gap:5px;"></span>
                 </div>
 
-                <div style="display: flex; align-items: center; gap: 6px; flex-wrap: wrap;">
-                    <span style="font-size: 12.5px; font-weight: bold; color: #2c3e50;">Từ:</span>
-                    <select id="selFromMonthMain" style="padding: 3px 6px; font-size: 12px; font-weight: bold; border-radius: 4px; border: 1.5px solid var(--primary-color); width: auto;"></select>
-                    <select id="selFromYearMain" style="padding: 3px 6px; font-size: 12px; font-weight: bold; border-radius: 4px; border: 1.5px solid var(--primary-color); width: auto;"></select>
-                    <span style="font-size: 12.5px; font-weight: bold; color: #2c3e50;">Đến:</span>
-                    <select id="selToMonthMain" style="padding: 3px 6px; font-size: 12px; font-weight: bold; border-radius: 4px; border: 1.5px solid var(--primary-color); width: auto;"></select>
-                    <select id="selToYearMain" style="padding: 3px 6px; font-size: 12px; font-weight: bold; border-radius: 4px; border: 1.5px solid var(--primary-color); width: auto;"></select>
+                <div class="summary-date-range-bar" style="display: flex; align-items: center; gap: 6px; flex-wrap: wrap;">
+                    <div class="summary-date-part">
+                        <span style="font-size: 12.5px; font-weight: bold; color: #2c3e50;">Từ:</span>
+                        <select id="selFromMonthMain" style="padding: 3px 6px; font-size: 12px; font-weight: bold; border-radius: 4px; border: 1.5px solid var(--primary-color); width: auto;"></select>
+                        <select id="selFromYearMain" style="padding: 3px 6px; font-size: 12px; font-weight: bold; border-radius: 4px; border: 1.5px solid var(--primary-color); width: auto;"></select>
+                    </div>
+                    <div class="summary-date-part">
+                        <span style="font-size: 12.5px; font-weight: bold; color: #2c3e50;">Đến:</span>
+                        <select id="selToMonthMain" style="padding: 3px 6px; font-size: 12px; font-weight: bold; border-radius: 4px; border: 1.5px solid var(--primary-color); width: auto;"></select>
+                        <select id="selToYearMain" style="padding: 3px 6px; font-size: 12px; font-weight: bold; border-radius: 4px; border: 1.5px solid var(--primary-color); width: auto;"></select>
+                    </div>
                 </div>
             </div>
 
             <div class="controls-panel">
                 <!-- CHỌN CHẾ ĐỘ XEM: 1 (CSDL GỐC) VÀ 2 (GỘP) -->
-                <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; padding-bottom: 8px; border-bottom: 1px dashed #dcdde1;">
+                <div class="combine-mode-bar" style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; padding-bottom: 8px; border-bottom: 1px dashed #dcdde1;">
                     <div style="display: flex; align-items: center; gap: 8px;">
                         <div class="combine-mode-selector" style="display: inline-flex; border: 1.5px solid #0078d4; border-radius: 6px; overflow: hidden; background: #fff;">
                             <button type="button" id="btnCombineMode1" class="combine-mode-btn" onclick="setCombineMode(1)" style="padding: 5px 12px; border: none; cursor: pointer; font-size: 13px; font-weight: bold; background: #0078d4; color: #ffffff;" title="Chế độ 1: CSDL Gốc (Biểu 31 & 35)">
@@ -4705,7 +4766,7 @@ H. Nam Trực: 400_449`;
     function generateSummaryView() {
         const regVal = DOM.regionSelect.value;
         if (!currentDbData.length && (combineMode === 1 || extraSalesMap.size === 0)) {
-            DOM.summaryTitle.innerHTML = `Bảng Tổng Hợp: <span style="color:var(--primary-color)">${regVal==='all'?'Tất Cả':escapeHTML(regVal)}</span>`;
+            DOM.summaryTitle.innerHTML = `Bảng Tổng Hợp: <span style="color:var(--primary-color)">${regVal==='all'?'Tất Cả':escapeHTML(regVal).replace(/\s*\(/g, '<br class="mobile-only-br">(')}</span>`;
             DOM.summaryDate.innerHTML = `Chưa có dữ liệu doanh số trong tháng đang chọn.`;
             DOM.summaryTableContainer.innerHTML = `<div style="padding: 32px 16px; text-align: center; color: #334155; font-size: 14px; line-height: 1.6;">
                 <div style="font-size: 16px; font-weight: 800; color: #0a246a; margin-bottom: 8px;">📭 Chưa có dữ liệu báo cáo cho tháng đang chọn</div>
@@ -4811,7 +4872,7 @@ H. Nam Trực: 400_449`;
         </tr></tfoot>`;
 
         DOM.summaryTableContainer.innerHTML = `<table>${htmlHead}${htmlBody}${htmlFoot}</table>`;
-        DOM.summaryTitle.innerHTML = `Bảng Tổng Hợp: <span style="color:var(--primary-color)">${regVal==='all'?'Tất Cả':escapeHTML(regVal)}</span>`;
+        DOM.summaryTitle.innerHTML = `Bảng Tổng Hợp: <span style="color:var(--primary-color)">${regVal==='all'?'Tất Cả':escapeHTML(regVal).replace(/\s*\(/g, '<br class="mobile-only-br">(')}</span>`;
         let percent = totals.rev > 0 ? (totals.th / totals.rev * 100).toFixed(1) : 0;
         DOM.summaryDate.innerHTML = `${getFormattedDateRange(globalSelectedDates)}<br>Doanh số: <b style="color:var(--danger-color)">${formatNumberHiddenK(totals.rev)}</b> - Thưởng: <b style="color:var(--primary-dark)">${formatNumberHiddenK(totals.th)}</b> (${percent}%)`;
 
@@ -6280,7 +6341,7 @@ H. Nam Trực: 400_449`;
         if (distinctAgents.size === 0) {
             DOM.dailySummaryContainer.innerHTML = '<p style="padding:20px; color:#64748b; text-align:center;">Không có đại lý nào có số liệu XSKT phù hợp với bộ lọc hiện tại.</p>';
             const titleTo = regVal !== 'all' ? `: ${regVal}` : '';
-            if (DOM.dailySummaryTitle) DOM.dailySummaryTitle.textContent = 'Tổng Hợp Theo Ngày — Chỉ XSKT (0 đại lý)' + titleTo;
+            if (DOM.dailySummaryTitle) DOM.dailySummaryTitle.innerHTML = escapeHTML('Tổng Hợp Theo Ngày — Chỉ XSKT (0 đại lý)' + titleTo).replace(/\s*\(/g, '<br class="mobile-only-br">(');
             if (DOM.dailySummarySubtitle) DOM.dailySummarySubtitle.textContent = (typeof getFormattedDateRange === 'function' ? getFormattedDateRange(globalSelectedDates) : dateRangeText);
             return;
         }
@@ -6438,7 +6499,7 @@ H. Nam Trực: 400_449`;
         html += `</tbody></table>`;
 
         const titleTo = regVal !== 'all' ? `: ${regVal}` : '';
-        if (DOM.dailySummaryTitle) DOM.dailySummaryTitle.textContent = `Tổng Hợp Theo Ngày — Chỉ XSKT (${sortedAgents.length} đại lý bán)` + titleTo;
+        if (DOM.dailySummaryTitle) DOM.dailySummaryTitle.innerHTML = escapeHTML(`Tổng Hợp Theo Ngày — Chỉ XSKT (${sortedAgents.length} đại lý bán)` + titleTo).replace(/\s*\(/g, '<br class="mobile-only-br">(');
         if (DOM.dailySummarySubtitle) DOM.dailySummarySubtitle.textContent = (typeof getFormattedDateRange === 'function' ? getFormattedDateRange(globalSelectedDates) : dateRangeText);
 
         DOM.dailySummaryContainer.innerHTML = html;
@@ -7154,7 +7215,7 @@ H. Nam Trực: 400_449`;
 
         const titleTo = regVal !== 'all' ? `: ${regVal}` : '';
         const modeLabel = isExcludeXSKT ? ' (Không XSKT)' : '';
-        if (DOM.dailySummaryTitle) DOM.dailySummaryTitle.textContent = 'Tổng Hợp Theo Ngày' + titleTo + modeLabel;
+        if (DOM.dailySummaryTitle) DOM.dailySummaryTitle.innerHTML = escapeHTML('Tổng Hợp Theo Ngày' + titleTo + modeLabel).replace(/\s*\(/g, '<br class="mobile-only-br">(');
         if (DOM.dailySummarySubtitle) DOM.dailySummarySubtitle.textContent = (typeof getFormattedDateRange === 'function' ? getFormattedDateRange(sortedDays) : dateRangeText);
 
         DOM.dailySummaryContainer.innerHTML = html;
