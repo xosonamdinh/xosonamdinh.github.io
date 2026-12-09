@@ -1242,17 +1242,34 @@
             .mobile-only-br { display: inline; }
             .summary-nav-btns {
                 display: flex !important;
-                flex-wrap: nowrap !important;
+                flex-wrap: wrap !important;
                 width: 100% !important;
                 gap: 4px !important;
             }
             .summary-nav-btns .back-btn {
-                flex: 1 1 auto !important;
+                flex: 1 1 0 !important;
+                min-width: 0 !important;
                 padding: 6px 4px !important;
                 font-size: 11px !important;
                 white-space: nowrap !important;
                 text-align: center !important;
                 justify-content: center !important;
+            }
+            .summary-nav-btns .auth-session-badge {
+                flex: 0 0 100% !important;
+                width: 100% !important;
+                box-sizing: border-box !important;
+                justify-content: space-between !important;
+                font-size: 11px !important;
+                padding: 3px 8px !important;
+                margin-top: 2px !important;
+                white-space: nowrap !important;
+                overflow: hidden !important;
+            }
+            .summary-nav-btns .auth-session-badge button {
+                font-size: 11px !important;
+                padding: 1px 4px !important;
+                margin-left: auto !important;
             }
             .summary-date-range-bar {
                 width: 100% !important;
