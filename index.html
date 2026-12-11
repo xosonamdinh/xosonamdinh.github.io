@@ -1342,7 +1342,7 @@
         .detailed-avg-unit { font-size: 11px; font-weight: 600; color: #64748b; }
         .detailed-avg-sub { font-size: 11px; color: #334155; margin-top: 2px; }
         @media (max-width: 900px) {
-            .detailed-report-layout { flex-direction: column; align-items: stretch; gap: 8px; }
+            .detailed-report-layout { flex-direction: column-reverse; align-items: stretch; gap: 8px; }
             .detailed-report-layout #reportContainer { flex: 1 1 auto; max-width: 100%; width: 100%; }
             .detailed-agent-avg-box { flex: 1 1 auto; width: 100%; position: static; padding: 8px 10px; }
             .detailed-avg-cards { flex-direction: row !important; gap: 8px !important; }
@@ -4914,7 +4914,7 @@ H. Nam Trực: 400_449`;
         if (avgMode === 'month') {
             avgDenomDays = countEffectiveDaysForAvg(activeDatesArr, periodMonths);
             avgTooltip = `Bình quân 1 ngày theo Tháng (${avgDenomDays} ngày)`;
-            getMemberAvgText = (code, rev) => fmtAvgK(rev / avgDenomDays);
+            getMemberAvgText = (code, rev, gk, isGroup) => fmtAvgK(rev / avgDenomDays);
             getGroupAvgText = (gk, gr) => fmtAvgK(gr / avgDenomDays);
             totalAvgText = fmtAvgK(totals.rev / avgDenomDays);
         } else {
@@ -4940,7 +4940,7 @@ H. Nam Trực: 400_449`;
                     });
                 });
                 avgTooltip = `Bình quân 1 ngày năm ${targetYear} (${avgDenomDays} ngày)`;
-                getMemberAvgText = (code) => fmtAvgK((ytdCodeRevMap.get(String(code).toUpperCase()) || 0) / avgDenomDays);
+                getMemberAvgText = (code, rev, gk, isGroup) => fmtAvgK((isGroup ? (ytdCodeRevMap.get(String(code).toUpperCase()) || 0) : (ytdGroupRevMap.get(gk) || 0)) / avgDenomDays);
                 getGroupAvgText = (gk) => fmtAvgK((ytdGroupRevMap.get(gk) || 0) / avgDenomDays);
                 totalAvgText = fmtAvgK(ytdRes.totals.rev / avgDenomDays);
             }
@@ -5000,7 +5000,7 @@ H. Nam Trực: 400_449`;
                     ${hasC227 ? `<td>${formatNumberHiddenK(d.c227)}</td>` : ''}
                     ${hasXSKT ? `<td>${formatNumberHiddenK(d.xskt)}</td>` : ''}
                     <td>${formatNumberHiddenK(d.totRev)}</td>
-                    <td style="color:#0369a1;">${getMemberAvgText(ag.code, d.totRev)}</td>
+                    <td style="color:#0369a1;">${getMemberAvgText(ag.code, d.totRev, gk, isGroup)}</td>
                     <td>${formatNumberHiddenK(d.thuong)}</td>
                     <td>${final<0?`<span class="negative-value">`:''}${formatNumberHiddenK(final)}${final<0?'</span>':''}</td>
                 </tr>`;
