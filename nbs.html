@@ -827,22 +827,24 @@
                 margin-bottom: 10px !important;
             }
             .checkbox-group-grid {
-                display: flex !important;
-                flex-wrap: wrap !important;
+                display: grid !important;
+                grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto !important;
                 align-items: center !important;
-                justify-content: space-between !important;
-                gap: 6px 4px !important;
+                row-gap: 12px !important;
+                column-gap: 6px !important;
                 width: 100% !important;
+                padding: 3px 0 !important;
             }
             .checkbox-group-grid label {
-                font-size: 11px !important;
-                gap: 2px !important;
+                font-size: 11.5px !important;
+                gap: 4px !important;
+                padding: 2px 0 !important;
             }
             .checkbox-group-grid input[type="checkbox"] {
                 margin: 0 !important;
-            }
-            .checkbox-group-grid .cb-last-mobile-row {
-                flex-basis: 100% !important;
+                width: 15px !important;
+                height: 15px !important;
+                flex-shrink: 0 !important;
             }
             .unit-filter-row {
                 display: flex !important;
@@ -1129,29 +1131,53 @@
         }
 
         @media print {
-            @page { size: A4 portrait; margin: 10mm; }
+            @page {
+                size: A4 portrait;
+                margin: 10mm 10mm 13mm 10mm;
+                @top-left { content: ""; }
+                @top-center { content: ""; }
+                @top-right { content: ""; }
+                @bottom-left { content: ""; }
+                @bottom-center {
+                    content: "Trang " counter(page) " / " counter(pages);
+                    font-family: Tahoma, Arial, sans-serif;
+                    font-size: 9.5pt;
+                    font-weight: 600;
+                    color: #334155;
+                }
+                @bottom-right { content: ""; }
+            }
             body { padding: 0 !important; margin: 0 !important; background: white !important; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; font-size: 11pt; }
             body > * { display: none !important; }
             #mainPage, #summarySection { 
                 display: block !important; width: 100% !important; margin: 0 !important; padding: 0 !important; 
                 position: static !important; visibility: visible !important; overflow: visible !important; max-height: none !important; border: none !important; 
             }
-            #summaryPrintContainer, #dailySummaryWrapper, #summaryTableContainer, #dailySummaryContainer {
-                width: 100% !important; margin: 0 !important; padding: 0 !important; 
+            #summaryPrintContainer, #dailySummaryWrapper {
+                width: 100% !important; margin: 0 !important; padding: 0 2px !important; box-sizing: border-box !important;
+                position: static !important; visibility: visible !important; overflow: visible !important; max-height: none !important; border: none !important; 
+            }
+            #summaryTableContainer, #dailySummaryContainer {
+                width: 100% !important; margin: 0 !important; padding: 0 !important; box-sizing: border-box !important;
                 position: static !important; visibility: visible !important; overflow: visible !important; max-height: none !important; border: none !important; 
             }
             #summaryPrintContainer[style*="display: none"], #dailySummaryWrapper[style*="display: none"] {
                 display: none !important;
             }
-            table { width: 100% !important; border-collapse: collapse !important; page-break-after: auto; }
+            table { width: 100% !important; max-width: 100% !important; border-collapse: separate !important; border-spacing: 0 !important; page-break-after: auto; box-sizing: border-box !important; }
             tr { page-break-inside: avoid !important; page-break-after: auto; }
             thead { display: table-header-group !important; }
             tfoot { display: table-footer-group !important; }
             tbody { display: table-row-group !important; }
-            th, td { border: 1px solid #000 !important; position: static !important; }
+            th, td { border-top: none !important; border-left: none !important; border-right: 1px solid #000 !important; border-bottom: 1px solid #000 !important; padding: 4px 3px !important; font-size: 11px !important; position: static !important; }
+            thead tr:first-child th { border-top: 1px solid #000 !important; }
+            th:first-child, td:first-child { border-left: 1px solid #000 !important; }
+            #summaryTableContainer table th:nth-child(2),
+            #summaryTableContainer table tbody td:nth-child(2) { width: auto !important; min-width: 44px !important; max-width: none !important; border-right: 1px solid #000 !important; }
             th { background: #0a246a !important; color: white !important; }
-            #summaryTotalRow td { background-color: #0a246a !important; color: white !important; font-weight: bold !important; border: 1px solid #000 !important; position: static !important; }
-            .controls-panel, .summary-actions-bottom, .home-menu-grid, .nav-header, .simple-animated-logo, #notification-area, #actionButtonContainer { display: none !important; }
+            #summaryTotalRow td { background-color: #0a246a !important; color: white !important; font-weight: bold !important; border-top: none !important; border-left: none !important; border-right: 1px solid #000 !important; border-bottom: 1px solid #000 !important; position: static !important; }
+            #summaryTotalRow td:first-child { border-left: 1px solid #000 !important; }
+            .controls-panel, .summary-actions-bottom, .summary-tab-switcher, #btnTabAgent, #btnTabDay, .home-menu-grid, .nav-header, .simple-animated-logo, #notification-area, #actionButtonContainer { display: none !important; }
             #summaryTitle, #summaryDate, #dailySummaryTitle, #dailySummarySubtitle { text-align: center !important; display: block !important; }
         
             body.printing-agent-dir #summarySection,
@@ -1700,6 +1726,9 @@
                         </div>
                         
                         <div class="checkbox-group-grid">
+                            <label style="font-size: 13px; cursor: pointer; color: var(--danger-color); display: flex; align-items: center; gap: 4px; margin: 0; white-space: nowrap;">
+                                <input type="checkbox" id="cbExcludeNumeric"> Bỏ Bán Vé
+                            </label>
                             <label style="font-size: 13px; cursor: pointer; color: #d35400; display: flex; align-items: center; gap: 4px; margin: 0; white-space: nowrap;">
                                 <input type="checkbox" id="cbExcludeXSKT"> Bỏ XSKT
                             </label>
@@ -1711,9 +1740,6 @@
                             </label>
                             <label style="font-size: 13px; cursor: pointer; color: #0f766e; font-weight: bold; display: flex; align-items: center; gap: 4px; margin: 0; white-space: nowrap;">
                                 <input type="checkbox" id="cbSortAvgDesc"> BQ Cao–Thấp
-                            </label>
-                            <label class="cb-last-mobile-row" style="font-size: 13px; cursor: pointer; color: var(--danger-color); display: flex; align-items: center; gap: 4px; margin: 0; white-space: nowrap;">
-                                <input type="checkbox" id="cbExcludeNumeric"> Bỏ Bán Vé
                             </label>
                         </div>
                     </div>
@@ -1732,7 +1758,7 @@
             </div>
 
             <!-- TAB CHUYỂN ĐỔI: THEO ĐẠI LÝ / THEO NGÀY -->
-            <div style="display:flex; gap:4px; background:#ece9d8; padding:3px; border:1px solid #7f9db9; margin-bottom:8px;">
+            <div class="summary-tab-switcher" style="display:flex; gap:4px; background:#ece9d8; padding:3px; border:1px solid #7f9db9; margin-bottom:8px;">
                 <button id="btnTabAgent" onclick="switchSummaryTab('agent')" style="flex:1; padding:8px; font-size:13px; font-weight:700; background:#0a246a; color:#fff; border:1px solid #000; cursor:pointer;">📋 Theo Đại Lý</button>
                 <button id="btnTabDay"   onclick="switchSummaryTab('day')"   style="flex:1; padding:8px; font-size:13px; font-weight:700; background:#ece9d8; color:#000; border:1px solid #7f9db9; cursor:pointer;">📅 Theo Ngày</button>
             </div>
@@ -3580,7 +3606,7 @@ H. Nam Trực: 400_449`;
         }
     }
 
-    function getFormattedDateRange(datesArray) {
+    function getFormattedDateRange(datesArray, includeYear = false) {
         if (!datesArray || datesArray.length === 0) return dateRangeText;
         
         let parsedList = datesArray.map(dStr => {
@@ -3612,6 +3638,7 @@ H. Nam Trực: 400_449`;
         });
 
         let parts = [];
+        const ySuffix = (y) => includeYear ? '/' + String(y).slice(-2) : '';
 
         if (fullMonthList.length > 0) {
             let tempGroup = [fullMonthList[0]];
@@ -3625,7 +3652,7 @@ H. Nam Trực: 400_449`;
                     const fM = tempGroup[0];
                     const lM = tempGroup[tempGroup.length - 1];
                     const lDay = new Date(lM.y, lM.m, 0).getDate();
-                    parts.push(`Từ 01/${String(fM.m).padStart(2, '0')} đến ${String(lDay).padStart(2, '0')}/${String(lM.m).padStart(2, '0')}`);
+                    parts.push(`Từ 01/${String(fM.m).padStart(2, '0')}${ySuffix(fM.y)} đến ${String(lDay).padStart(2, '0')}/${String(lM.m).padStart(2, '0')}${ySuffix(lM.y)}`);
                     tempGroup = [curr];
                 }
             }
@@ -3633,7 +3660,7 @@ H. Nam Trực: 400_449`;
                 const fM = tempGroup[0];
                 const lM = tempGroup[tempGroup.length - 1];
                 const lDay = new Date(lM.y, lM.m, 0).getDate();
-                parts.push(`Từ 01/${String(fM.m).padStart(2, '0')} đến ${String(lDay).padStart(2, '0')}/${String(lM.m).padStart(2, '0')}`);
+                parts.push(`Từ 01/${String(fM.m).padStart(2, '0')}${ySuffix(fM.y)} đến ${String(lDay).padStart(2, '0')}/${String(lM.m).padStart(2, '0')}${ySuffix(lM.y)}`);
             }
         }
 
@@ -3650,11 +3677,11 @@ H. Nam Trực: 400_449`;
             }
 
             if (days.length > 1 && isConsecutive) {
-                parts.push(`Từ ${String(days[0]).padStart(2, '0')}/${String(m).padStart(2, '0')} đến ${String(days[days.length - 1]).padStart(2, '0')}/${String(m).padStart(2, '0')}`);
+                parts.push(`Từ ${String(days[0]).padStart(2, '0')}/${String(m).padStart(2, '0')}${ySuffix(data.y)} đến ${String(days[days.length - 1]).padStart(2, '0')}/${String(m).padStart(2, '0')}${ySuffix(data.y)}`);
             } else if (days.length === 1) {
-                parts.push(`Ngày ${String(days[0]).padStart(2, '0')}/${String(m).padStart(2, '0')}`);
+                parts.push(`Ngày ${String(days[0]).padStart(2, '0')}/${String(m).padStart(2, '0')}${ySuffix(data.y)}`);
             } else {
-                parts.push(`Ngày ${days.join(',')} tháng ${String(m).padStart(2, '0')}`);
+                parts.push(`Ngày ${days.join(',')} tháng ${String(m).padStart(2, '0')}${ySuffix(data.y)}`);
             }
         });
 
@@ -3781,7 +3808,7 @@ H. Nam Trực: 400_449`;
             globalSelectedDates = [...globalAllDates];
             currentSearchAllDates = [...globalAllDates];
             currentSearchSelectedDates = [...globalSelectedDates];
-            dateRangeText = getFormattedDateRange(globalSelectedDates);
+            dateRangeText = getFormattedDateRange(globalSelectedDates, true);
 
             if (globalAllDates.length > 0) {
                 const lastDate = globalAllDates[globalAllDates.length - 1];
@@ -5129,7 +5156,7 @@ H. Nam Trực: 400_449`;
         DOM.summaryTableContainer.innerHTML = `<table>${htmlHead}${htmlBody}${htmlFoot}</table>`;
         DOM.summaryTitle.innerHTML = `Bảng Tổng Hợp: <span style="color:var(--primary-color)">${regVal==='all'?'Tất Cả':escapeHTML(regVal).replace(/\s*\(/g, '<br class="mobile-only-br">(')}</span>`;
         let percent = totals.rev > 0 ? (totals.th / totals.rev * 100).toFixed(1) : 0;
-        DOM.summaryDate.innerHTML = `${getFormattedDateRange(globalSelectedDates)}<br>Doanh số: <b style="color:var(--danger-color)">${formatNumberHiddenK(totals.rev)}</b> - Thưởng: <b style="color:var(--primary-dark)">${formatNumberHiddenK(totals.th)}</b> (${percent}%)`;
+        DOM.summaryDate.innerHTML = `${getFormattedDateRange(globalSelectedDates, true)}<br>Doanh số: <b style="color:var(--danger-color)">${formatNumberHiddenK(totals.rev)}</b> - Thưởng: <b style="color:var(--primary-dark)">${formatNumberHiddenK(totals.th)}</b> (${percent}%)`;
 
         if (DOM.dailySummaryWrapper && DOM.dailySummaryWrapper.style.display !== 'none') {
             generateDailySummaryView();
@@ -6348,7 +6375,7 @@ H. Nam Trực: 400_449`;
             
             const tempDateDiv = document.createElement("div");
             tempDateDiv.innerHTML = DOM.summaryDate.innerHTML;
-            const dateRangeRaw = tempDateDiv.innerText.split('\n')[0] || getFormattedDateRange(globalSelectedDates);
+            const dateRangeRaw = tempDateDiv.innerText.split('\n')[0] || getFormattedDateRange(globalSelectedDates, true);
             const statsRaw = tempDateDiv.innerText.split('\n')[1] || '';
 
             const styleBorderThin = {
@@ -6744,7 +6771,7 @@ H. Nam Trực: 400_449`;
             DOM.dailySummaryContainer.innerHTML = '<p style="padding:20px; color:#64748b; text-align:center;">Không có đại lý nào có số liệu XSKT phù hợp với bộ lọc hiện tại.</p>';
             const titleTo = regVal !== 'all' ? `: ${regVal}` : '';
             if (DOM.dailySummaryTitle) DOM.dailySummaryTitle.innerHTML = escapeHTML('Tổng Hợp Theo Ngày — Chỉ XSKT (0 đại lý)' + titleTo).replace(/\s*\(/g, '<br class="mobile-only-br">(');
-            if (DOM.dailySummarySubtitle) DOM.dailySummarySubtitle.textContent = (typeof getFormattedDateRange === 'function' ? getFormattedDateRange(globalSelectedDates) : dateRangeText);
+            if (DOM.dailySummarySubtitle) DOM.dailySummarySubtitle.textContent = (typeof getFormattedDateRange === 'function' ? getFormattedDateRange(globalSelectedDates, true) : dateRangeText);
             return;
         }
 
@@ -6902,7 +6929,7 @@ H. Nam Trực: 400_449`;
 
         const titleTo = regVal !== 'all' ? `: ${regVal}` : '';
         if (DOM.dailySummaryTitle) DOM.dailySummaryTitle.innerHTML = escapeHTML(`Tổng Hợp Theo Ngày — Chỉ XSKT (${sortedAgents.length} đại lý bán)` + titleTo).replace(/\s*\(/g, '<br class="mobile-only-br">(');
-        if (DOM.dailySummarySubtitle) DOM.dailySummarySubtitle.textContent = (typeof getFormattedDateRange === 'function' ? getFormattedDateRange(globalSelectedDates) : dateRangeText);
+        if (DOM.dailySummarySubtitle) DOM.dailySummarySubtitle.textContent = (typeof getFormattedDateRange === 'function' ? getFormattedDateRange(globalSelectedDates, true) : dateRangeText);
 
         DOM.dailySummaryContainer.innerHTML = html;
     }
@@ -7636,7 +7663,7 @@ H. Nam Trực: 400_449`;
         const titleTo = regVal !== 'all' ? `: ${regVal}` : '';
         const modeLabel = isExcludeXSKT ? ' (Không XSKT)' : '';
         if (DOM.dailySummaryTitle) DOM.dailySummaryTitle.innerHTML = escapeHTML('Tổng Hợp Theo Ngày' + titleTo + modeLabel).replace(/\s*\(/g, '<br class="mobile-only-br">(');
-        if (DOM.dailySummarySubtitle) DOM.dailySummarySubtitle.textContent = (typeof getFormattedDateRange === 'function' ? getFormattedDateRange(sortedDays) : dateRangeText);
+        if (DOM.dailySummarySubtitle) DOM.dailySummarySubtitle.textContent = (typeof getFormattedDateRange === 'function' ? getFormattedDateRange(sortedDays, true) : dateRangeText);
 
         DOM.dailySummaryContainer.innerHTML = html;
     }
@@ -13942,7 +13969,7 @@ H. Nam Trực: 400_449`;
             styleTag.id = 'dynamicPrintLandscapeStyle';
             document.head.appendChild(styleTag);
         }
-        styleTag.textContent = '@media print { @page { size: A4 landscape !important; margin: 8mm 10mm !important; } }';
+        styleTag.textContent = '@media print { @page { size: A4 landscape !important; margin: 8mm 10mm 12mm 10mm !important; @top-left { content: ""; } @top-center { content: ""; } @top-right { content: ""; } @bottom-left { content: ""; } @bottom-center { content: "Trang " counter(page) " / " counter(pages); font-family: Tahoma, Arial, sans-serif; font-size: 9.5pt; font-weight: 600; color: #334155; } @bottom-right { content: ""; } } }';
         
         document.body.classList.add('printing-agent-dir');
         window.print();
