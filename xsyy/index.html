@@ -738,7 +738,7 @@
         }
         .checkbox-group-grid {
             display: flex;
-            gap: 12px;
+            gap: 6px 10px;
             align-items: center;
             flex-wrap: wrap;
         }
@@ -827,10 +827,22 @@
                 margin-bottom: 10px !important;
             }
             .checkbox-group-grid {
-                display: grid !important;
-                grid-template-columns: 1fr 1fr !important;
-                gap: 6px 12px !important;
+                display: flex !important;
+                flex-wrap: wrap !important;
+                align-items: center !important;
+                justify-content: space-between !important;
+                gap: 6px 4px !important;
                 width: 100% !important;
+            }
+            .checkbox-group-grid label {
+                font-size: 11.5px !important;
+                gap: 3px !important;
+            }
+            .checkbox-group-grid input[type="checkbox"] {
+                margin: 0 !important;
+            }
+            .checkbox-group-grid .cb-last-mobile-row {
+                flex-basis: 100% !important;
             }
             .unit-filter-row {
                 display: flex !important;
@@ -1329,8 +1341,8 @@
         /* KHUNG BÌNH QUÂN THÁNG / NĂM BÊN PHẢI BẢNG TRA CỨU ĐẠI LÝ */
         .detailed-report-layout { display: flex; justify-content: center; align-items: flex-start; gap: 14px; width: 100%; margin-top: 4px; }
         .detailed-report-layout #reportContainer { flex: 0 1 750px; max-width: 750px; margin: 0; }
-        .detailed-agent-avg-box { flex: 0 0 210px; width: 210px; position: sticky; top: 12px; background: #f8fafc; border: 1.5px solid #93c5fd; border-radius: 8px; padding: 10px 12px; box-shadow: 0 2px 6px rgba(10,36,106,0.08); text-align: left; box-sizing: border-box; }
-        .detailed-avg-title { font-size: 12.5px; font-weight: 800; color: #0a246a; border-bottom: 1px solid #cbd5e1; padding-bottom: 5px; margin-bottom: 8px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .detailed-agent-avg-box { flex: 0 1 auto; width: max-content; min-width: 210px; max-width: 420px; position: sticky; top: 12px; background: #f8fafc; border: 1.5px solid #93c5fd; border-radius: 8px; padding: 10px 12px; box-shadow: 0 2px 6px rgba(10,36,106,0.08); text-align: left; box-sizing: border-box; }
+        .detailed-avg-title { font-size: 12.5px; font-weight: 800; color: #0a246a; border-bottom: 1px solid #cbd5e1; padding-bottom: 5px; margin-bottom: 8px; white-space: normal; word-break: break-word; line-height: 1.35; }
         .detailed-avg-cards { display: flex; flex-direction: column; gap: 8px; }
         .detailed-avg-card { border-radius: 6px; padding: 7px 9px; box-sizing: border-box; }
         .detailed-avg-card.avg-month { background: #eff6ff; border: 1px solid #bfdbfe; }
@@ -1344,7 +1356,7 @@
         @media (max-width: 900px) {
             .detailed-report-layout { flex-direction: column-reverse; align-items: stretch; gap: 8px; }
             .detailed-report-layout #reportContainer { flex: 1 1 auto; max-width: 100%; width: 100%; }
-            .detailed-agent-avg-box { flex: 1 1 auto; width: 100%; position: static; padding: 8px 10px; }
+            .detailed-agent-avg-box { flex: 1 1 auto; width: 100%; min-width: 0; max-width: 100%; position: static; padding: 8px 10px; }
             .detailed-avg-cards { flex-direction: row !important; gap: 8px !important; }
             .detailed-avg-card { flex: 1 1 0 !important; min-width: 0 !important; padding: 6px 8px; }
             .detailed-avg-val { font-size: 15px; }
@@ -1629,9 +1641,6 @@
                         </div>
                         
                         <div class="checkbox-group-grid">
-                            <label style="font-size: 13px; cursor: pointer; color: var(--danger-color); display: flex; align-items: center; gap: 4px; margin: 0; white-space: nowrap;">
-                                <input type="checkbox" id="cbExcludeNumeric"> Bỏ Bán Vé
-                            </label>
                             <label style="font-size: 13px; cursor: pointer; color: #d35400; display: flex; align-items: center; gap: 4px; margin: 0; white-space: nowrap;">
                                 <input type="checkbox" id="cbExcludeXSKT"> Bỏ XSKT
                             </label>
@@ -1640,6 +1649,12 @@
                             </label>
                             <label style="font-size: 13px; cursor: pointer; color: #0078d4; font-weight: bold; display: flex; align-items: center; gap: 4px; margin: 0; white-space: nowrap;">
                                 <input type="checkbox" id="cbSortDesc"> DS Cao–Thấp
+                            </label>
+                            <label style="font-size: 13px; cursor: pointer; color: #0f766e; font-weight: bold; display: flex; align-items: center; gap: 4px; margin: 0; white-space: nowrap;">
+                                <input type="checkbox" id="cbSortAvgDesc"> BQ Cao–Thấp
+                            </label>
+                            <label class="cb-last-mobile-row" style="font-size: 13px; cursor: pointer; color: var(--danger-color); display: flex; align-items: center; gap: 4px; margin: 0; white-space: nowrap;">
+                                <input type="checkbox" id="cbExcludeNumeric"> Bỏ Bán Vé
                             </label>
                         </div>
                     </div>
@@ -4909,6 +4924,7 @@ H. Nam Trực: 400_449`;
         let avgTooltip = '';
         let getMemberAvgText = () => '0';
         let getGroupAvgText = () => '0';
+        let getGroupAvgNum = () => 0;
         let totalAvgText = '0';
 
         if (avgMode === 'month') {
@@ -4916,6 +4932,7 @@ H. Nam Trực: 400_449`;
             avgTooltip = `Bình quân 1 ngày theo Tháng (${avgDenomDays} ngày)`;
             getMemberAvgText = (code, rev, gk, isGroup) => fmtAvgK(rev / avgDenomDays);
             getGroupAvgText = (gk, gr) => fmtAvgK(gr / avgDenomDays);
+            getGroupAvgNum = (gk, gr) => gr / avgDenomDays;
             totalAvgText = fmtAvgK(totals.rev / avgDenomDays);
         } else {
             if (!window._ytdDbDataCache || !window._ytdDbDataCache[targetYear]) {
@@ -4923,6 +4940,7 @@ H. Nam Trực: 400_449`;
                 avgTooltip = `Đang tải dữ liệu cả năm ${targetYear}...`;
                 getMemberAvgText = () => '...';
                 getGroupAvgText = () => '...';
+                getGroupAvgNum = (gk, gr) => gr;
                 totalAvgText = '...';
             } else {
                 const ytdStart = `${targetYear}-01-01`;
@@ -4942,6 +4960,7 @@ H. Nam Trực: 400_449`;
                 avgTooltip = `Bình quân 1 ngày năm ${targetYear} (${avgDenomDays} ngày)`;
                 getMemberAvgText = (code, rev, gk, isGroup) => fmtAvgK((isGroup ? (ytdCodeRevMap.get(String(code).toUpperCase()) || 0) : (ytdGroupRevMap.get(gk) || 0)) / avgDenomDays);
                 getGroupAvgText = (gk) => fmtAvgK((ytdGroupRevMap.get(gk) || 0) / avgDenomDays);
+                getGroupAvgNum = (gk) => (ytdGroupRevMap.get(gk) || 0) / avgDenomDays;
                 totalAvgText = fmtAvgK(ytdRes.totals.rev / avgDenomDays);
             }
         }
@@ -4970,7 +4989,14 @@ H. Nam Trực: 400_449`;
 
         let sortedGroups = [...groups.entries()];
         
-        if (DOM.cbSortDesc && DOM.cbSortDesc.checked) {
+        const cbSortAvg = document.getElementById('cbSortAvgDesc');
+        if (cbSortAvg && cbSortAvg.checked) {
+            sortedGroups.sort((a, b) => {
+                const diff = getGroupAvgNum(b[0], b[1].gr) - getGroupAvgNum(a[0], a[1].gr);
+                if (diff !== 0) return diff;
+                return (parseInt(a[0], 10) || 0) - (parseInt(b[0], 10) || 0);
+            });
+        } else if (DOM.cbSortDesc && DOM.cbSortDesc.checked) {
             sortedGroups.sort((a, b) => b[1].gr - a[1].gr);
         } else {
             sortedGroups.sort((a, b) => {
@@ -5169,7 +5195,20 @@ H. Nam Trực: 400_449`;
             }
         });
     }
-    DOM.cbSortDesc.addEventListener('change', generateSummaryView);
+    DOM.cbSortDesc.addEventListener('change', () => {
+        if (DOM.cbSortDesc.checked) {
+            const cbAvg = document.getElementById('cbSortAvgDesc');
+            if (cbAvg) cbAvg.checked = false;
+        }
+        generateSummaryView();
+    });
+    const cbSortAvgDescEl = document.getElementById('cbSortAvgDesc');
+    if (cbSortAvgDescEl) {
+        cbSortAvgDescEl.addEventListener('change', () => {
+            if (cbSortAvgDescEl.checked && DOM.cbSortDesc) DOM.cbSortDesc.checked = false;
+            generateSummaryView();
+        });
+    }
     DOM.regionSelect.addEventListener('change', generateSummaryView);
 
 
@@ -8342,7 +8381,7 @@ H. Nam Trực: 400_449`;
 
     DOM.btnClearRevenueFilter.onclick = () => {
         DOM.regionSelect.value = 'all'; DOM.selBranchMode.value = 'all';
-        DOM.cbExcludeNumeric.checked = false; DOM.cbExcludeXSKT.checked = false; DOM.cbSortDesc.checked = false; if (DOM.cbOnlyXSKT) DOM.cbOnlyXSKT.checked = false;
+        DOM.cbExcludeNumeric.checked = false; DOM.cbExcludeXSKT.checked = false; DOM.cbSortDesc.checked = false; const cbAvgReset = document.getElementById('cbSortAvgDesc'); if (cbAvgReset) cbAvgReset.checked = false; if (DOM.cbOnlyXSKT) DOM.cbOnlyXSKT.checked = false;
         selectAllDates(true);
         generateSummaryView();
         showNotification('Đã xóa tất cả bộ lọc!', 'info');
