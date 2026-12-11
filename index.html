@@ -7195,16 +7195,21 @@ H. Nam Trực: 400_449`;
                     }
 
                     // TÍNH TOÁN CỘT KẾ HOẠCH 2
-                    let khCellHtml2 = '—', pctText2 = '—', pctColor2 = '';
+                    let khCellHtml2 = '—', pctText2 = '—', pctColor2 = '', lkHtml2 = '';
                     if (hasKH2) {
                         const chiTieuThang2 = (mt.chiTieu2 || 0) * 1000;
                         const chiTieuNgay2 = mt.daysInMonth > 0 ? (chiTieuThang2 / mt.daysInMonth) : 0;
                         const chiTieuNgayK2 = Math.round(chiTieuNgay2 / 1000);
                         const diffNgay2 = d.totRev - chiTieuNgay2;
                         const diffK2 = Math.round(diffNgay2 / 1000);
+                        const chiTieuLuyKe2 = mt.daysInMonth > 0 ? chiTieuThang2 * (day / mt.daysInMonth) : 0;
                         const pct2 = chiTieuNgay2 > 0 ? (d.totRev / chiTieuNgay2 * 100) : null;
                         pctColor2 = pct2 === null ? '' : (pct2 >= 100 ? '#15803d' : (pct2 >= 80 ? '#d97706' : '#dc2626'));
                         pctText2 = pct2 === null ? (mt.chiTieu2 > 0 ? '—' : 'Chưa có KH2') : `${pct2.toFixed(1)}%`;
+                        const pctLk2 = chiTieuLuyKe2 > 0 ? (mTotRev / chiTieuLuyKe2 * 100) : null;
+                        lkHtml2 = (pctLk2 !== null && day > 1)
+                            ? `<div style="font-size:10px; color:#64748b; font-weight:normal;" title="Tiến độ lũy kế KH2 từ đầu tháng đến ngày ${day}">(LK: ${pctLk2.toFixed(1)}%)</div>`
+                            : '';
 
                         if (mt.chiTieu2 > 0) {
                             const diffBadge2 = diffK2 >= 0
@@ -7228,9 +7233,9 @@ H. Nam Trực: 400_449`;
                         <td style="padding:3px 6px; text-align:right; border:1px solid #e2e8f0; white-space:nowrap;">${khCellHtml}</td>
                         <td style="padding:4px 6px; text-align:center; border:1px solid #e2e8f0; font-weight:700; color:${pctColor}; white-space:nowrap;">${pctText}${lkHtml}</td>
                         <td style="padding:3px 6px; text-align:right; border:1px solid #e2e8f0; white-space:nowrap;">${khCellHtml2}</td>
-                        <td style="padding:4px 6px; text-align:center; border:1px solid #e2e8f0; font-weight:700; color:${pctColor2}; white-space:nowrap;">${pctText2}</td>` : (!hasKH1 && hasKH2 ? `
+                        <td style="padding:4px 6px; text-align:center; border:1px solid #e2e8f0; font-weight:700; color:${pctColor2}; white-space:nowrap;">${pctText2}${lkHtml2}</td>` : (!hasKH1 && hasKH2 ? `
                         <td style="padding:3px 6px; text-align:right; border:1px solid #e2e8f0; white-space:nowrap;">${khCellHtml2}</td>
-                        <td style="padding:4px 6px; text-align:center; border:1px solid #e2e8f0; font-weight:700; color:${pctColor2}; white-space:nowrap;">${pctText2}</td>` : `
+                        <td style="padding:4px 6px; text-align:center; border:1px solid #e2e8f0; font-weight:700; color:${pctColor2}; white-space:nowrap;">${pctText2}${lkHtml2}</td>` : `
                         <td style="padding:3px 6px; text-align:right; border:1px solid #e2e8f0; white-space:nowrap;">${khCellHtml}</td>
                         <td style="padding:4px 6px; text-align:center; border:1px solid #e2e8f0; font-weight:700; color:${pctColor}; white-space:nowrap;">${pctText}${lkHtml}</td>`)}
                     </tr>`;
