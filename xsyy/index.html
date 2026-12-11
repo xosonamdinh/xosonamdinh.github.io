@@ -4962,7 +4962,7 @@ H. Nam Trực: 400_449`;
             ${hasC227 ? '<th>Lô 2/27</th>' : ''}
             ${hasXSKT ? '<th>XSKT</th>' : ''}
             <th>Dsố</th>
-            <th title="${avgTooltip}">Bình quân<br><span style="font-size:9.5px; font-weight:600; opacity:0.9;">(${avgMode === 'year' ? 'Năm' : 'Tháng'})</span></th>
+            <th title="${avgTooltip}">BQ<br>${avgMode === 'year' ? 'Năm' : 'Tháng'}</th>
             <th>Thưởng</th>
             <th>Tiền nộp</th>
         </tr></thead>`;
@@ -5543,7 +5543,7 @@ H. Nam Trực: 400_449`;
 
         const agentLabel = escapeHTML([...state.accountCodes].join(', ') || state.currentSoSo);
         box.innerHTML = `
-            <div class="detailed-avg-title" title="Đại lý: ${agentLabel}">📊 BQ Doanh số • ${agentLabel}</div>
+            <div class="detailed-avg-title" title="Đại lý: ${agentLabel}">📊 BQ Doanh số • <span style="color:#c42b1c; font-weight:900; font-size:14px;">${agentLabel}</span></div>
             <div class="detailed-avg-cards">
                 <div class="detailed-avg-card avg-month">
                     <div class="detailed-avg-label">📅 BQ Tháng (${monthDays} ngày)</div>
