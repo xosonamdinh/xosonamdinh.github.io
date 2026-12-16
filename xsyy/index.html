@@ -230,6 +230,7 @@
         td.stt-col { font-style: normal !important; font-weight: 800 !important; color: var(--text-color) !important; }
 
         .code-cell-highlight { color: var(--primary-color) !important; font-weight: 800 !important; }
+        .group-member-row td.code-cell-highlight { color: #64748b !important; font-weight: 400 !important; }
         .clickable-agent-code { cursor: pointer !important; }
         .clickable-agent-code:hover { text-decoration: underline !important; }
         
@@ -1355,13 +1356,14 @@
         .avg-radio-item { display: inline-flex; align-items: center; gap: 3px; margin: 0; cursor: pointer; font-weight: 700; color: #1e3a8a; font-size: 12.5px; }
         .avg-radio-item input[type="radio"] { margin: 0; cursor: pointer; accent-color: #0078d4; width: auto; }
         @media (max-width: 768px) {
-            .branch-and-avg-row { display: flex !important; align-items: center !important; justify-content: space-between !important; gap: 5px !important; width: 100% !important; flex-wrap: nowrap !important; }
-            .branch-mode-label { flex: 1 1 auto !important; min-width: 0 !important; font-size: 11.5px !important; gap: 4px !important; }
+            .branch-and-avg-row { display: flex !important; align-items: center !important; justify-content: space-between !important; gap: 4px !important; width: 100% !important; flex-wrap: nowrap !important; }
+            .branch-mode-label { flex: 1 1 auto !important; min-width: 0 !important; font-size: 11px !important; gap: 3px !important; }
             .branch-mode-text-full { display: none !important; }
             .branch-mode-text-short { display: inline !important; }
-            #selBranchMode { flex: 1 1 auto !important; min-width: 0 !important; max-width: 120px !important; font-size: 11.5px !important; padding: 3px 4px !important; }
-            .avg-mode-group { flex-shrink: 0 !important; gap: 5px !important; padding: 3px 6px !important; font-size: 11px !important; }
-            .avg-radio-item { font-size: 11px !important; gap: 2px !important; }
+            #selBranchMode { flex: 1 1 auto !important; min-width: 0 !important; max-width: 100px !important; font-size: 11px !important; padding: 3px 2px !important; }
+            .avg-mode-group { flex-shrink: 0 !important; gap: 4px !important; padding: 3px 5px !important; font-size: 10.5px !important; }
+            .avg-radio-item { font-size: 10.5px !important; gap: 2px !important; }
+            .avg-radio-item input[type="radio"] { width: 12px !important; height: 12px !important; }
         }
     
         /* KHUNG BÌNH QUÂN THÁNG / NĂM BÊN PHẢI BẢNG TRA CỨU ĐẠI LÝ */
@@ -1371,21 +1373,26 @@
         .detailed-avg-title { font-size: 12.5px; font-weight: 800; color: #0a246a; border-bottom: 1px solid #cbd5e1; padding-bottom: 5px; margin-bottom: 8px; white-space: normal; word-break: break-word; line-height: 1.35; }
         .detailed-avg-cards { display: flex; flex-direction: column; gap: 8px; }
         .detailed-avg-card { border-radius: 6px; padding: 7px 9px; box-sizing: border-box; }
-        .detailed-avg-card.avg-month { background: #eff6ff; border: 1px solid #bfdbfe; }
+        .detailed-avg-card.avg-day { background: #eff6ff; border: 1px solid #bfdbfe; }
+        .detailed-avg-card.avg-month { background: #f5f3ff; border: 1px solid #ddd6fe; }
         .detailed-avg-card.avg-year { background: #f0fdf4; border: 1px solid #bbf7d0; }
         .detailed-avg-label { font-size: 11px; font-weight: 700; color: #475569; margin-bottom: 2px; }
         .detailed-avg-val { font-size: 17px; font-weight: 800; line-height: 1.25; }
-        .detailed-avg-card.avg-month .detailed-avg-val { color: #0369a1; }
+        .detailed-avg-card.avg-day .detailed-avg-val { color: #0369a1; }
+        .detailed-avg-card.avg-month .detailed-avg-val { color: #6d28d9; }
         .detailed-avg-card.avg-year .detailed-avg-val { color: #15803d; }
         .detailed-avg-unit { font-size: 11px; font-weight: 600; color: #64748b; }
         .detailed-avg-sub { font-size: 11px; color: #334155; margin-top: 2px; }
         @media (max-width: 900px) {
             .detailed-report-layout { flex-direction: column-reverse; align-items: stretch; gap: 8px; }
             .detailed-report-layout #reportContainer { flex: 1 1 auto; max-width: 100%; width: 100%; }
-            .detailed-agent-avg-box { flex: 1 1 auto; width: 100%; min-width: 0; max-width: 100%; position: static; padding: 8px 10px; }
-            .detailed-avg-cards { flex-direction: row !important; gap: 8px !important; }
-            .detailed-avg-card { flex: 1 1 0 !important; min-width: 0 !important; padding: 6px 8px; }
-            .detailed-avg-val { font-size: 15px; }
+            .detailed-agent-avg-box { flex: 1 1 auto; width: 100%; min-width: 0; max-width: 100%; position: static; padding: 8px 8px; }
+            .detailed-avg-cards { flex-direction: row !important; gap: 5px !important; }
+            .detailed-avg-card { flex: 1 1 0 !important; min-width: 0 !important; padding: 5px 5px; }
+            .detailed-avg-label { font-size: 10px; }
+            .detailed-avg-val { font-size: 13.5px; }
+            .detailed-avg-unit { font-size: 9.5px; }
+            .detailed-avg-sub { font-size: 10px; }
         }
         @media print {
             .detailed-agent-avg-box { display: none !important; }
@@ -1718,9 +1725,10 @@
                                     <option value="all">Xem Tất Cả</option>
                                 </select>
                             </label>
-                            <div class="avg-mode-group" title="Chọn kỳ tính cột Bình quân/ngày">
+                            <div class="avg-mode-group" title="Chọn kiểu tính cột Bình quân (Đợt / Tháng / Năm)">
                                 <span>BQ:</span>
-                                <label class="avg-radio-item"><input type="radio" name="summaryAvgMode" id="rbAvgMonth" value="month" checked onchange="handleSummaryAvgModeChange()"> Tháng</label>
+                                <label class="avg-radio-item"><input type="radio" name="summaryAvgMode" id="rbAvgDay" value="day" checked onchange="handleSummaryAvgModeChange()"> Đợt</label>
+                                <label class="avg-radio-item"><input type="radio" name="summaryAvgMode" id="rbAvgMonth" value="month" onchange="handleSummaryAvgModeChange()"> Tháng</label>
                                 <label class="avg-radio-item"><input type="radio" name="summaryAvgMode" id="rbAvgYear" value="year" onchange="handleSummaryAvgModeChange()"> Năm</label>
                             </div>
                         </div>
@@ -1733,7 +1741,7 @@
                                 <input type="checkbox" id="cbExcludeXSKT"> Bỏ XSKT
                             </label>
                             <label style="font-size: 13px; cursor: pointer; color: #7c3aed; font-weight: bold; display: flex; align-items: center; gap: 4px; margin: 0; white-space: nowrap;">
-                                <input type="checkbox" id="cbOnlyXSKT"> Xem riêng XSKT
+                                <input type="checkbox" id="cbOnlyXSKT"> Xem Xổ Số bán
                             </label>
                             <label style="font-size: 13px; cursor: pointer; color: #0078d4; font-weight: bold; display: flex; align-items: center; gap: 4px; margin: 0; white-space: nowrap;">
                                 <input type="checkbox" id="cbSortDesc"> DS Cao–Thấp
@@ -1765,14 +1773,14 @@
 
             <!-- BẢNG TỔNG HỢP THEO ĐẠI LÝ (tab mặc định) -->
             <div id="summaryPrintContainer" style="background:#ffffff; padding: 4px; border-radius: 4px;">
-                <h3 id="summaryTitle" style="margin: 5px 0;">Bảng Báo Cáo Tổng Hợp</h3>
+                <h3 id="summaryTitle" style="margin: 5px 0 8px 0; line-height: 1.35;">TỔNG HỢP DOANH SỐ THEO ĐẠI LÝ</h3>
                 <h4 id="summaryDate" class="report-date"></h4>
                 <div id="summaryTableContainer"></div>
             </div>
 
             <!-- BẢNG TỔNG HỢP THEO NGÀY (tab ẩn mặc định) -->
             <div id="dailySummaryWrapper" style="display:none; background:#ffffff; padding:4px; border-radius:4px;">
-                <h3 id="dailySummaryTitle" style="margin:5px 0;">Tổng Hợp Theo Ngày</h3>
+                <h3 id="dailySummaryTitle" style="margin: 5px 0 8px 0; line-height: 1.35;">TỔNG HỢP DOANH SỐ THEO NGÀY</h3>
                 <h4 id="dailySummarySubtitle" class="report-date"></h4>
                 <div id="dailySummaryContainer" style="width:100%; max-height:600px; overflow-y:auto; overflow-x:auto; -webkit-overflow-scrolling:touch; text-align:center;"></div>
             </div>
@@ -1834,7 +1842,7 @@
                             <input type="checkbox" id="cbExcludeXSKT_Detailed"> Bỏ XSKT
                         </label>
                         <label style="font-size: 13px; cursor: pointer; color: #7c3aed; font-weight: bold; display: flex; align-items: center; gap: 4px; margin: 0;">
-                            <input type="checkbox" id="cbOnlyXSKT_Detailed"> Xem riêng XSKT
+                            <input type="checkbox" id="cbOnlyXSKT_Detailed"> Xem Xổ Số bán
                         </label>
                     </div>
                 </div>
@@ -2233,13 +2241,13 @@
 
             <div class="cfg-card">
                 <div style="display:flex; gap:10px; align-items:flex-end; flex-wrap:wrap;">
-                    <div style="flex:1; min-width:140px;">
+                    <div style="flex:1.4; min-width:140px;">
                         <label style="color:#475569; font-size:13px;">Tên Tổ / Chi Nhánh:</label>
                         <select id="khSelectTo" onchange="loadKeHoachEditor()" style="font-weight:bold; border:1.5px solid var(--primary-color); width:100%;">
                             <option value="Tất Cả">Tất Cả</option>
                         </select>
                     </div>
-                    <div style="flex:1; min-width:100px;">
+                    <div style="flex:0.7; min-width:95px;">
                         <label style="color:#475569; font-size:13px;">Năm:</label>
                         <select id="khSelectNam" onchange="loadKeHoachEditor()" style="font-weight:bold; border:1.5px solid var(--primary-color); width:100%;">
                             <option value="2024">2024</option>
@@ -2247,6 +2255,13 @@
                             <option value="2026" selected>2026</option>
                             <option value="2027">2027</option>
                         </select>
+                    </div>
+                    <div style="flex:0.9; min-width:145px;">
+                        <label for="khNonDrawDays" style="color:#b45309; font-size:13px; font-weight:700;" title="Số ngày nghỉ lễ/Tết không quay kết quả trong cả năm (áp dụng chung cho cả năm khi tính Bình quân)">Số ngày ngừng quay:</label>
+                        <input type="text" inputmode="numeric" id="khNonDrawDays"
+                            oninput="this.value = this.value.replace(/\D/g, '');"
+                            style="font-weight:bold; border:1.5px solid #d97706; width:100%; height:38px; padding:6px 8px; box-sizing:border-box; background:#fffbeb; color:#92400e;"
+                            placeholder="VD: 4">
                     </div>
                     <button onclick="loadKeHoachEditor()" class="secondary" style="height:38px; white-space:nowrap;">🔄 Tải</button>
                 </div>
@@ -4936,6 +4951,21 @@ H. Nam Trực: 400_449`;
     }
 
 
+    function getNonDrawDaysForYear(nam) {
+        if (typeof kehoachData === 'undefined' || !kehoachData || !nam) return 0;
+        const mainKey = `Tất Cả|${nam}|0`;
+        if (kehoachData[mainKey] && kehoachData[mainKey].nonDrawDays > 0) {
+            return kehoachData[mainKey].nonDrawDays;
+        }
+        const suffix = `|${nam}|0`;
+        for (const k of Object.keys(kehoachData)) {
+            if (k.endsWith(suffix) && kehoachData[k] && kehoachData[k].nonDrawDays > 0) {
+                return kehoachData[k].nonDrawDays;
+            }
+        }
+        return 0;
+    }
+
     function countEffectiveDaysForAvg(datesIterable, pMonthsSet) {
         const byMonth = new Map();
         for (const dStr of (datesIterable || [])) {
@@ -4944,18 +4974,52 @@ H. Nam Trực: 400_449`;
             if (!byMonth.has(mk)) byMonth.set(mk, new Set());
             byMonth.get(mk).add(dStr);
         }
-        let totalDays = 0;
+        const byYear = new Map();
         byMonth.forEach((dSet, mk) => {
-            if (pMonthsSet && pMonthsSet.has(mk) && dSet.size === 1) {
-                const parts = mk.split('-');
-                const y = parseInt(parts[0], 10), m = parseInt(parts[1], 10);
-                if (!isNaN(y) && !isNaN(m)) {
-                    totalDays += new Date(y, m, 0).getDate();
-                    return;
-                }
-            }
-            totalDays += dSet.size;
+            const parts = mk.split('-');
+            const y = parseInt(parts[0], 10), m = parseInt(parts[1], 10);
+            if (isNaN(y) || isNaN(m)) return;
+            if (!byYear.has(y)) byYear.set(y, []);
+            const daysInMonth = new Date(y, m, 0).getDate();
+            const isMerged = !!(pMonthsSet && pMonthsSet.has(mk) && dSet.size === 1);
+            let maxDay = 0;
+            dSet.forEach(ds => {
+                const dayPart = parseInt(ds.substring(8, 10), 10);
+                if (!isNaN(dayPart) && dayPart > maxDay) maxDay = dayPart;
+            });
+            byYear.get(y).push({ mk, m, dSet, daysInMonth, isMerged, maxDay });
         });
+
+        let totalDays = 0;
+        byYear.forEach((entries, y) => {
+            entries.sort((a, b) => a.m - b.m);
+            const lastMkInYear = entries[entries.length - 1].mk;
+            let rawYearDays = 0;
+            let hasJan = false, hasFeb = false;
+            let alreadySkippedInJanFeb = 0;
+
+            entries.forEach(e => {
+                if (e.m === 1) hasJan = true;
+                if (e.m === 2) hasFeb = true;
+                if (e.isMerged) {
+                    rawYearDays += e.daysInMonth;
+                } else {
+                    rawYearDays += e.dSet.size;
+                    if (e.m === 1 || e.m === 2) {
+                        const calSpan = (e.mk < lastMkInYear) ? e.daysInMonth : e.maxDay;
+                        alreadySkippedInJanFeb += Math.max(0, calSpan - e.dSet.size);
+                    }
+                }
+            });
+
+            const nonDraw = getNonDrawDaysForYear(y);
+            if (nonDraw > 0 && hasJan && hasFeb) {
+                const remainingToSubtract = Math.max(0, nonDraw - alreadySkippedInJanFeb);
+                rawYearDays = Math.max(1, rawYearDays - remainingToSubtract);
+            }
+            totalDays += rawYearDays;
+        });
+
         return Math.max(1, totalDays);
     }
 
@@ -4979,7 +5043,7 @@ H. Nam Trực: 400_449`;
     function generateSummaryView() {
         const regVal = DOM.regionSelect.value;
         if (!currentDbData.length && (combineMode === 1 || extraSalesMap.size === 0)) {
-            DOM.summaryTitle.innerHTML = `Bảng Tổng Hợp: <span style="color:var(--primary-color)">${regVal==='all'?'Tất Cả':escapeHTML(regVal).replace(/\s*\(/g, '<br class="mobile-only-br">(')}</span>`;
+            DOM.summaryTitle.innerHTML = `TỔNG HỢP DOANH SỐ THEO ĐẠI LÝ<br><span style="color:var(--primary-color)">${regVal==='all'?'TẤT CẢ CÁC ĐƠN VỊ':escapeHTML(regVal).replace(/\s*\(/g, '<br class="mobile-only-br">(')}</span>`;
             DOM.summaryDate.innerHTML = `Chưa có dữ liệu doanh số trong tháng đang chọn.`;
             DOM.summaryTableContainer.innerHTML = `<div style="padding: 32px 16px; text-align: center; color: #334155; font-size: 14px; line-height: 1.6;">
                 <div style="font-size: 16px; font-weight: 800; color: #0a246a; margin-bottom: 8px;">📭 Chưa có dữ liệu báo cáo cho tháng đang chọn</div>
@@ -4994,7 +5058,9 @@ H. Nam Trực: 400_449`;
         const rules = regVal !== 'all' ? (window.getEffectiveRegionRules ? window.getEffectiveRegionRules(regVal) : regionDefinitions[regVal]) : null;
         const { groups, totals } = processSummaryData(rules);
 
-        const avgMode = document.getElementById('rbAvgYear')?.checked ? 'year' : 'month';
+        const avgMode = document.getElementById('rbAvgYear')?.checked
+            ? 'year'
+            : (document.getElementById('rbAvgMonth')?.checked ? 'month' : 'day');
         const activeDatesArr = globalSelectedDates.length > 0
             ? [...globalSelectedDates].sort()
             : Array.from(new Set(currentDbData.map(r => r && r.ngay).filter(Boolean))).sort();
@@ -5013,13 +5079,45 @@ H. Nam Trực: 400_449`;
         let getGroupAvgNum = () => 0;
         let totalAvgText = '0';
 
-        if (avgMode === 'month') {
+        if (avgMode === 'day') {
             avgDenomDays = countEffectiveDaysForAvg(activeDatesArr, periodMonths);
-            avgTooltip = `Bình quân 1 ngày theo Tháng (${avgDenomDays} ngày)`;
+            avgTooltip = `Bình quân 1 ngày trong đợt đang chọn (${avgDenomDays} ngày)`;
             getMemberAvgText = (code, rev, gk, isGroup) => fmtAvgK(rev / avgDenomDays);
             getGroupAvgText = (gk, gr) => fmtAvgK(gr / avgDenomDays);
             getGroupAvgNum = (gk, gr) => gr / avgDenomDays;
             totalAvgText = fmtAvgK(totals.rev / avgDenomDays);
+        } else if (avgMode === 'month') {
+            const targetMonthKey = cutoffDate ? cutoffDate.substring(0, 7) : '';
+            const targetMonthNum = targetMonthKey ? parseInt(targetMonthKey.split('-')[1], 10) : (new Date().getMonth() + 1);
+            const monthRows = targetMonthKey
+                ? currentDbData.filter(r => r && r.ngay && r.ngay.startsWith(targetMonthKey))
+                : currentDbData;
+            const monthDatesSet = new Set(monthRows.map(r => r.ngay).filter(Boolean));
+            if (monthDatesSet.size === 0) {
+                avgDenomDays = countEffectiveDaysForAvg(activeDatesArr, periodMonths);
+                avgTooltip = `Bình quân 1 ngày Tháng ${targetMonthNum}/${targetYear} (${avgDenomDays} ngày)`;
+                getMemberAvgText = (code, rev, gk, isGroup) => fmtAvgK(rev / avgDenomDays);
+                getGroupAvgText = (gk, gr) => fmtAvgK(gr / avgDenomDays);
+                getGroupAvgNum = (gk, gr) => gr / avgDenomDays;
+                totalAvgText = fmtAvgK(totals.rev / avgDenomDays);
+            } else {
+                const monthDatesArr = Array.from(monthDatesSet).sort();
+                avgDenomDays = countEffectiveDaysForAvg(monthDatesSet, periodMonths);
+                const monthRes = computeSummaryForCustomRows(rules, monthRows, monthDatesArr);
+                const mCodeRevMap = new Map();
+                const mGroupRevMap = new Map();
+                monthRes.groups.forEach((mg, mgk) => {
+                    mGroupRevMap.set(mgk, mg.gr);
+                    mg.agents.forEach(mag => {
+                        mCodeRevMap.set(String(mag.code).toUpperCase(), mag.data.totRev);
+                    });
+                });
+                avgTooltip = `Bình quân 1 ngày Tháng ${targetMonthNum}/${targetYear} (${avgDenomDays} ngày)`;
+                getMemberAvgText = (code, rev, gk, isGroup) => fmtAvgK((isGroup ? (mCodeRevMap.get(String(code).toUpperCase()) || 0) : (mGroupRevMap.get(gk) || 0)) / avgDenomDays);
+                getGroupAvgText = (gk) => fmtAvgK((mGroupRevMap.get(gk) || 0) / avgDenomDays);
+                getGroupAvgNum = (gk) => (mGroupRevMap.get(gk) || 0) / avgDenomDays;
+                totalAvgText = fmtAvgK(monthRes.totals.rev / avgDenomDays);
+            }
         } else {
             if (!window._ytdDbDataCache || !window._ytdDbDataCache[targetYear]) {
                 if (typeof ensureYtdDataLoaded === 'function') ensureYtdDataLoaded(targetYear);
@@ -5034,6 +5132,7 @@ H. Nam Trực: 400_449`;
                 const ytdDatesSet = new Set(ytdRows.map(r => r.ngay).filter(Boolean));
                 const ytdPMonths = (window._ytdPeriodMonthsCache && window._ytdPeriodMonthsCache[targetYear]) || periodMonths;
                 avgDenomDays = countEffectiveDaysForAvg(ytdDatesSet, ytdPMonths);
+                const nonDrawY = getNonDrawDaysForYear(targetYear);
                 const ytdRes = computeSummaryForCustomRows(rules, ytdRows, []);
                 const ytdCodeRevMap = new Map();
                 const ytdGroupRevMap = new Map();
@@ -5043,7 +5142,7 @@ H. Nam Trực: 400_449`;
                         ytdCodeRevMap.set(String(yag.code).toUpperCase(), yag.data.totRev);
                     });
                 });
-                avgTooltip = `Bình quân 1 ngày năm ${targetYear} (${avgDenomDays} ngày)`;
+                avgTooltip = `Bình quân 1 ngày năm ${targetYear} (${avgDenomDays} ngày${nonDrawY > 0 ? ', đã trừ ' + nonDrawY + ' ngày ngừng quay' : ''})`;
                 getMemberAvgText = (code, rev, gk, isGroup) => fmtAvgK((isGroup ? (ytdCodeRevMap.get(String(code).toUpperCase()) || 0) : (ytdGroupRevMap.get(gk) || 0)) / avgDenomDays);
                 getGroupAvgText = (gk) => fmtAvgK((ytdGroupRevMap.get(gk) || 0) / avgDenomDays);
                 getGroupAvgNum = (gk) => (ytdGroupRevMap.get(gk) || 0) / avgDenomDays;
@@ -5057,6 +5156,7 @@ H. Nam Trực: 400_449`;
         const hasC323 = totals.c323 > 0;
         const hasC227 = totals.c227 > 0;
         const hasXSKT = totals.xskt > 0;
+        const hasThuong = totals.th > 0;
 
         let htmlHead = `<thead><tr>
             <th>STT</th>
@@ -5067,8 +5167,8 @@ H. Nam Trực: 400_449`;
             ${hasC227 ? '<th>Lô 2/27</th>' : ''}
             ${hasXSKT ? '<th>XSKT</th>' : ''}
             <th>Dsố</th>
-            <th title="${avgTooltip}">BQ<br>${avgMode === 'year' ? 'Năm' : 'Tháng'}</th>
-            <th>Thưởng</th>
+            <th title="${avgTooltip}">BQ<br>${avgMode === 'year' ? 'Năm' : (avgMode === 'month' ? 'Tháng' : 'Đợt')}</th>
+            ${hasThuong ? '<th>Thưởng</th>' : ''}
             <th>Tiền nộp</th>
         </tr></thead>`;
         let htmlBody = `<tbody>`;
@@ -5113,7 +5213,7 @@ H. Nam Trực: 400_449`;
                     ${hasXSKT ? `<td>${formatNumberHiddenK(d.xskt)}</td>` : ''}
                     <td>${formatNumberHiddenK(d.totRev)}</td>
                     <td style="color:#0369a1;">${getMemberAvgText(ag.code, d.totRev, gk, isGroup)}</td>
-                    <td>${formatNumberHiddenK(d.thuong)}</td>
+                    ${hasThuong ? `<td>${formatNumberHiddenK(d.thuong)}</td>` : ''}
                     <td>${final<0?`<span class="negative-value">`:''}${formatNumberHiddenK(final)}${final<0?'</span>':''}</td>
                 </tr>`;
             });
@@ -5131,7 +5231,7 @@ H. Nam Trực: 400_449`;
                     ${hasXSKT ? `<td>${formatNumberHiddenK(g.gx)}</td>` : ''}
                     <td>${formatNumberHiddenK(g.gr)}</td>
                     <td style="color:#0369a1;">${getGroupAvgText(gk, g.gr)}</td>
-                    <td>${formatNumberHiddenK(g.gth)}</td>
+                    ${hasThuong ? `<td>${formatNumberHiddenK(g.gth)}</td>` : ''}
                     <td style="color:#c0392b;">${formatNumberHiddenK(g.gt)}</td>
                 </tr>`;
             }
@@ -5149,14 +5249,18 @@ H. Nam Trực: 400_449`;
             ${hasXSKT ? `<td style="background-color: #5d4037 !important; color: #ffffff !important;">${formatNumberHiddenK(totals.xskt)}</td>` : ''}
             <td style="background-color: #5d4037 !important; color: #ffffff !important;">${formatNumberHiddenK(totals.rev)}</td>
             <td style="background-color: #5d4037 !important; color: #ffffff !important;" title="${avgTooltip}">${totalAvgText}</td>
-            <td style="background-color: #5d4037 !important; color: #ffffff !important;">${formatNumberHiddenK(totals.th)}</td>
+            ${hasThuong ? `<td style="background-color: #5d4037 !important; color: #ffffff !important;">${formatNumberHiddenK(totals.th)}</td>` : ''}
             <td class="${totals.final>=0?'final-amount-positive':'final-amount-negative'}" style="color: #ffffff !important;">${formatNumberHiddenK(totals.final)}</td>
         </tr></tfoot>`;
 
         DOM.summaryTableContainer.innerHTML = `<table>${htmlHead}${htmlBody}${htmlFoot}</table>`;
-        DOM.summaryTitle.innerHTML = `Bảng Tổng Hợp: <span style="color:var(--primary-color)">${regVal==='all'?'Tất Cả':escapeHTML(regVal).replace(/\s*\(/g, '<br class="mobile-only-br">(')}</span>`;
+        DOM.summaryTitle.innerHTML = `TỔNG HỢP DOANH SỐ THEO ĐẠI LÝ<br><span style="color:var(--primary-color)">${regVal==='all'?'TẤT CẢ CÁC ĐƠN VỊ':escapeHTML(regVal).replace(/\s*\(/g, '<br class="mobile-only-br">(')}</span>`;
+        const isOnlyXSKTMode = DOM.cbOnlyXSKT ? DOM.cbOnlyXSKT.checked : false;
         let percent = totals.rev > 0 ? (totals.th / totals.rev * 100).toFixed(1) : 0;
-        DOM.summaryDate.innerHTML = `${getFormattedDateRange(globalSelectedDates, true)}<br>Doanh số: <b style="color:var(--danger-color)">${formatNumberHiddenK(totals.rev)}</b> - Thưởng: <b style="color:var(--primary-dark)">${formatNumberHiddenK(totals.th)}</b> (${percent}%)`;
+        const summaryStatsHtml = isOnlyXSKTMode
+            ? `Doanh số: <b style="color:var(--danger-color)">${formatNumberHiddenK(totals.rev)}</b> - Phải nộp: <b style="color:var(--primary-dark)">${formatNumberHiddenK(totals.final)}</b>`
+            : `Doanh số: <b style="color:var(--danger-color)">${formatNumberHiddenK(totals.rev)}</b> - Thưởng: <b style="color:var(--primary-dark)">${formatNumberHiddenK(totals.th)}</b> (${percent}%)`;
+        DOM.summaryDate.innerHTML = `${getFormattedDateRange(globalSelectedDates, true)}<br>${summaryStatsHtml}`;
 
         if (DOM.dailySummaryWrapper && DOM.dailySummaryWrapper.style.display !== 'none') {
             generateDailySummaryView();
@@ -5629,6 +5733,63 @@ H. Nam Trực: 400_449`;
         return { rev, datesSet };
     }
 
+    function computeAgentMonthRevenue(soSo, rows, targetMonthKey) {
+        const targetNum = parseInt(soSo, 10);
+        const datesSet = new Set();
+        if (isNaN(targetNum) || !targetMonthKey) return { rev: 0, datesSet };
+
+        const isExcludeNumeric = !!(DOM.cbExcludeNumeric_Detailed && DOM.cbExcludeNumeric_Detailed.checked);
+        const isExcludeXSKT    = !!(DOM.cbExcludeXSKT_Detailed && DOM.cbExcludeXSKT_Detailed.checked);
+        const isOnlyXSKT       = !!(DOM.cbOnlyXSKT_Detailed && DOM.cbOnlyXSKT_Detailed.checked);
+        const selectedBranch   = DOM.selBranchMode_Detailed ? DOM.selBranchMode_Detailed.value : 'all';
+        const branchPrefixes   = (typeof branchModes !== 'undefined' && branchModes[selectedBranch]?.prefixes) || [];
+        let rev = 0;
+
+        (rows || []).forEach(r => {
+            if (!r || !r.ngay || !r.ngay.startsWith(targetMonthKey)) return;
+            datesSet.add(r.ngay);
+            if (combineMode === 3) return;
+            const c = String(r.ma_dl || '').trim();
+            if (!c || parseInt(getBaseId(c), 10) !== targetNum) return;
+            if (selectedBranch !== 'all' && !branchPrefixes.some(pref => c.toUpperCase().startsWith(pref))) return;
+            if (isExcludeNumeric && /^\d+$/.test(c)) return;
+            const ldb = isOnlyXSKT ? 0 : (parseFloat(r.loto_db) || 0);
+            const lc  = isOnlyXSKT ? 0 : (parseFloat(r.loto_cap) || 0);
+            const c2  = isOnlyXSKT ? 0 : (parseFloat(r.loto_2_27) || 0);
+            const c3  = isOnlyXSKT ? 0 : (parseFloat(r.loto_3_23) || 0);
+            const x   = isExcludeXSKT ? 0 : (parseFloat(r.xskt) || 0);
+            rev += (ldb + lc + c2 + c3 + x);
+        });
+
+        if ((combineMode === 2 || combineMode === 3) && typeof extraSalesMap !== 'undefined' && extraSalesMap.size > 0) {
+            extraSalesMap.forEach((docData) => {
+                let matches = false;
+                if (docData.time_type === 'date') {
+                    matches = String(docData.time_key || '').startsWith(targetMonthKey);
+                } else if (docData.time_type === 'month') {
+                    matches = docData.time_key === targetMonthKey;
+                }
+                if (matches && Array.isArray(docData.records)) {
+                    docData.records.forEach(r => {
+                        const c = String(r.ma_dl || '').trim();
+                        if (!c || parseInt(getBaseId(c), 10) !== targetNum) return;
+                        if (selectedBranch !== 'all' && !branchPrefixes.some(pref => c.toUpperCase().startsWith(pref))) return;
+                        if (isExcludeNumeric && /^\d+$/.test(c)) return;
+                        const norm = normalizeExtraRecordFromDb(r);
+                        const ldb = isOnlyXSKT ? 0 : norm.loto_db;
+                        const lc  = isOnlyXSKT ? 0 : norm.loto_cap;
+                        const c2  = isOnlyXSKT ? 0 : norm.loto_2_27;
+                        const c3  = isOnlyXSKT ? 0 : norm.loto_3_23;
+                        const x   = isExcludeXSKT ? 0 : norm.xskt;
+                        rev += (ldb + lc + c2 + c3 + x);
+                    });
+                }
+            });
+        }
+
+        return { rev, datesSet };
+    }
+
     window.updateDetailedAgentAvgBox = function() {
         const box = document.getElementById('detailedAgentAvgBox');
         if (!box) return;
@@ -5645,6 +5806,8 @@ H. Nam Trực: 400_449`;
                 : Array.from(new Set(currentDbData.map(r => r && r.ngay).filter(Boolean))).sort());
         const cutoffDate = activeDatesArr.length > 0 ? activeDatesArr[activeDatesArr.length - 1] : '';
         const targetYear = cutoffDate ? parseInt(cutoffDate.split('-')[0], 10) : new Date().getFullYear();
+        const targetMonthKey = cutoffDate ? cutoffDate.substring(0, 7) : '';
+        const targetMonthNum = targetMonthKey ? parseInt(targetMonthKey.split('-')[1], 10) : (new Date().getMonth() + 1);
 
         const fmtAvgK = (val) => {
             const n = parseFloat(val);
@@ -5652,8 +5815,15 @@ H. Nam Trực: 400_449`;
             return Math.round(n / 1000).toLocaleString('vi-VN');
         };
 
-        const monthDays = countEffectiveDaysForAvg(activeDatesArr, periodMonths);
-        const monthRev = state.baseTongDT || 0;
+        const dayDays = countEffectiveDaysForAvg(activeDatesArr, periodMonths);
+        const periodRev = state.baseTongDT || 0;
+        const dayAvgText = fmtAvgK(periodRev / dayDays);
+
+        const monthInfo = computeAgentMonthRevenue(state.currentSoSo, currentDbData, targetMonthKey);
+        const monthDays = monthInfo.datesSet.size > 0
+            ? countEffectiveDaysForAvg(monthInfo.datesSet, periodMonths)
+            : dayDays;
+        const monthRev = monthInfo.datesSet.size > 0 ? monthInfo.rev : periodRev;
         const monthAvgText = fmtAvgK(monthRev / monthDays);
 
         let yearDaysText = '...';
@@ -5667,7 +5837,7 @@ H. Nam Trực: 400_449`;
             const ytdPMonths = (window._ytdPeriodMonthsCache && window._ytdPeriodMonthsCache[targetYear]) || periodMonths;
             const yearDays = countEffectiveDaysForAvg(ytdInfo.datesSet, ytdPMonths);
             const yearAvgText = fmtAvgK(ytdInfo.rev / yearDays);
-            yearDaysText = `${yearDays} ngày`;
+            yearDaysText = `${yearDays}N`;
             yearAvgHtml = `${yearAvgText} <span class="detailed-avg-unit">k/ngày</span>`;
             yearSubHtml = `<div class="detailed-avg-sub">Tổng năm: <b>${formatNumberHiddenK(ytdInfo.rev)}</b> (${yearDays}N)</div>`;
         }
@@ -5676,10 +5846,15 @@ H. Nam Trực: 400_449`;
         box.innerHTML = `
             <div class="detailed-avg-title" title="Đại lý: ${agentLabel}">📊 BQ Doanh số • <span style="color:#c42b1c; font-weight:900; font-size:14px;">${agentLabel}</span></div>
             <div class="detailed-avg-cards">
+                <div class="detailed-avg-card avg-day">
+                    <div class="detailed-avg-label">📅 BQ Đợt (${dayDays}N)</div>
+                    <div class="detailed-avg-val">${dayAvgText} <span class="detailed-avg-unit">k/ngày</span></div>
+                    <div class="detailed-avg-sub">Tổng đợt: <b>${formatNumberHiddenK(periodRev)}</b></div>
+                </div>
                 <div class="detailed-avg-card avg-month">
-                    <div class="detailed-avg-label">📅 BQ Tháng (${monthDays} ngày)</div>
+                    <div class="detailed-avg-label">🗓️ BQ Tháng ${targetMonthNum} (${monthDays}N)</div>
                     <div class="detailed-avg-val">${monthAvgText} <span class="detailed-avg-unit">k/ngày</span></div>
-                    <div class="detailed-avg-sub">Tổng kỳ: <b>${formatNumberHiddenK(monthRev)}</b></div>
+                    <div class="detailed-avg-sub">Tổng T${targetMonthNum}: <b>${formatNumberHiddenK(monthRev)}</b></div>
                 </div>
                 <div class="detailed-avg-card avg-year">
                     <div class="detailed-avg-label">📈 BQ Năm ${targetYear} (${yearDaysText})</div>
@@ -6370,8 +6545,8 @@ H. Nam Trực: 400_449`;
             const wb = XLSX.utils.book_new();
             const ws = {};
 
-            const regVal = DOM.regionSelect.value === 'all' ? 'TẤT CẢ' : DOM.regionSelect.value.toUpperCase();
-            const titleMain = `BẢNG BÁO CÁO TỔNG HỢP: ${regVal}`;
+            const regVal = DOM.regionSelect.value === 'all' ? 'TẤT CẢ CÁC ĐƠN VỊ' : DOM.regionSelect.value.toUpperCase();
+            const titleMain = `TỔNG HỢP DOANH SỐ THEO ĐẠI LÝ - ${regVal}`;
             
             const tempDateDiv = document.createElement("div");
             tempDateDiv.innerHTML = DOM.summaryDate.innerHTML;
@@ -6470,11 +6645,11 @@ H. Nam Trực: 400_449`;
                         cellStyle.font = { name: "Arial", sz: 10, italic: true, color: { rgb: "555555" } };
                     }
 
-                    if (!isFooter && colIdx === 1) {
+                    if (!isFooter && !isGroupMember && colIdx === 1) {
                         cellStyle.font = { name: "Arial", sz: 10, bold: true, color: { rgb: "107C41" } };
                     }
 
-                    if (isNum && num < 0 && colIdx === 9 && !isFooter) {
+                    if (isNum && num < 0 && colIdx === cells.length - 1 && !isFooter) {
                         cellStyle.font = { name: "Arial", sz: 10, bold: true, color: { rgb: "C42B1C" } };
                     }
 
@@ -6525,9 +6700,9 @@ H. Nam Trực: 400_449`;
             const wb = XLSX.utils.book_new();
             const ws = {};
 
-            const regVal = DOM.regionSelect.value === 'all' ? 'TẤT CẢ' : DOM.regionSelect.value.toUpperCase();
-            const titleMain = `BẢNG TỔNG HỢP THEO NGÀY: ${regVal}`;
-            const subTitle = DOM.dailySummarySubtitle ? DOM.dailySummarySubtitle.innerText.trim() : '';
+            const regVal = DOM.regionSelect.value === 'all' ? 'TẤT CẢ CÁC ĐƠN VỊ' : DOM.regionSelect.value.toUpperCase();
+            const titleMain = `TỔNG HỢP DOANH SỐ THEO NGÀY - ${regVal}`;
+            const subTitle = DOM.dailySummarySubtitle ? DOM.dailySummarySubtitle.innerText.trim().replace(/\s*\n\s*/g, '  |  ') : '';
 
             const styleBorderThin = {
                 top: { style: "thin", color: { rgb: "DCDDE1" } },
@@ -6624,7 +6799,8 @@ H. Nam Trực: 400_449`;
                     return;
                 }
 
-                const isMonthTotal = firstTd.innerText.trim().startsWith('Tháng') && !firstTd.innerText.includes('/');
+                const firstCellTxt = firstTd.innerText.trim();
+                const isMonthTotal = (firstCellTxt.startsWith('Tháng') && !firstCellTxt.includes('/')) || firstCellTxt === 'Tổng bán' || firstCellTxt === 'Hoa hồng' || firstCellTxt === 'Tiền nộp';
 
                 cells.forEach((td, colIdx) => {
                     let text = td.innerText.trim().replace(/\./g, '').replace(/,/g, '');
@@ -6769,8 +6945,8 @@ H. Nam Trực: 400_449`;
 
         if (distinctAgents.size === 0) {
             DOM.dailySummaryContainer.innerHTML = '<p style="padding:20px; color:#64748b; text-align:center;">Không có đại lý nào có số liệu XSKT phù hợp với bộ lọc hiện tại.</p>';
-            const titleTo = regVal !== 'all' ? `: ${regVal}` : '';
-            if (DOM.dailySummaryTitle) DOM.dailySummaryTitle.innerHTML = escapeHTML('Tổng Hợp Theo Ngày — Chỉ XSKT (0 đại lý)' + titleTo).replace(/\s*\(/g, '<br class="mobile-only-br">(');
+            const dailyUnitHtml = regVal === 'all' ? 'TẤT CẢ CÁC ĐƠN VỊ' : escapeHTML(regVal).replace(/\s*\(/g, '<br class="mobile-only-br">(');
+            if (DOM.dailySummaryTitle) DOM.dailySummaryTitle.innerHTML = `TỔNG HỢP DOANH SỐ THEO NGÀY — XSKT (0 đại lý)<br><span style="color:var(--primary-color)">${dailyUnitHtml}</span>`;
             if (DOM.dailySummarySubtitle) DOM.dailySummarySubtitle.textContent = (typeof getFormattedDateRange === 'function' ? getFormattedDateRange(globalSelectedDates, true) : dateRangeText);
             return;
         }
@@ -6859,6 +7035,7 @@ H. Nam Trực: 400_449`;
             <tbody>`;
 
         let monthIdx = 0;
+        const isMultiMonthXskt = daysByMonth.size > 1;
 
         daysByMonth.forEach((days, mkey) => {
             const [yStr, mStr] = mkey.split('|');
@@ -6876,18 +7053,20 @@ H. Nam Trực: 400_449`;
             monthIdx++;
 
             if (isMonthlySummary) {
-                // Tháng gộp cả tháng: Chỉ hiển thị 1 dòng duy nhất cho tháng đó!
-                const singleDay = days[0];
-                const monthTotal = xsktDayTotalMap.get(singleDay) || 0;
+                // Tháng gộp cả tháng: chỉ in dòng Tháng khi xem nhiều tháng
+                if (isMultiMonthXskt) {
+                    const singleDay = days[0];
+                    const monthTotal = xsktDayTotalMap.get(singleDay) || 0;
 
-                html += `<tr style="background:#0b592e; color:#ffffff; font-weight:700;">
-                    <td class="col-ngay" style="${tdMonthDateStyle}">Tháng ${thang}</td>
-                    ${sortedAgents.map(ag => {
-                        const val = xsktDayAgentMap.get(`${singleDay}|${ag}`) || 0;
-                        return `<td style="${tdMonthAgentStyle}">${val > 0 ? fmtK(val) : '—'}</td>`;
-                    }).join('')}
-                    <td style="${tdMonthTotalStyle}">${fmtK(monthTotal)}</td>
-                </tr>`;
+                    html += `<tr style="background:#0b592e; color:#ffffff; font-weight:700;">
+                        <td class="col-ngay" style="${tdMonthDateStyle}">Tháng ${thang}</td>
+                        ${sortedAgents.map(ag => {
+                            const val = xsktDayAgentMap.get(`${singleDay}|${ag}`) || 0;
+                            return `<td style="${tdMonthAgentStyle}">${val > 0 ? fmtK(val) : '—'}</td>`;
+                        }).join('')}
+                        <td style="${tdMonthTotalStyle}">${fmtK(monthTotal)}</td>
+                    </tr>`;
+                }
             } else {
                 // Tháng chi tiết từng ngày
                 let monthTotal = 0;
@@ -6911,8 +7090,8 @@ H. Nam Trực: 400_449`;
                     </tr>`;
                 });
 
-                // Nếu tháng có từ 2 ngày trở lên: in dòng subtotal Tháng (giữ lại dòng Tháng 8 theo đúng yêu cầu)
-                if (days.length > 1) {
+                // Khi xem nhiều tháng: in thêm dòng subtotal Tháng
+                if (isMultiMonthXskt && days.length > 1) {
                     html += `<tr style="background:#0b592e; color:#ffffff; font-weight:700;">
                         <td class="col-ngay" style="${tdMonthDateStyle}">Tháng ${thang}</td>
                         ${sortedAgents.map(ag => {
@@ -6925,11 +7104,77 @@ H. Nam Trực: 400_449`;
             }
         });
 
+        let grandXsktRev = 0;
+        xsktDayTotalMap.forEach(v => { grandXsktRev += v; });
+        const grandXsktCom = grandXsktRev * 0.1;
+        const grandXsktFinal = grandXsktRev - grandXsktCom;
+
+        if (isMultiMonthXskt) {
+            html += `<tr style="background:#e2e8f0; height:6px;">
+                <td colspan="${sortedAgents.length + 2}" style="padding:0; border:1px solid #cbd5e1; height:6px; background:#e2e8f0;"></td>
+            </tr>`;
+        }
+
+        const tdComDateStyle = tdMonthDateStyle
+            .replace('#0b592e', '#eff6ff')
+            .replace('#ffffff', '#1e3a8a')
+            .replace(/border-bottom:[^;]+;/, 'border-bottom: 1px solid #bfdbfe;')
+            .replace(/border-right:[^;]+;/, 'border-right: 1px solid #bfdbfe;');
+        const tdComAgentStyle = tdMonthAgentStyle
+            .replace('#ffffff', '#1d4ed8')
+            .replace(/border-bottom:[^;]+;/, 'border-bottom: 1px solid #bfdbfe;')
+            .replace(/border-right:[^;]+;/, 'border-right: 1px solid #bfdbfe;');
+        const tdComTotalStyle = tdMonthTotalStyle
+            .replace('#86efac', '#1e3a8a')
+            .replace(/border-bottom:[^;]+;/, 'border-bottom: 1px solid #bfdbfe;');
+
+        const tdPayDateStyle = tdMonthDateStyle
+            .replace('#0b592e', '#0a246a')
+            .replace(/border-bottom:[^;]+;/, 'border-bottom: 1px solid #1e3a8a;')
+            .replace(/border-right:[^;]+;/, 'border-right: 1px solid #1e3a8a;');
+        const tdPayAgentStyle = tdMonthAgentStyle
+            .replace(/border-bottom:[^;]+;/, 'border-bottom: 1px solid #1e3a8a;')
+            .replace(/border-right:[^;]+;/, 'border-right: 1px solid #1e3a8a;');
+        const tdPayTotalStyle = tdMonthTotalStyle
+            .replace('#86efac', '#fde047')
+            .replace(/border-bottom:[^;]+;/, 'border-bottom: 1px solid #1e3a8a;');
+
+        // 1. Tổng bán
+        html += `<tr style="background:#0b592e; color:#ffffff; font-weight:700;">
+            <td class="col-ngay" style="${tdMonthDateStyle}">Tổng bán</td>
+            ${sortedAgents.map(ag => {
+                const val = xsktAgentTotalMap.get(ag) || 0;
+                return `<td style="${tdMonthAgentStyle}">${val > 0 ? fmtK(val) : '—'}</td>`;
+            }).join('')}
+            <td style="${tdMonthTotalStyle}">${fmtK(grandXsktRev)}</td>
+        </tr>`;
+
+        // 2. Hoa hồng (10%)
+        html += `<tr style="background:#eff6ff; color:#1d4ed8; font-weight:700;" title="Hoa hồng XSKT 10%">
+            <td class="col-ngay" style="${tdComDateStyle}">Hoa hồng</td>
+            ${sortedAgents.map(ag => {
+                const val = xsktAgentTotalMap.get(ag) || 0;
+                return `<td style="${tdComAgentStyle}">${val > 0 ? fmtK(val * 0.1) : '—'}</td>`;
+            }).join('')}
+            <td style="${tdComTotalStyle}">${fmtK(grandXsktCom)}</td>
+        </tr>`;
+
+        // 3. Tiền nộp (Tổng bán - Hoa hồng)
+        html += `<tr style="background:#0a246a; color:#ffffff; font-weight:700;">
+            <td class="col-ngay" style="${tdPayDateStyle}">Tiền nộp</td>
+            ${sortedAgents.map(ag => {
+                const val = xsktAgentTotalMap.get(ag) || 0;
+                return `<td style="${tdPayAgentStyle}">${val > 0 ? fmtK(val - val * 0.1) : '—'}</td>`;
+            }).join('')}
+            <td style="${tdPayTotalStyle}">${fmtK(grandXsktFinal)}</td>
+        </tr>`;
+
         html += `</tbody></table>`;
 
-        const titleTo = regVal !== 'all' ? `: ${regVal}` : '';
-        if (DOM.dailySummaryTitle) DOM.dailySummaryTitle.innerHTML = escapeHTML(`Tổng Hợp Theo Ngày — Chỉ XSKT (${sortedAgents.length} đại lý bán)` + titleTo).replace(/\s*\(/g, '<br class="mobile-only-br">(');
-        if (DOM.dailySummarySubtitle) DOM.dailySummarySubtitle.textContent = (typeof getFormattedDateRange === 'function' ? getFormattedDateRange(globalSelectedDates, true) : dateRangeText);
+        const dailyUnitHtml = regVal === 'all' ? 'TẤT CẢ CÁC ĐƠN VỊ' : escapeHTML(regVal).replace(/\s*\(/g, '<br class="mobile-only-br">(');
+        if (DOM.dailySummaryTitle) DOM.dailySummaryTitle.innerHTML = `TỔNG HỢP DOANH SỐ THEO NGÀY — XSKT (${sortedAgents.length} đại lý bán)<br><span style="color:var(--primary-color)">${dailyUnitHtml}</span>`;
+        const xsktRangeText = (typeof getFormattedDateRange === 'function' ? getFormattedDateRange(globalSelectedDates, true) : dateRangeText);
+        if (DOM.dailySummarySubtitle) DOM.dailySummarySubtitle.innerHTML = `${escapeHTML(xsktRangeText)}<br>Doanh số: <b style="color:var(--danger-color)">${formatNumberHiddenK(grandXsktRev)}</b> - Phải nộp: <b style="color:var(--primary-dark)">${formatNumberHiddenK(grandXsktFinal)}</b>`;
 
         DOM.dailySummaryContainer.innerHTML = html;
     }
@@ -7660,10 +7905,12 @@ H. Nam Trực: 400_449`;
 
         html += '</tbody></table>';
 
-        const titleTo = regVal !== 'all' ? `: ${regVal}` : '';
+        const dailyUnitHtml = regVal === 'all' ? 'TẤT CẢ CÁC ĐƠN VỊ' : escapeHTML(regVal).replace(/\s*\(/g, '<br class="mobile-only-br">(');
         const modeLabel = isExcludeXSKT ? ' (Không XSKT)' : '';
-        if (DOM.dailySummaryTitle) DOM.dailySummaryTitle.innerHTML = escapeHTML('Tổng Hợp Theo Ngày' + titleTo + modeLabel).replace(/\s*\(/g, '<br class="mobile-only-br">(');
-        if (DOM.dailySummarySubtitle) DOM.dailySummarySubtitle.textContent = (typeof getFormattedDateRange === 'function' ? getFormattedDateRange(sortedDays, true) : dateRangeText);
+        if (DOM.dailySummaryTitle) DOM.dailySummaryTitle.innerHTML = `TỔNG HỢP DOANH SỐ THEO NGÀY${escapeHTML(modeLabel)}<br><span style="color:var(--primary-color)">${dailyUnitHtml}</span>`;
+        const dailyRangeText = (typeof getFormattedDateRange === 'function' ? getFormattedDateRange(sortedDays, true) : dateRangeText);
+        const dailyPercent = grandTotRev > 0 ? (grandThuong / grandTotRev * 100).toFixed(1) : 0;
+        if (DOM.dailySummarySubtitle) DOM.dailySummarySubtitle.innerHTML = `${escapeHTML(dailyRangeText)}<br>Doanh số: <b style="color:var(--danger-color)">${formatNumberHiddenK(grandTotRev)}</b> - Thưởng: <b style="color:var(--primary-dark)">${formatNumberHiddenK(grandThuong)}</b> (${dailyPercent}%)`;
 
         DOM.dailySummaryContainer.innerHTML = html;
     }
@@ -7768,7 +8015,8 @@ H. Nam Trực: 400_449`;
                     chiTieu: parseFloat(item.chi_tieu) || 0,
                     chiTieu2: parseFloat(item.chi_tieu_2) || 0,
                     veBoc: parseFloat(item.ve_boc) || 0,
-                    veBocTH: parseFloat(item.ve_boc_th) || 0
+                    veBocTH: parseFloat(item.ve_boc_th) || 0,
+                    nonDrawDays: parseInt(item.ngay_ngung_quay, 10) || 0
                 };
             });
             populateKeHoachYears();
@@ -7841,6 +8089,11 @@ H. Nam Trực: 400_449`;
         if (!DOM.khSelectTo || !DOM.khSelectNam) return;
         const tenTo = DOM.khSelectTo.value;
         const nam   = parseInt(DOM.khSelectNam.value);
+        const inpNonDraw = document.getElementById('khNonDrawDays');
+        if (inpNonDraw) {
+            const nd = getNonDrawDaysForYear(nam);
+            inpNonDraw.value = nd > 0 ? String(nd) : '';
+        }
         const grid  = DOM.khMonthGrid;
         if (!grid) return;
 
@@ -7979,6 +8232,16 @@ H. Nam Trực: 400_449`;
                 upsertRows.push({ ten_to: tenTo, nam, thang, chi_tieu: valCT1, chi_tieu_2: valCT2, ve_boc: valVB, ve_boc_th: valVBTH });
             }
         }
+        const valNonDraw = parseNum(document.getElementById('khNonDrawDays')?.value || '');
+        const prevNonDraw = getNonDrawDaysForYear(nam);
+        if (valNonDraw > 0 || prevNonDraw > 0) {
+            const existingAllYear0 = upsertRows.find(r => r.ten_to === 'Tất Cả' && r.nam === nam && r.thang === 0);
+            if (existingAllYear0) {
+                existingAllYear0.ngay_ngung_quay = valNonDraw;
+            } else {
+                upsertRows.push({ ten_to: 'Tất Cả', nam, thang: 0, ngay_ngung_quay: valNonDraw });
+            }
+        }
         if (!upsertRows.length) { showNotification('Không có dữ liệu để lưu.', 'error'); return; }
         showLoading();
         try {
@@ -7992,6 +8255,12 @@ H. Nam Trực: 400_449`;
 
             await loadKeHoach();
             loadKeHoachEditor();
+            if (typeof generateSummaryView === 'function' && currentDbData.length > 0) {
+                generateSummaryView();
+            }
+            if (typeof updateDetailedAgentAvgBox === 'function' && state.currentSoSo) {
+                updateDetailedAgentAvgBox();
+            }
             if (DOM.dailySummaryWrapper && DOM.dailySummaryWrapper.style.display !== 'none') {
                 generateDailySummaryView();
             }
