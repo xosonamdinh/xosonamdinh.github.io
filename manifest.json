@@ -1,12 +1,13 @@
 {
   "name": "Báo Cáo XSKT Nam Định",
   "short_name": "XSKT Nam Định",
-  "description": "Hệ thống báo cáo doanh số & quản lý đại lý XSKT Nam Định",
+  "description": "Phần mềm theo dõi và báo cáo doanh số đại lý XSKT Nam Định",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#eef1f5",
-  "theme_color": "#0a246a",
+  "background_color": "#F8FAFC",
+  "theme_color": "#0F2958",
+  "orientation": "portrait-primary",
   "icons": [
     {
       "src": "icon-192.png",

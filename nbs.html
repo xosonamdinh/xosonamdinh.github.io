@@ -8,65 +8,77 @@
     <meta http-equiv="Expires" content="0">
     <title>Báo cáo - NAM ĐỊNH</title>
     <link rel="manifest" href="manifest.json">
-    <meta name="theme-color" content="#0a246a">
+    <meta name="theme-color" content="#0F2958">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="default">
     <link rel="apple-touch-icon" href="icon-192.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
 
-    <script src="https://cdn.jsdelivr.net/npm/xlsx-js-style@1.2.0/dist/xlsx.bundle.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <!-- xlsx-js-style & html2canvas được tải động (lazy-load) khi cần xuất Excel / chụp ảnh -->
 
     <!-- Firebase App, Auth & Firestore SDK (compat) -->
     <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-auth-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
-
     <style>
         :root {
-            --primary-color: #0a246a; /* Classic Windows Server 2000 Navy */
-            --primary-dark: #001547;
-            --secondary-color: #ece9d8;
-            --header-bg: #0a246a;
-            --header-text: #ffffff;
-            --body-bg: #eef1f5; /* Clean neutral web background */
-            --container-bg: #ffffff; /* Clean white card container */
-            --text-color: #000000;
-            --text-light: #444444;
-            --border-color: #7f9db9; /* Crisp 1px flat Win2K border */
-            --success-color: #0b6a38;
-            --danger-color: #a80000;
-            --warning-color: #c95100;
-            --logo-color: #0a246a;
+            --primary-color: #0F2958; /* Executive Navy */
+            --primary-dark: #091B3A;
+            --accent-color: #1D4ED8;
+            --secondary-color: #F8FAFC;
+            --header-bg: #0F2958;
+            --header-text: #FFFFFF;
+            --body-bg: #F1F5F9; /* Clean cool slate canvas */
+            --container-bg: #FFFFFF;
+            --text-color: #0F172A;
+            --text-light: #475569;
+            --border-color: #CBD5E1;
+            --border-subtle: #E2E8F0;
+            --success-color: #15803D;
+            --danger-color: #B91C1C;
+            --warning-color: #B45309;
+            --logo-color: #0F2958;
         }
 
         * { 
             box-sizing: border-box; 
             -webkit-tap-highlight-color: transparent; 
             touch-action: manipulation;
-            border-radius: 0px !important; /* Flat 2D square corners everywhere */
         }
 
         html, body {
             touch-action: manipulation;
             -ms-touch-action: manipulation;
+            max-width: 100%;
+            overflow-x: hidden;
         }
 
         body {
-            font-family: Tahoma, "Segoe UI", Arial, sans-serif;
+            font-family: 'Be Vietnam Pro', 'Segoe UI', -apple-system, BlinkMacSystemFont, Tahoma, Arial, sans-serif;
             margin: 0; padding: 12px;
             background-color: var(--body-bg); color: var(--text-color);
-            font-size: 13px; line-height: 1.4;
+            font-size: 13px; line-height: 1.45;
             -webkit-font-smoothing: antialiased;
+        }
+        button, .tab-btn, .home-menu-btn, .summary-tab-btn {
             user-select: none;
             -webkit-user-select: none;
         }
+        .ui-ico {
+            flex-shrink: 0;
+            display: inline-block;
+            vertical-align: middle;
+        }
 
-        /* 2D FLAT PAGE CONTAINERS */
+        /* EXECUTIVE NAVY & SLATE CONTAINERS */
         .page {
             background-color: var(--container-bg);
-            border: 1px solid #7f9db9;
-            box-shadow: 1px 1px 0px rgba(0, 0, 0, 0.1);
+            border: 1px solid var(--border-subtle);
+            border-radius: 12px;
+            box-shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
             position: relative; 
             margin: 0 auto;
         }
@@ -75,64 +87,186 @@
             max-width: 540px !important; 
             margin: 20px auto; 
             padding: 24px 20px; 
-            background: #ffffff; 
+            background: #FFFFFF; 
         }
         #mainPage { 
             max-width: 1260px; 
-            margin: 15px auto; 
-            padding: 16px; 
-            border: 1px solid #7f9db9; 
-            background: #ffffff; 
+            margin: 12px auto; 
+            padding: 14px 16px; 
+            border: 1px solid var(--border-subtle); 
+            background: #FFFFFF; 
         }
 
-        h2 { font-size: 20px; font-weight: 800; text-align: center; color: var(--text-color); margin-bottom: 12px; }
-        h3 { font-size: 16px; font-weight: 700; text-align: center; color: var(--text-color); margin: 12px 0 8px 0; }
+        h2 { font-size: 20px; font-weight: 800; text-align: center; color: var(--primary-color); margin-bottom: 12px; letter-spacing: -0.2px; }
+        h3 { font-size: 15.5px; font-weight: 800; text-align: center; color: var(--primary-color); margin: 10px 0 6px 0; }
         h4 { margin-top: 0; text-align: center; color: var(--text-color); font-weight: 600;}
         .report-date { 
             text-align: center; 
             font-weight: 600; 
-            margin-top: -5px; 
-            margin-bottom: 12px; 
+            margin-top: -2px; 
+            margin-bottom: 10px; 
             color: var(--text-light); 
-            font-size: 13px;
+            font-size: 12.5px;
             white-space: normal !important;
             word-break: break-word !important;
             line-height: 1.4 !important;
-            padding: 0 5px;
+            padding: 0 4px;
         }
 
         .simple-animated-logo { text-align: center; margin-bottom: 10px; cursor: pointer; display: flex; justify-content: center; align-items: center; }
-        .main-page-logo { margin-bottom: 12px; margin-top: 4px; }
+        .main-page-logo { margin-bottom: 10px; margin-top: 0; }
+
+        /* COMPACT APP TOPBAR */
+        .app-topbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            padding: 2px 4px 10px 4px;
+            margin-bottom: 10px;
+            border-bottom: 1px solid var(--border-subtle);
+            cursor: default;
+        }
+        .app-brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+            text-align: left;
+            min-width: 0;
+        }
+        .app-brand-logo {
+            width: 40px;
+            height: 40px;
+            object-fit: contain;
+            flex-shrink: 0;
+        }
+        .app-brand-text { min-width: 0; }
+        .app-brand-title {
+            font-size: 15px;
+            font-weight: 800;
+            color: #0F2958;
+            letter-spacing: 0.2px;
+            line-height: 1.2;
+        }
+        .app-brand-sub {
+            font-size: 11px;
+            font-weight: 500;
+            color: #64748B;
+            line-height: 1.2;
+        }
+        .topbar-home-btn {
+            padding: 6px 12px;
+            font-size: 12px;
+            font-weight: 700;
+            background: #F8FAFC;
+            color: #334155;
+            border: 1px solid #CBD5E1;
+            border-radius: 999px;
+            box-shadow: none;
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+        .topbar-home-btn:hover {
+            background: #EFF6FF;
+            border-color: #93C5FD;
+            color: #0F2958;
+        }
+
+        /* KPI SUMMARY STRIP */
+        .report-date-line {
+            display: block;
+            font-size: 12.5px;
+            font-weight: 600;
+            color: #475569;
+            margin-bottom: 6px;
+        }
+        .kpi-strip {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 8px;
+            max-width: 620px;
+            margin: 4px auto 10px auto;
+        }
+        .kpi-strip--2 {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            max-width: 420px;
+        }
+        .kpi-card {
+            background: #F8FAFC;
+            border: 1px solid #E2E8F0;
+            border-radius: 8px;
+            padding: 7px 10px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 2px;
+            min-width: 0;
+        }
+        .kpi-label {
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 0.4px;
+            color: #64748B;
+            text-transform: uppercase;
+            white-space: nowrap;
+        }
+        .kpi-val {
+            font-size: 16px;
+            font-weight: 800;
+            line-height: 1.25;
+            font-variant-numeric: tabular-nums;
+            white-space: nowrap;
+        }
+        .kpi-card--rev { background: #FEF2F2; border-color: #FECACA; }
+        .kpi-card--rev .kpi-val { color: #B91C1C; }
+        .kpi-card--bonus, .kpi-card--pay { background: #EFF6FF; border-color: #BFDBFE; }
+        .kpi-card--bonus .kpi-val, .kpi-card--pay .kpi-val { color: #0F2958; }
+        .kpi-card--rate.kpi-rate--low { background: #F0FDF4; border-color: #BBF7D0; }
+        .kpi-card--rate.kpi-rate--low .kpi-val { color: #15803D; }
+        .kpi-card--rate.kpi-rate--mid { background: #FFFBEB; border-color: #FDE68A; }
+        .kpi-card--rate.kpi-rate--mid .kpi-val { color: #B45309; }
+        .kpi-card--rate.kpi-rate--high { background: #FEF2F2; border-color: #FECACA; }
+        .kpi-card--rate.kpi-rate--high .kpi-val { color: #B91C1C; }
 
         .controls-panel { 
             display: flex; 
             flex-direction: column; 
-            gap: 12px; 
-            margin-bottom: 12px; 
+            gap: 10px; 
+            margin-bottom: 10px; 
             padding: 12px; 
-            background: #ffffff; 
-            border: 1px solid #7f9db9; 
+            background: #FFFFFF; 
+            border: 1px solid var(--border-subtle); 
+            border-radius: 8px;
             position: relative; 
-            box-shadow: none;
+            box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
         }
         label { font-weight: 700; color: var(--text-color); font-size: 12.5px; margin-bottom: 4px; display: block; }
         input[type="text"], input[type="number"], input[type="password"], select, textarea { 
             padding: 6px 8px; 
-            border: 1px solid #7f9db9; 
+            border: 1px solid var(--border-color); 
+            border-radius: 6px;
             width: 100%; 
             font-size: 13px; 
-            background: #ffffff; 
+            background: #FFFFFF; 
             color: var(--text-color); 
             font-family: inherit;
+            transition: border-color 0.15s ease, box-shadow 0.15s ease;
         }
-        input:focus, textarea:focus, select:focus { border-color: var(--primary-color); outline: 1px dotted #0a246a; }
-        input[type="file"] { padding: 6px; background: #ffffff; border: 1px solid #7f9db9; width: 100%; font-size: 12px; }
+        input:focus, textarea:focus, select:focus {
+            border-color: var(--accent-color);
+            box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.12);
+            outline: none;
+        }
+        input[type="file"] { padding: 6px; background: #F8FAFC; border: 1px dashed #CBD5E1; border-radius: 6px; width: 100%; font-size: 12px; }
 
         button { 
             cursor: pointer; 
-            background: #ece9d8; 
-            color: #000000; 
-            border: 1px solid #7f9db9; 
+            background: #FFFFFF; 
+            color: var(--text-color); 
+            border: 1px solid var(--border-color); 
+            border-radius: 6px;
             font-weight: 700; 
             padding: 6px 14px; 
             font-size: 13px; 
@@ -141,44 +275,140 @@
             justify-content: center; 
             gap: 6px; 
             font-family: inherit;
-            box-shadow: 1px 1px 0px rgba(0,0,0,0.15);
+            box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05);
+            transition: all 0.15s ease;
         }
-        button:hover { background-color: #d8e5f2; border-color: #0a246a; color: #0a246a; }
-        button:active { background-color: #b8cfe5; border-color: #0a246a; box-shadow: inset 1px 1px 0px rgba(0,0,0,0.3); }
-        button.primary { background-color: #0a246a; color: #ffffff; border: 1px solid #000000; }
-        button.primary:hover { background-color: #10348a; color: #ffffff; }
-        button.secondary { background-color: #ece9d8; color: var(--text-color); border: 1px solid #7f9db9; }
-        button.secondary:hover { background-color: #e0dcd0; }
-        button.success { background-color: var(--success-color); color: #ffffff; border: 1px solid #064022; }
-        button.success:hover { background-color: #0e8546; }
-        button.danger { background-color: var(--danger-color); color: #ffffff; border: 1px solid #6b0000; }
-        button.danger:hover { background-color: #c40000; }
-        button.warning { background-color: var(--warning-color); color: #ffffff; border: 1px solid #8e2600; }
-        button.info { background-color: #0a246a; color: #ffffff; border: 1px solid #000000; }
+        button:hover { background-color: #F8FAFC; border-color: #94A3B8; color: var(--primary-color); }
+        button:active { background-color: #E2E8F0; border-color: var(--primary-color); transform: translateY(0.5px); box-shadow: none; }
+        button.primary { background-color: var(--primary-color); color: #FFFFFF; border: 1px solid var(--primary-color); }
+        button.primary:hover { background-color: #163875; color: #FFFFFF; border-color: #163875; }
+        button.secondary { background-color: #FFFFFF; color: #334155; border: 1px solid #CBD5E1; }
+        button.secondary:hover { background-color: #F8FAFC; border-color: #94A3B8; color: #0F172A; }
+        button.success { background-color: var(--success-color); color: #FFFFFF; border: 1px solid var(--success-color); }
+        button.success:hover { background-color: #166534; border-color: #166534; color: #FFFFFF; }
+        button.danger { background-color: var(--danger-color); color: #FFFFFF; border: 1px solid var(--danger-color); }
+        button.danger:hover { background-color: #991B1B; border-color: #991B1B; color: #FFFFFF; }
+        button.warning { background-color: var(--warning-color); color: #FFFFFF; border: 1px solid var(--warning-color); }
+        button.info { background-color: var(--accent-color); color: #FFFFFF; border: 1px solid var(--accent-color); }
 
-        .home-menu-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 12px; margin-bottom: 14px; }
+        .home-menu-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 4px; margin-bottom: 12px; }
         .home-menu-btn { 
             padding: 10px 8px; 
             font-size: 13px; 
             font-weight: 700; 
             text-align: center; 
-            background-color: #ffffff; 
-            color: #0a246a; 
-            border: 1px solid #7f9db9; 
-            box-shadow: 1px 1px 0px rgba(0,0,0,0.1); 
+            background-color: #FFFFFF; 
+            color: var(--primary-color); 
+            border: 1px solid var(--border-color); 
+            border-radius: 8px;
+            box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05); 
         }
-        .home-menu-btn:hover { border-color: var(--primary-color); background-color: #d8e5f2; color: var(--primary-color); }
-        .nav-header { border-bottom: 1px solid #7f9db9; padding-bottom: 8px; margin-bottom: 10px; background: #ece9d8; }
-        .back-btn { background-color: var(--primary-color) !important; color: #ffffff !important; padding: 6px 12px !important; font-size: 12.5px !important; border: 1px solid #000000 !important; }
-        .back-btn:hover { background-color: #10348a !important; }
+        .home-menu-btn:hover { border-color: var(--accent-color); background-color: #EFF6FF; color: var(--accent-color); }
+        .nav-header { border: 1px solid var(--border-subtle); border-radius: 8px; padding: 8px 10px; margin-bottom: 10px; background: #F8FAFC; }
+        .back-btn { padding: 6px 12px !important; font-size: 12.5px !important; border-radius: 6px; font-weight: 700; }
+        .back-btn.nav-btn-primary { background-color: var(--primary-color) !important; color: #FFFFFF !important; border: 1px solid var(--primary-color) !important; }
+        .back-btn.nav-btn-primary:hover { background-color: #163875 !important; }
+        .back-btn.nav-btn-outline { background-color: #FFFFFF !important; color: #0F2958 !important; border: 1px solid #CBD5E1 !important; box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04) !important; }
+        .back-btn.nav-btn-outline:hover { background-color: #EFF6FF !important; border-color: #93C5FD !important; }
+        .nav-btn-plan .ui-ico { color: #1D4ED8; }
+        .nav-btn-dir .ui-ico { color: #15803D; }
 
-        #summaryTableContainer { width: 100%; max-height: calc(100vh - 310px); min-height: 350px; overflow: auto; border: 1px solid #7f9db9; background: #fff; -webkit-overflow-scrolling: touch; }
+        /* TOGGLE FILTER CHIPS */
+        .filter-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 4px 10px;
+            background: #FFFFFF;
+            border: 1px solid #CBD5E1;
+            border-radius: 999px;
+            font-size: 12.5px;
+            font-weight: 600;
+            color: #334155;
+            cursor: pointer;
+            margin: 0;
+            white-space: nowrap;
+            transition: all 0.15s ease;
+        }
+        .filter-chip:hover { border-color: #94A3B8; background: #F8FAFC; }
+        .filter-chip input[type="checkbox"] {
+            margin: 0;
+            width: 14px;
+            height: 14px;
+            accent-color: #1D4ED8;
+            flex-shrink: 0;
+            cursor: pointer;
+        }
+        .filter-chip--danger input[type="checkbox"] { accent-color: #B91C1C; }
+        .filter-chip--warn input[type="checkbox"] { accent-color: #B45309; }
+        .filter-chip--danger:has(input:checked) {
+            background: #FEF2F2;
+            border-color: #FCA5A5;
+            color: #B91C1C;
+            font-weight: 700;
+        }
+        .filter-chip--warn:has(input:checked) {
+            background: #FFFBEB;
+            border-color: #FCD34D;
+            color: #B45309;
+            font-weight: 700;
+        }
+        .filter-chip--accent:has(input:checked) {
+            background: #EFF6FF;
+            border-color: #93C5FD;
+            color: #1D4ED8;
+            font-weight: 700;
+        }
+
+        /* SEGMENTED SUMMARY TABS */
+        .summary-tab-switcher {
+            display: flex;
+            gap: 4px;
+            background: #F1F5F9;
+            padding: 4px;
+            border: 1px solid #E2E8F0;
+            border-radius: 8px;
+            margin-bottom: 10px;
+        }
+        .summary-tab-btn {
+            flex: 1;
+            padding: 8px 10px;
+            font-size: 13px;
+            font-weight: 700;
+            border-radius: 6px;
+            border: 1px solid transparent;
+            background: transparent;
+            color: #475569;
+            box-shadow: none;
+            cursor: pointer;
+        }
+        .summary-tab-btn:hover { background: #E2E8F0; color: #0F172A; }
+        .summary-tab-btn.active {
+            background: #0F2958;
+            color: #FFFFFF;
+            border-color: #0F2958;
+            box-shadow: 0 1px 3px rgba(15, 23, 42, 0.14);
+        }
+
+        #summaryTableContainer { width: 100%; max-height: calc(100vh - 280px); min-height: 350px; overflow: auto; border: 1px solid var(--border-color); border-radius: 8px; background: #FFFFFF; box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04); -webkit-overflow-scrolling: touch; }
         #reportContainer { width: 100%; max-width: 750px; margin: 0 auto; overflow-x: auto; -webkit-overflow-scrolling: touch; }
         
-        table { border-collapse: separate; border-spacing: 0; width: 100%; background: white; margin: 0 auto; }
-        th, td { border-right: 1px solid #7f9db9; border-bottom: 1px solid #7f9db9; padding: 6px 5px; text-align: center; vertical-align: middle; font-size: 12.5px; white-space: nowrap; }
-        th { background: #0a246a; color: #ffffff; font-weight: 700; position: sticky; top: 0; z-index: 20; border-top: none; border-right: 1px solid #5a7fa8; }
+        table { border-collapse: separate; border-spacing: 0; width: 100%; background: #FFFFFF; margin: 0 auto; font-variant-numeric: tabular-nums; }
+        th, td { border-right: 1px solid #E2E8F0; border-bottom: 1px solid #E2E8F0; padding: 7px 6px; text-align: center; vertical-align: middle; font-size: 12.5px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+        th { background: #0F2958; color: #FFFFFF; font-weight: 700; position: sticky; top: 0; z-index: 20; border-top: none; border-right: 1px solid rgba(255,255,255,0.14); border-bottom: 1px solid #091B3A; }
         
+        #summaryTableContainer table th:nth-child(n+3),
+        #summaryTableContainer table td:nth-child(n+3) {
+            text-align: right;
+            padding-right: 10px;
+        }
+        #summaryTableContainer table th:nth-child(1),
+        #summaryTableContainer table td:nth-child(1),
+        #summaryTableContainer table th:nth-child(2),
+        #summaryTableContainer table td:nth-child(2) {
+            text-align: center;
+        }
+
         #summaryTableContainer table th:nth-child(2),
         #summaryTableContainer table tbody td:nth-child(2) {
             position: sticky;
@@ -187,52 +417,63 @@
             width: 65px;
             min-width: 65px;
             max-width: 65px;
-            box-shadow: 2px 0 0px #7f9db9;
+            box-shadow: 2px 0 4px rgba(15, 23, 42, 0.08);
         }
 
         #summaryTableContainer table th:nth-child(2) {
             z-index: 25;
-            background: #0a246a !important;
-            border-right: 1px solid #5a7fa8 !important;
+            background: #0F2958 !important;
+            border-right: 1px solid rgba(255,255,255,0.18) !important;
         }
 
         #summaryTableContainer table tbody tr.single-agent-row td:nth-child(2),
         #summaryTableContainer table tbody tr.group-member-row td:nth-child(2) {
-            background: #ffffff !important;
+            background: #FFFFFF !important;
+        }
+        #summaryTableContainer table tbody tr.single-agent-row:nth-child(even) td {
+            background-color: #F8FAFC;
+        }
+        #summaryTableContainer table tbody tr.single-agent-row:nth-child(even) td:nth-child(2) {
+            background-color: #F8FAFC !important;
+        }
+        #summaryTableContainer table tbody tr:hover td {
+            background-color: #EFF6FF !important;
         }
 
+        #summaryTableContainer table tbody tr.group-total-row td,
         #summaryTableContainer table tbody tr.group-total-row td:nth-child(2) {
-            background: #fafafa !important;
+            background: #F1F5F9 !important;
+            border-top: 1px solid #CBD5E1;
         }
 
         #summaryTotalRow td { 
-            background-color: #0a246a !important; 
-            color: #ffffff !important; 
+            background-color: #0F2958 !important; 
+            color: #FFFFFF !important; 
             font-weight: 700; 
             position: sticky; 
             bottom: 0; 
             z-index: 20; 
-            border-right: 1px solid #5a7fa8 !important;
+            border-right: 1px solid rgba(255,255,255,0.15) !important;
         }
         
         #summaryTotalRow td:nth-child(2) {
             position: sticky;
             left: 0;
             z-index: 30;
-            background-color: #0a246a !important;
-            box-shadow: 2px 0 0px #000000;
+            background-color: #0F2958 !important;
+            box-shadow: 2px 0 4px rgba(15, 23, 42, 0.16);
         }
 
-        .group-total-row td { background-color: #fafafa; font-weight: bold; }
+        .group-total-row td { background-color: #F1F5F9; font-weight: bold; }
         .single-agent-row td { font-weight: 700; }
-        .group-member-row td { font-style: italic; font-weight: 400; color: #555; }
+        .group-member-row td { font-style: italic; font-weight: 400; color: #475569; }
         
-        td.stt-col { font-style: normal !important; font-weight: 800 !important; color: var(--text-color) !important; }
+        td.stt-col { font-style: normal !important; font-weight: 700 !important; color: #475569 !important; }
 
         .code-cell-highlight { color: var(--primary-color) !important; font-weight: 800 !important; }
-        .group-member-row td.code-cell-highlight { color: #64748b !important; font-weight: 400 !important; }
+        .group-member-row td.code-cell-highlight { color: #64748B !important; font-weight: 400 !important; }
         .clickable-agent-code { cursor: pointer !important; }
-        .clickable-agent-code:hover { text-decoration: underline !important; }
+        .clickable-agent-code:hover { text-decoration: underline !important; color: var(--accent-color) !important; }
         
         /* BẢNG BÁO CÁO CĂN CHỈNH */
         .report-table { 
@@ -240,16 +481,23 @@
             max-width: 100%; 
             table-layout: fixed; 
             font-size: 13.5px !important; 
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            overflow: hidden;
         }
         .report-table th { 
-            padding: 7px 2px !important; 
+            padding: 7px 4px !important; 
             font-size: 13px !important; 
-            font-weight: 800; 
+            font-weight: 700; 
         }
         .report-table td { 
-            padding: 6px 2px !important; 
+            padding: 6px 4px !important; 
             font-size: 13.5px !important; 
             font-weight: 600; 
+        }
+        .report-table td:not([colspan]):nth-child(n+2) {
+            text-align: right;
+            padding-right: 8px !important;
         }
 
         /* ĐẠI LÝ / SỐ SỔ TRONG BÁO CÁO TO RÕ NÉT */
@@ -296,17 +544,16 @@
             display: grid;
             grid-template-columns: 1fr 1fr 1fr;
             gap: 8px;
-            margin-top: 15px;
+            margin-top: 12px;
             padding: 0;
             width: 100%;
         }
         .summary-actions-bottom button {
-            border-radius: 4px;
-            padding: 12px 6px;
-            font-size: 14px;
+            border-radius: 8px;
+            padding: 10px 8px;
+            font-size: 13.5px;
             font-weight: 700;
-            height: 44px;
-            border: 1px solid rgba(0,0,0,0.1);
+            height: 42px;
         }
 
         /* LỊCH THIẾT KẾ ĐẨY NỘI DUNG TỰ NHIÊN */
@@ -572,19 +819,20 @@
             to { opacity: 1; transform: translateY(0); }
         }
 
-        /* MODAL XÁC THỰC MẬT KHẨU (WIN2K DIALOG) */
+        /* MODAL XÁC THỰC MẬT KHẨU (EXECUTIVE DIALOG) */
         .auth-modal-card {
-            background: #ece9d8;
-            border: 2px solid #0a246a;
-            padding: 16px;
+            background: #FFFFFF;
+            border: 1px solid var(--border-subtle);
+            border-radius: 12px;
+            padding: 20px;
             max-width: 360px;
             width: 90%;
             margin: 12vh auto auto auto;
-            box-shadow: 3px 3px 0px rgba(0, 0, 0, 0.4);
+            box-shadow: 0 16px 40px rgba(15, 23, 42, 0.2);
             text-align: center;
         }
 
-        /* KHUNG THÔNG BÁO (WIN2K BANNER) */
+        /* KHUNG THÔNG BÁO (TOAST BANNER) */
         #notification-area {
             position: fixed;
             top: 15px;
@@ -599,11 +847,12 @@
             max-width: 90vw;
         }
         .notification {
-            padding: 8px 18px;
+            padding: 9px 18px;
             color: white;
             font-size: 13px;
-            border: 1px solid #000000;
-            box-shadow: 2px 2px 0px rgba(0, 0, 0, 0.35);
+            border: none;
+            border-radius: 8px;
+            box-shadow: 0 8px 24px rgba(15, 23, 42, 0.22);
             opacity: 0;
             transform: translateY(-15px);
             transition: all 0.2s ease-out;
@@ -615,20 +864,21 @@
         .notification.success { background-color: var(--success-color); }
         .notification.error { background-color: var(--danger-color); }
         .notification.warning { background-color: var(--warning-color); }
-        .notification.info { background-color: #0a246a; }
+        .notification.info { background-color: var(--primary-color); }
         #loading-indicator { 
             display: none; 
             position: fixed; 
             top: 50%; 
             left: 50%; 
             transform: translate(-50%, -50%); 
-            background-color: #ece9d8; 
-            color: #000000; 
-            padding: 12px 24px; 
-            border: 2px solid #0a246a; 
+            background-color: #FFFFFF; 
+            color: var(--primary-color); 
+            padding: 14px 26px; 
+            border: 1px solid #CBD5E1; 
+            border-radius: 10px;
             z-index: 99999; 
             font-weight: 700; 
-            box-shadow: 3px 3px 0px rgba(0, 0, 0, 0.4); 
+            box-shadow: 0 12px 32px rgba(15, 23, 42, 0.18); 
         }
 
         .modal-overlay { 
@@ -639,41 +889,43 @@
             top: 0; 
             width: 100%; 
             height: 100%; 
-            background-color: rgba(0,0,0,0.5); 
+            background-color: rgba(15, 23, 42, 0.55); 
             padding-top: 30px; 
             overflow: auto; 
         }
         .modal-content { 
-            background-color: #ece9d8; 
+            background-color: #FFFFFF; 
             margin: auto; 
-            padding: 16px; 
+            padding: 18px; 
             width: 95%; 
             max-width: 850px; 
-            border: 2px solid #0a246a; 
+            border: 1px solid var(--border-subtle); 
+            border-radius: 12px;
             position: relative; 
-            box-shadow: 3px 3px 0px rgba(0,0,0,0.5); 
+            box-shadow: 0 18px 44px rgba(15, 23, 42, 0.22); 
             max-height: 90vh; 
             overflow-y: auto; 
             text-align: center; 
         }
         .modal-close-btn { 
             position: absolute; 
-            top: 6px; 
-            right: 8px; 
+            top: 10px; 
+            right: 12px; 
             font-size: 16px; 
             cursor: pointer; 
-            color: #000000; 
+            color: #475569; 
             font-weight: bold; 
-            background: #ece9d8; 
-            border: 1px solid #707070; 
-            width: 20px; 
-            height: 20px; 
+            background: #F1F5F9; 
+            border: 1px solid #CBD5E1; 
+            border-radius: 6px;
+            width: 24px; 
+            height: 24px; 
             display: flex; 
             align-items: center; 
             justify-content: center; 
             line-height: 1; 
         }
-        .modal-close-btn:hover { background: #c42b1c; color: #ffffff; border-color: #800000; }
+        .modal-close-btn:hover { background: var(--danger-color); color: #ffffff; border-color: var(--danger-color); }
         .preview-images-container { display: flex; flex-direction: column; gap: 12px; align-items: center; background: #ffffff; padding: 10px; border: 1px solid #7f9db9; }
         .preview-image-item { width: 100%; background: #fff; padding: 4px; border: 1px solid #7f9db9; box-shadow: 1px 1px 0px rgba(0,0,0,0.1); }
         .preview-image-item img { width: 100%; display: block; }
@@ -799,16 +1051,27 @@
 
         @media (max-width: 768px) {
             body { padding: 4px !important; background-color: var(--body-bg); }
-            #mainPage, #homePage { border: 1px solid #7f9db9 !important; border-radius: 0 !important; box-shadow: none !important; padding: 12px 8px !important; width: 100% !important; max-width: 100% !important; }
+            #mainPage, #homePage { border: 1px solid var(--border-subtle) !important; border-radius: 10px !important; box-shadow: 0 2px 8px rgba(15,23,42,0.05) !important; padding: 10px 8px !important; width: 100% !important; max-width: 100% !important; }
+            .app-topbar { padding: 0 2px 8px 2px; margin-bottom: 8px; }
+            .app-brand-logo { width: 32px; height: 32px; }
+            .app-brand-title { font-size: 13.5px; }
+            .app-brand-sub { font-size: 10px; }
+            .topbar-home-btn { padding: 4px 9px; font-size: 11px; }
+            .kpi-strip { gap: 5px; margin: 4px auto 8px auto; }
+            .kpi-card { padding: 5px 4px; border-radius: 6px; }
+            .kpi-label { font-size: 9px; letter-spacing: 0.2px; }
+            .kpi-val { font-size: 13px; }
             .controls-panel { padding: 10px 8px; margin-bottom: 10px; }
-            .home-menu-grid { margin-top: 8px; margin-bottom: 12px; gap: 6px; }
+            .home-menu-grid { margin-top: 4px; margin-bottom: 10px; gap: 6px; }
             .home-menu-btn { padding: 8px 4px; font-size: 12px; }
-            #summaryTableContainer { max-height: calc(100vh - 270px); border-left: none; border-right: none; }
+            #summaryTableContainer { max-height: calc(100vh - 250px); }
             #reportContainer { max-width: 100% !important; }
             th, td { padding: 6px 2px !important; font-size: 12px !important; }
-            .report-table th, .report-table td { padding: 5px 1.5px !important; font-size: 12px !important; }
+            #summaryTableContainer table th:nth-child(n+3),
+            #summaryTableContainer table td:nth-child(n+3) { padding-right: 5px !important; padding-left: 3px !important; }
+            .report-table th, .report-table td { padding: 5px 2px !important; font-size: 12px !important; }
             .summary-actions-bottom { margin-top: 10px; gap: 6px; }
-            .summary-actions-bottom button { font-size: 12.5px; padding: 8px 2px; }
+            .summary-actions-bottom button { font-size: 12.5px; padding: 8px 4px; height: 38px; }
             .daily-summary-table {
                 min-width: unset !important;
                 width: auto !important;
@@ -819,32 +1082,33 @@
                 max-width: 56px !important;
             }
 
-            /* Bộ lọc trên Mobile: 4 checkbox xếp 2 ô 1 dòng, Lọc đơn vị nằm ở hàng trên */
+            /* Bộ lọc trên Mobile: filter-chip thẳng hàng 3 cột */
             .branch-checkboxes-row {
                 display: flex !important;
                 flex-direction: column !important;
                 align-items: stretch !important;
                 gap: 8px !important;
-                margin-bottom: 10px !important;
+                margin-bottom: 8px !important;
             }
             .checkbox-group-grid {
                 display: grid !important;
                 grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto !important;
                 align-items: center !important;
-                row-gap: 12px !important;
-                column-gap: 6px !important;
+                row-gap: 7px !important;
+                column-gap: 4px !important;
                 width: 100% !important;
-                padding: 3px 0 !important;
-            }
-            .checkbox-group-grid label {
-                font-size: 11.5px !important;
-                gap: 4px !important;
                 padding: 2px 0 !important;
+            }
+            .checkbox-group-grid .filter-chip {
+                font-size: 10.5px !important;
+                gap: 3px !important;
+                padding: 4px 5px !important;
+                justify-content: flex-start !important;
             }
             .checkbox-group-grid input[type="checkbox"] {
                 margin: 0 !important;
-                width: 15px !important;
-                height: 15px !important;
+                width: 12.5px !important;
+                height: 12.5px !important;
                 flex-shrink: 0 !important;
             }
             .unit-filter-row {
@@ -885,6 +1149,13 @@
 
         
         /* ==================== PHÂN HỆ DANH SÁCH ĐẠI LÝ (ĐỊNH DẠNG CHUẨN XSKT NAM ĐỊNH) ==================== */
+        .agent-dir-formal-container,
+        .agent-dir-formal-container *,
+        #agentDirTable,
+        #agentDirTable th,
+        #agentDirTable td {
+            border-radius: 0 !important;
+        }
         .agent-dir-formal-container {
             background: #ffffff;
             padding: 8px 4px;
@@ -1165,20 +1436,22 @@
             #summaryPrintContainer[style*="display: none"], #dailySummaryWrapper[style*="display: none"] {
                 display: none !important;
             }
-            table { width: 100% !important; max-width: 100% !important; border-collapse: separate !important; border-spacing: 0 !important; page-break-after: auto; box-sizing: border-box !important; }
+            table { width: 100% !important; max-width: 100% !important; border-collapse: separate !important; border-spacing: 0 !important; page-break-after: auto; box-sizing: border-box !important; border-radius: 0 !important; }
             tr { page-break-inside: avoid !important; page-break-after: auto; }
             thead { display: table-header-group !important; }
             tfoot { display: table-footer-group !important; }
             tbody { display: table-row-group !important; }
-            th, td { border-top: none !important; border-left: none !important; border-right: 1px solid #000 !important; border-bottom: 1px solid #000 !important; padding: 4px 3px !important; font-size: 11px !important; position: static !important; }
+            th, td { border-top: none !important; border-left: none !important; border-right: 1px solid #000 !important; border-bottom: 1px solid #000 !important; padding: 4px 3px !important; font-size: 11px !important; position: static !important; border-radius: 0 !important; }
             thead tr:first-child th { border-top: 1px solid #000 !important; }
             th:first-child, td:first-child { border-left: 1px solid #000 !important; }
             #summaryTableContainer table th:nth-child(2),
             #summaryTableContainer table tbody td:nth-child(2) { width: auto !important; min-width: 44px !important; max-width: none !important; border-right: 1px solid #000 !important; }
-            th { background: #0a246a !important; color: white !important; }
-            #summaryTotalRow td { background-color: #0a246a !important; color: white !important; font-weight: bold !important; border-top: none !important; border-left: none !important; border-right: 1px solid #000 !important; border-bottom: 1px solid #000 !important; position: static !important; }
+            th { background: #0F2958 !important; color: white !important; }
+            #summaryTotalRow td { background-color: #0F2958 !important; color: white !important; font-weight: bold !important; border-top: none !important; border-left: none !important; border-right: 1px solid #000 !important; border-bottom: 1px solid #000 !important; position: static !important; }
             #summaryTotalRow td:first-child { border-left: 1px solid #000 !important; }
-            .controls-panel, .summary-actions-bottom, .summary-tab-switcher, #btnTabAgent, #btnTabDay, .home-menu-grid, .nav-header, .simple-animated-logo, #notification-area, #actionButtonContainer { display: none !important; }
+            .controls-panel, .summary-actions-bottom, .summary-tab-switcher, #btnTabAgent, #btnTabDay, .home-menu-grid, .nav-header, .simple-animated-logo, .app-topbar, #notification-area, #actionButtonContainer { display: none !important; }
+            .kpi-strip { display: flex !important; justify-content: center !important; gap: 10px !important; margin: 4px auto 6px auto !important; max-width: 100% !important; }
+            .kpi-card { background: #ffffff !important; border: 1px solid #94a3b8 !important; padding: 3px 10px !important; border-radius: 4px !important; }
             #summaryTitle, #summaryDate, #dailySummaryTitle, #dailySummarySubtitle { text-align: center !important; display: block !important; }
         
             body.printing-agent-dir #summarySection,
@@ -1354,9 +1627,9 @@
         /* BỘ CHỌN CHẾ ĐỘ CHI NHÁNH + BÌNH QUÂN (THÁNG / NĂM) */
         .branch-and-avg-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
         .branch-mode-text-short { display: none; }
-        .avg-mode-group { display: inline-flex; align-items: center; gap: 6px; padding: 3px 8px; background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 5px; font-size: 12.5px; font-weight: 700; color: #0a246a; white-space: nowrap; }
-        .avg-radio-item { display: inline-flex; align-items: center; gap: 3px; margin: 0; cursor: pointer; font-weight: 700; color: #1e3a8a; font-size: 12.5px; }
-        .avg-radio-item input[type="radio"] { margin: 0; cursor: pointer; accent-color: #0078d4; width: auto; }
+        .avg-mode-group { display: inline-flex; align-items: center; gap: 6px; padding: 3px 8px; background: #EFF6FF; border: 1px solid #BFDBFE; border-radius: 6px; font-size: 12.5px; font-weight: 700; color: #0F2958; white-space: nowrap; }
+        .avg-radio-item { display: inline-flex; align-items: center; gap: 3px; margin: 0; cursor: pointer; font-weight: 700; color: #1D4ED8; font-size: 12.5px; }
+        .avg-radio-item input[type="radio"] { margin: 0; cursor: pointer; accent-color: #1D4ED8; width: auto; }
         @media (max-width: 768px) {
             .branch-and-avg-row { display: flex !important; align-items: center !important; justify-content: space-between !important; gap: 4px !important; width: 100% !important; flex-wrap: nowrap !important; }
             .branch-mode-label { flex: 1 1 auto !important; min-width: 0 !important; font-size: 11px !important; gap: 3px !important; }
@@ -1458,6 +1731,92 @@
             .xskt-diag-top { left: 71%; top: 26%; font-size: 11px; }
             .xskt-diag-bot { left: 29%; top: 74%; font-size: 11px; }
         }
+        /* ==================== GIAI ĐOẠN 2: TÌM NHANH CÙNG DÒNG, PRESET LỊCH, GỢI Ý TRA CỨU ==================== */
+        .unit-and-search-row {
+            display: flex; align-items: center; gap: 6px; margin-top: 6px; flex-wrap: nowrap;
+        }
+        .unit-and-search-row #regionSelect {
+            flex: 1.25; min-width: 0; width: auto;
+        }
+        .summary-quick-search-box {
+            flex: 1; min-width: 0; position: relative; display: flex; align-items: center;
+        }
+        .quick-search-icon {
+            position: absolute;
+            left: 8px;
+            color: #64748B;
+            pointer-events: none;
+            flex-shrink: 0;
+        }
+        #summaryAgentQuickSearch {
+            width: 100%; height: 36px; padding: 4px 24px 4px 26px; font-size: 12.5px;
+            font-weight: 600; border: 1px solid #CBD5E1; background: #FFFFFF; color: #0F172A;
+        }
+        #summaryAgentQuickSearch:focus { border-color: #1D4ED8; outline: none; }
+        .quick-search-clear-btn {
+            position: absolute; right: 2px; background: transparent; border: none;
+            color: #64748b; font-size: 13px; font-weight: 800; cursor: pointer; padding: 4px 5px;
+        }
+        .quick-search-count { font-size: 12px; font-weight: 700; color: #0369a1; margin-top: 4px; text-align: right; }
+        .win-cal-presets {
+            display: flex; flex-wrap: wrap; gap: 4px; padding: 6px 6px 4px 6px;
+            background: #f1f5f9; border-bottom: 1px solid #cbd5e1;
+        }
+        .win-cal-presets button {
+            padding: 3px 8px; font-size: 11.5px; font-weight: 700;
+            background: #ffffff; color: #0a246a; border: 1px solid #94a3b8; cursor: pointer;
+        }
+        .win-cal-presets button:hover { background: #e0f2fe; border-color: #0078d4; }
+        .soso-search-bar { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+        .soso-input-group { display: flex; align-items: stretch; gap: 3px; flex: 1.15; min-width: 175px; }
+        .soso-step-btn {
+            width: 34px; height: 38px; padding: 0; font-size: 13px; font-weight: 800;
+            background: #ece9d8; color: #0a246a; border: 1.5px solid var(--primary-color);
+            cursor: pointer; flex-shrink: 0;
+        }
+        .soso-step-btn:hover { background: #dbeafe; }
+        .soso-input-wrap { position: relative; flex: 1; min-width: 100px; }
+        .soso-suggest-list {
+            position: absolute; top: 100%; left: 0; right: 0; min-width: 240px; max-height: 240px;
+            overflow-y: auto; background: #ffffff; border: 1.5px solid #0a246a;
+            box-shadow: 0 6px 18px rgba(15, 23, 42, 0.2); z-index: 2500;
+        }
+        .soso-suggest-item {
+            display: flex; justify-content: space-between; align-items: center; gap: 8px;
+            padding: 7px 9px; font-size: 12.5px; border-bottom: 1px solid #e2e8f0; cursor: pointer; text-align: left;
+        }
+        .soso-suggest-item:hover { background: #eff6ff; }
+        .soso-suggest-code { font-weight: 900; color: #c42b1c; min-width: 44px; }
+        .soso-suggest-meta { flex: 1; color: #334155; font-size: 12px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+        .soso-action-btns { display: flex; gap: 6px; flex: 1; min-width: 150px; }
+        .recent-agents-bar {
+            display: flex; align-items: center; gap: 5px; flex-wrap: wrap;
+            margin-top: 7px; padding-top: 6px; border-top: 1px dashed #e2e8f0;
+        }
+        .recent-agents-label { font-size: 11.5px; font-weight: 700; color: #64748b; }
+        .recent-agent-chip {
+            padding: 2px 8px; font-size: 12px; font-weight: 800;
+            background: #f8fafc; color: #0a246a; border: 1px solid #94a3b8; cursor: pointer;
+        }
+        .recent-agent-chip.active { background: #0a246a; color: #ffffff; border-color: #0a246a; }
+        @media (max-width: 768px) {
+            .unit-and-search-row { gap: 4px; max-width: 100%; }
+            .unit-and-search-row .unit-filter-label { display: none !important; }
+            .unit-and-search-row #regionSelect { flex: 1.15; min-width: 0; font-size: 12px !important; padding: 0 4px !important; height: 34px !important; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+            .unit-and-search-row .summary-quick-search-box { flex: 1; min-width: 0; }
+            .unit-and-search-row #summaryAgentQuickSearch { font-size: 12px !important; height: 34px !important; padding: 3px 20px 3px 24px !important; }
+            .unit-and-search-row #btnClearRevenueFilter { height: 34px !important; padding: 0 8px !important; font-size: 11.5px !important; }
+        }
+        @media (max-width: 560px) {
+            .soso-search-bar { gap: 6px; }
+            .soso-input-group { flex: 1 1 100%; }
+            .soso-action-btns { flex: 1 1 100%; }
+        }
+        @media print {
+            .quick-search-count, .soso-suggest-list, .recent-agents-bar, .win-cal-presets {
+                display: none !important;
+            }
+        }
     </style>
 </head>
 <body>
@@ -1536,6 +1895,7 @@
         </div>
     </div>
 
+
     <!-- HOME PAGE -->
     <div id="homePage" class="page">
         <div class="simple-animated-logo" onclick="window.location.href = window.location.pathname; return false;">
@@ -1545,16 +1905,19 @@
         <div style="text-align: center; margin-top: -6px; margin-bottom: 8px;">
             <span class="auth-session-badge" style="display:none; font-size:12px; font-weight:bold; background:#e0f2fe; color:#0369a1; padding:3px 10px; border-radius:12px; border:1px solid #bae6fd; align-items:center; gap:5px;"></span>
         </div>
-            <div style="display: flex; gap: 4px; background: #ece9d8; padding: 3px; border: 1px solid #7f9db9; margin-bottom: 5px;">
-                <button class="tab-btn active" style="flex:1; display:flex; align-items:center; justify-content:center; gap:6px;">
-                    <svg width="17" height="17" viewBox="120 40 1000 1210" xmlns="http://www.w3.org/2000/svg" style="flex-shrink: 0; vertical-align: middle;">
+            <div class="segmented-bar" style="display: flex; gap: 4px; background: #F1F5F9; padding: 4px; border: 1px solid #E2E8F0; border-radius: 8px; margin-bottom: 8px;">
+                <button class="tab-btn active" style="flex:1; display:flex; align-items:center; justify-content:center; gap:6px; background:#0F2958; color:#ffffff; border:1px solid #0F2958; border-radius:6px; box-shadow:none;">
+                    <svg width="16" height="16" viewBox="120 40 1000 1210" xmlns="http://www.w3.org/2000/svg" style="flex-shrink: 0; vertical-align: middle;">
                         <path d="M472 1199.23C629.77 1251.96 774.171 1234.98 833 1191.19L627.096 966 472 1199.23Z" fill="#FDAF67" fill-rule="evenodd"/>
                         <path d="M647.544 48C48.1671 708.284 710.816 1158.75 827.1 1199 1128.07 993.464 1095.58 813.62 1099 751.96 1051.12 429.954 798.029 282.653 647.544 48Z" fill="#DD6447" fill-rule="evenodd"/>
                         <path d="M216.25 531.56C106.695 897.796 269.316 1089.47 473.02 1199 712.672 1046.69 705.824 832.763 652.759 726.658 568.881 569.21 423.377 493.91 216.25 531.56Z" fill="#FFD97F" fill-rule="evenodd"/>
                     </svg>
                     <span>DATA CENTER</span>
                 </button>
-                <button class="tab-btn secondary" style="flex:1;" onclick="openConfigWithAuth()">⚙️ Cấu hình</button>
+                <button class="tab-btn secondary" style="flex:1; background:transparent; color:#475569; border:1px solid transparent; border-radius:6px; box-shadow:none;" onclick="openConfigWithAuth()">
+                    <svg class="ui-ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+                    <span>Cấu hình</span>
+                </button>
             </div>
 
             <div style="margin-top: 5px;">
@@ -1573,20 +1936,23 @@
                 </div>
 
                 <button id="btnFetchDataHome" class="success" style="padding: 10px 14px; width: 100%; margin-top: 12px; font-size: 14px;">
-                    ⚡ TẢI DỮ LIỆU
+                    <svg class="ui-ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                    <span>TẢI DỮ LIỆU</span>
                 </button>
             </div>
 
             <!-- PHÂN HỆ NẠP DỮ LIỆU TỪ MÁY LÊN CSDL (TABS: FILE EXCEL & DỮ LIỆU THÔ) -->
-            <div style="margin-top: 14px; border-top: 1px dashed #7f9db9; padding-top: 12px;">
-                <label style="color: #444; font-size: 12px; margin-bottom: 8px;">Nạp dữ liệu lên CSDL Firebase:</label>
+            <div style="margin-top: 14px; border-top: 1px dashed #CBD5E1; padding-top: 12px;">
+                <label style="color: #475569; font-size: 12px; margin-bottom: 8px;">Nạp dữ liệu lên CSDL Firebase:</label>
                 
-                <div style="display: flex; gap: 4px; background: #ece9d8; padding: 3px; border: 1px solid #7f9db9; margin-bottom: 10px;">
-                    <button type="button" id="tabUploadExcel" class="tab-btn active" onclick="switchUploadTab('excel')" style="flex:1; padding: 7px 4px; font-size: 12px; font-weight: 700; background: #0a246a; color: #ffffff; border: 1px solid #000000; cursor: pointer;">
-                        📁 Nạp File Excel
+                <div class="segmented-bar" style="display: flex; gap: 4px; background: #F1F5F9; padding: 4px; border: 1px solid #E2E8F0; border-radius: 8px; margin-bottom: 10px;">
+                    <button type="button" id="tabUploadExcel" class="tab-btn active" onclick="switchUploadTab('excel')" style="flex:1; padding: 7px 6px; font-size: 12px; font-weight: 700; background: #0F2958; color: #ffffff; border: 1px solid #0F2958; border-radius: 6px; box-shadow: none; cursor: pointer;">
+                        <svg class="ui-ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                        <span>Nạp File Excel</span>
                     </button>
-                    <button type="button" id="tabUploadRaw" class="tab-btn secondary" onclick="switchUploadTab('raw')" style="flex:1; padding: 7px 4px; font-size: 12px; font-weight: 700; background: #ece9d8; color: #000000; border: 1px solid #7f9db9; cursor: pointer;">
-                        📝 Nạp dữ liệu thô lên CSDL
+                    <button type="button" id="tabUploadRaw" class="tab-btn secondary" onclick="switchUploadTab('raw')" style="flex:1; padding: 7px 6px; font-size: 12px; font-weight: 700; background: transparent; color: #475569; border: 1px solid transparent; border-radius: 6px; box-shadow: none; cursor: pointer;">
+                        <svg class="ui-ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+                        <span>Nạp dữ liệu thô</span>
                     </button>
                 </div>
 
@@ -1628,74 +1994,94 @@
                     </button>
                 </div>
             </div>
-        </div>
-        <div style="text-align: center; font-size: 11px; color: #666; font-weight: 600;">© 2026 ZENG FINANCE</div>
+        <div style="text-align: center; font-size: 11px; color: #64748B; font-weight: 600; margin-top: 12px;">© 2026 ZENG FINANCE</div>
     </div>
+
 
     <!-- MAIN PAGE -->
     <div id="mainPage" class="page" style="display: none;">
         
-        <div class="simple-animated-logo main-page-logo" onclick="window.location.href = window.location.pathname; return false;">
-            <img src="logoXSND.gif" alt="Logo XSKT Nam Định" style="width: 100px; height: 100px; object-fit: contain;">
-        </div>
+        <header class="app-topbar simple-animated-logo main-page-logo">
+            <div class="app-brand" onclick="window.showHomePage(); return false;" title="Bấm vào logo để về Trang chủ (Nạp dữ liệu & Cấu hình)">
+                <img src="logoXSND.gif" alt="Logo XSKT Nam Định" class="app-brand-logo">
+                <div class="app-brand-text">
+                    <div class="app-brand-title">XSKT NAM ĐỊNH</div>
+                    <div class="app-brand-sub">Báo cáo Thu Tiền</div>
+                </div>
+            </div>
+            <button type="button" class="topbar-home-btn" onclick="window.showHomePage(); return false;" title="Về Trang chủ (Nạp dữ liệu & Cấu hình)">
+                <svg class="ui-ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 10v10a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V10"/></svg>
+                <span>Trang chủ</span>
+            </button>
+        </header>
 
         <!-- 1. PHÂN HỆ TỔNG HỢP -->
         <div id="summarySection" class="main-section" style="display: none;">
             <div class="nav-header" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;">
                 <div class="summary-nav-btns" style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
-                    <button class="back-btn" id="btnBackFromSummary">⬅ Quay lại Tra cứu</button>
-                    <button class="back-btn" id="btnGoToKeHoach" style="background-color:#0078d4;">📋 Kế hoạch</button>
-                    <button type="button" class="back-btn" onclick="openAgentDirectory()" style="background-color:#0b6a38 !important;">📇 DS Đại lý</button>
-                    <span class="auth-session-badge" style="display:none; font-size:12px; font-weight:bold; background:#e0f2fe; color:#0369a1; padding:3px 8px; border-radius:4px; border:1px solid #bae6fd; align-items:center; gap:5px;"></span>
+                    <button class="back-btn nav-btn-primary" id="btnBackFromSummary">
+                        <svg class="ui-ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+                        <span>Tra cứu</span>
+                    </button>
+                    <button class="back-btn nav-btn-outline nav-btn-plan" id="btnGoToKeHoach">
+                        <svg class="ui-ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><line x1="9" y1="12" x2="15" y2="12"/><line x1="9" y1="16" x2="13" y2="16"/></svg>
+                        <span>Kế hoạch</span>
+                    </button>
+                    <button type="button" class="back-btn nav-btn-outline nav-btn-dir" onclick="openAgentDirectory()">
+                        <svg class="ui-ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                        <span>DS Đại lý</span>
+                    </button>
+                    <span class="auth-session-badge" style="display:none; font-size:12px; font-weight:bold; background:#e0f2fe; color:#0369a1; padding:3px 8px; border-radius:999px; border:1px solid #bae6fd; align-items:center; gap:5px;"></span>
                 </div>
 
                 <div class="summary-date-range-bar" style="display: flex; align-items: center; gap: 6px; flex-wrap: wrap;">
                     <div class="summary-date-part">
-                        <span style="font-size: 12.5px; font-weight: bold; color: #2c3e50;">Từ:</span>
-                        <select id="selFromMonthMain" style="padding: 3px 6px; font-size: 12px; font-weight: bold; border-radius: 4px; border: 1.5px solid var(--primary-color); width: auto;"></select>
-                        <select id="selFromYearMain" style="padding: 3px 6px; font-size: 12px; font-weight: bold; border-radius: 4px; border: 1.5px solid var(--primary-color); width: auto;"></select>
+                        <span style="font-size: 12.5px; font-weight: 700; color: #334155;">Từ:</span>
+                        <select id="selFromMonthMain" style="padding: 4px 8px; font-size: 12px; font-weight: 700; width: auto;"></select>
+                        <select id="selFromYearMain" style="padding: 4px 8px; font-size: 12px; font-weight: 700; width: auto;"></select>
                     </div>
                     <div class="summary-date-part">
-                        <span style="font-size: 12.5px; font-weight: bold; color: #2c3e50;">Đến:</span>
-                        <select id="selToMonthMain" style="padding: 3px 6px; font-size: 12px; font-weight: bold; border-radius: 4px; border: 1.5px solid var(--primary-color); width: auto;"></select>
-                        <select id="selToYearMain" style="padding: 3px 6px; font-size: 12px; font-weight: bold; border-radius: 4px; border: 1.5px solid var(--primary-color); width: auto;"></select>
+                        <span style="font-size: 12.5px; font-weight: 700; color: #334155;">Đến:</span>
+                        <select id="selToMonthMain" style="padding: 4px 8px; font-size: 12px; font-weight: 700; width: auto;"></select>
+                        <select id="selToYearMain" style="padding: 4px 8px; font-size: 12px; font-weight: 700; width: auto;"></select>
                     </div>
                 </div>
             </div>
 
             <div class="controls-panel">
                 <!-- CHỌN CHẾ ĐỘ XEM: 1 (CSDL GỐC) VÀ 2 (GỘP) -->
-                <div class="combine-mode-bar" style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; padding-bottom: 8px; border-bottom: 1px dashed #dcdde1;">
+                <div class="combine-mode-bar" style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin-bottom: 4px; padding-bottom: 8px; border-bottom: 1px dashed #E2E8F0;">
                     <div style="display: flex; align-items: center; gap: 8px;">
-                        <div class="combine-mode-selector" style="display: inline-flex; border: 1.5px solid #0078d4; border-radius: 6px; overflow: hidden; background: #fff;">
-                            <button type="button" id="btnCombineMode1" class="combine-mode-btn" onclick="setCombineMode(1)" style="padding: 5px 12px; border: none; cursor: pointer; font-size: 13px; font-weight: bold; background: #0078d4; color: #ffffff;" title="Chế độ 1: CSDL Gốc (Biểu 31 & 35)">
+                        <div class="combine-mode-selector" style="display: inline-flex; border: 1.5px solid #0F2958; border-radius: 6px; overflow: hidden; background: #fff;">
+                            <button type="button" id="btnCombineMode1" class="combine-mode-btn" onclick="setCombineMode(1)" style="padding: 5px 12px; border: none; border-radius: 0; box-shadow: none; cursor: pointer; font-size: 13px; font-weight: 700; background: #0F2958; color: #ffffff;" title="Chế độ 1: CSDL Gốc (Biểu 31 & 35)">
                                 1 (CSDL Gốc)
                             </button>
-                            <button type="button" id="btnCombineMode2" class="combine-mode-btn" onclick="setCombineMode(2)" style="padding: 5px 12px; border: none; cursor: pointer; font-size: 13px; font-weight: bold; background: #f8fafc; color: #64748b;" title="Chế độ 2: Gộp (CSDL Gốc + Doanh số & Thưởng bổ sung)">
+                            <button type="button" id="btnCombineMode2" class="combine-mode-btn" onclick="setCombineMode(2)" style="padding: 5px 12px; border: none; border-radius: 0; box-shadow: none; cursor: pointer; font-size: 13px; font-weight: 700; background: #f8fafc; color: #475569;" title="Chế độ 2: Gộp (CSDL Gốc + Doanh số & Thưởng bổ sung)">
                                 2 (Gộp)
                             </button>
                         </div>
                         <!-- NÚT VÀO NHẬP THÊM & NÚT XEM THÊM: Chỉ hiện khi ở quyền Admin/Super Admin và xem Chế độ Gộp / Xem thêm, bình thường ẩn đi -->
-                        <button type="button" id="btnOpenExtraSales_Summary" onclick="openExtraSalesDirect()" style="display: none; padding: 5px 14px; font-size: 13px; font-weight: bold; background: #16a34a; color: #ffffff; border: none; border-radius: 6px; cursor: pointer; box-shadow: 0 2px 4px rgba(22,163,74,0.3); align-items: center; gap: 5px;" title="Vào phân hệ nhập thêm doanh số & thưởng">
+                        <button type="button" id="btnOpenExtraSales_Summary" onclick="openExtraSalesDirect()" style="display: none; padding: 5px 14px; font-size: 13px; font-weight: bold; background: #15803D; color: #ffffff; border: none; border-radius: 6px; cursor: pointer; box-shadow: 0 2px 4px rgba(21,128,61,0.25); align-items: center; gap: 5px;" title="Vào phân hệ nhập thêm doanh số & thưởng">
                             📝 Nhập thêm
                         </button>
-                        <button type="button" id="btnViewExtraOnly_Summary" onclick="toggleViewExtraOnly()" style="display: none; padding: 5px 14px; font-size: 13px; font-weight: bold; background: #0284c7; color: #ffffff; border: none; border-radius: 6px; cursor: pointer; box-shadow: 0 2px 4px rgba(2,132,199,0.3); align-items: center; gap: 5px;" title="Xem dữ liệu khi đã bỏ phần CSDL gốc (chỉ xem số bổ sung)">
+                        <button type="button" id="btnViewExtraOnly_Summary" onclick="toggleViewExtraOnly()" style="display: none; padding: 5px 14px; font-size: 13px; font-weight: bold; background: #1D4ED8; color: #ffffff; border: none; border-radius: 6px; cursor: pointer; box-shadow: 0 2px 4px rgba(29,78,216,0.25); align-items: center; gap: 5px;" title="Xem dữ liệu khi đã bỏ phần CSDL gốc (chỉ xem số bổ sung)">
                             👁️ Xem thêm
                         </button>
                     </div>
                     <div style="display: flex; align-items: center; gap: 6px;">
-                        <span id="combineModeStatusBadge" onclick="if(combineMode>=2) openExtraSalesWithAuth()" style="font-size: 12px; font-weight: bold; color: #0078d4; padding: 3px 8px; background: #eff6ff; border-radius: 4px; border: 1px solid #bfdbfe; cursor: pointer;" title="Đang xem chế độ">
+                        <span id="combineModeStatusBadge" onclick="if(combineMode>=2) openExtraSalesWithAuth()" style="font-size: 12px; font-weight: 700; color: #1D4ED8; padding: 3px 10px; background: #EFF6FF; border-radius: 999px; border: 1px solid #BFDBFE; cursor: pointer;" title="Đang xem chế độ">
                             Đang xem: 1 - CSDL Gốc
                         </span>
                     </div>
                 </div>
 
-                <div style="border-bottom: 1px dashed #dcdde1; padding-bottom: 10px;">
+                <div style="border-bottom: 1px dashed #E2E8F0; padding-bottom: 8px;">
                     <div style="display: flex; justify-content: space-between; align-items: center;">
-                        <label id="lblWinCalToggle" style="color: #0078d4; margin: 0; cursor: pointer;" onclick="toggleWinCalendar('winCalendarBox', event)">
-                            📅 Lọc Ngày (<span id="winCalSelectedCount">Tất cả</span>) ▾
+                        <label id="lblWinCalToggle" style="color: #0F2958; margin: 0; cursor: pointer; display: inline-flex; align-items: center; gap: 5px; font-size: 13px;" onclick="toggleWinCalendar('winCalendarBox', event)">
+                            <svg class="ui-ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#1D4ED8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                            <span>Lọc Ngày (<span id="winCalSelectedCount">Tất cả</span>) ▾</span>
                         </label>
-                        <button id="btnWinCalToggle" class="secondary" style="padding: 3px 8px; font-size: 12px; height: 26px;" onclick="toggleWinCalendar('winCalendarBox', event)">Đổi ngày</button>
+                        <button id="btnWinCalToggle" class="secondary" style="padding: 3px 10px; font-size: 12px; height: 28px;" onclick="toggleWinCalendar('winCalendarBox', event)">Đổi ngày</button>
                     </div>
 
                     <div id="winCalendarBox" class="win-calendar-box" style="display: none;">
@@ -1709,6 +2095,13 @@
                                 <button class="secondary" style="padding: 2px 6px; font-size: 11px; background: transparent; color: #fff; border-color: #555;" onclick="selectAllDates(true, event)">Chọn hết</button>
                                 <button class="secondary" style="padding: 2px 6px; font-size: 11px; background: transparent; color: #fff; border-color: #555;" onclick="selectAllDates(false, event)">Bỏ hết</button>
                             </div>
+                        </div>
+                        <div class="win-cal-presets">
+                            <button type="button" onclick="window.applyDatePreset('latest', 'summary', event)">Mới nhất</button>
+                            <button type="button" onclick="window.applyDatePreset('last2', 'summary', event)">2 ngày</button>
+                            <button type="button" onclick="window.applyDatePreset('last7', 'summary', event)">7 ngày</button>
+                            <button type="button" onclick="window.applyDatePreset('month_start', 'summary', event)">Từ đầu tháng</button>
+                            <button type="button" onclick="window.applyDatePreset('prev_month', 'summary', event)">Tháng trước</button>
                         </div>
                         <div class="win-calendar-weekdays">
                             <div>H</div><div>B</div><div>T</div><div>N</div><div>S</div><div>B</div><div>C</div>
@@ -1736,133 +2129,170 @@
                         </div>
                         
                         <div class="checkbox-group-grid">
-                            <label style="font-size: 13px; cursor: pointer; color: var(--danger-color); display: flex; align-items: center; gap: 4px; margin: 0; white-space: nowrap;">
-                                <input type="checkbox" id="cbExcludeNumeric"> Bỏ Bán Vé
+                            <label class="filter-chip filter-chip--danger">
+                                <input type="checkbox" id="cbExcludeNumeric"> <span>Bỏ Bán Vé</span>
                             </label>
-                            <label style="font-size: 13px; cursor: pointer; color: #d35400; display: flex; align-items: center; gap: 4px; margin: 0; white-space: nowrap;">
-                                <input type="checkbox" id="cbExcludeXSKT"> Bỏ XSKT
+                            <label class="filter-chip filter-chip--warn">
+                                <input type="checkbox" id="cbExcludeXSKT"> <span>Bỏ XSKT</span>
                             </label>
-                            <label style="font-size: 13px; cursor: pointer; color: #7c3aed; font-weight: bold; display: flex; align-items: center; gap: 4px; margin: 0; white-space: nowrap;">
-                                <input type="checkbox" id="cbOnlyXSKT"> Xem Xổ Số bán
+                            <label class="filter-chip filter-chip--accent">
+                                <input type="checkbox" id="cbOnlyXSKT"> <span>Xem Xổ Số bán</span>
                             </label>
-                            <label style="font-size: 13px; cursor: pointer; color: #0078d4; font-weight: bold; display: flex; align-items: center; gap: 4px; margin: 0; white-space: nowrap;">
-                                <input type="checkbox" id="cbSortDesc"> DS Cao–Thấp
+                            <label class="filter-chip filter-chip--accent">
+                                <input type="checkbox" id="cbSortDesc"> <span>DS Cao–Thấp</span>
                             </label>
-                            <label style="font-size: 13px; cursor: pointer; color: #0f766e; font-weight: bold; display: flex; align-items: center; gap: 4px; margin: 0; white-space: nowrap;">
-                                <input type="checkbox" id="cbSortAvgDesc"> BQ Cao–Thấp
+                            <label class="filter-chip filter-chip--accent">
+                                <input type="checkbox" id="cbSortAvgDesc"> <span>BQ Cao–Thấp</span>
                             </label>
                         </div>
                     </div>
+                </div><!-- /margin-top -->
 
-                    <!-- HÀNG 2: "Lọc đơn vị:" cùng hàng với select box "--- Tất cả các tổ ---" và nút "XÓA LỌC" trên desktop, nhưng trên mobile nằm ở hàng trên -->
-                    <div class="unit-filter-row">
-                        <label class="unit-filter-label" style="color: var(--danger-color); font-weight: bold; font-size: 13px; margin: 0; white-space: nowrap; flex-shrink: 0;">Lọc đơn vị:</label>
-                        <div class="unit-filter-inputs">
-                            <select id="regionSelect" style="flex: 1; border: 1.5px solid var(--primary-color); font-weight: 700; height: 38px;">
-                                <option value="all">--- Tất cả các tổ ---</option>
-                            </select>
-                            <button id="btnClearRevenueFilter" class="secondary" style="padding: 0 16px; height: 38px; font-weight: bold; color: var(--danger-color); border: 1.5px solid #dcdde1; white-space: nowrap; flex-shrink: 0;" title="Đặt lại tất cả bộ lọc">XÓA LỌC</button>
-                        </div>
+                <!-- HÀNG 2: Lọc đơn vị + Tìm nhanh ĐL + XÓA LỌC cùng 1 dòng -->
+                <div class="unit-and-search-row">
+                    <label class="unit-filter-label" for="regionSelect" style="color: #0F2958; font-weight: 700; font-size: 13px; margin: 0; white-space: nowrap; flex-shrink: 0;">Lọc đơn vị:</label>
+                    <select id="regionSelect" style="font-weight: 700; height: 36px;">
+                        <option value="all">Tất cả các tổ</option>
+                    </select>
+                    <div class="summary-quick-search-box">
+                        <svg class="quick-search-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                        <input type="text" id="summaryAgentQuickSearch" autocomplete="off" placeholder="Tìm ĐL..." title="Nhập mã đại lý, tên hoặc SĐT">
+                        <button type="button" id="btnClearSummaryQuickSearch" class="quick-search-clear-btn" style="display: none;" onclick="window.clearSummaryQuickSearch()" title="Xóa tìm nhanh">✕</button>
                     </div>
+                    <button id="btnClearRevenueFilter" class="secondary" style="padding: 0 12px; height: 36px; font-weight: 700; color: var(--danger-color); white-space: nowrap; flex-shrink: 0;" title="Đặt lại tất cả bộ lọc">XÓA LỌC</button>
                 </div>
+                <div id="summaryQuickSearchCount" class="quick-search-count" style="display: none;"></div>
             </div>
 
             <!-- TAB CHUYỂN ĐỔI: THEO ĐẠI LÝ / THEO NGÀY -->
-            <div class="summary-tab-switcher" style="display:flex; gap:4px; background:#ece9d8; padding:3px; border:1px solid #7f9db9; margin-bottom:8px;">
-                <button id="btnTabAgent" onclick="switchSummaryTab('agent')" style="flex:1; padding:8px; font-size:13px; font-weight:700; background:#0a246a; color:#fff; border:1px solid #000; cursor:pointer;">📋 Theo Đại Lý</button>
-                <button id="btnTabDay"   onclick="switchSummaryTab('day')"   style="flex:1; padding:8px; font-size:13px; font-weight:700; background:#ece9d8; color:#000; border:1px solid #7f9db9; cursor:pointer;">📅 Theo Ngày</button>
+            <div class="summary-tab-switcher">
+                <button id="btnTabAgent" class="summary-tab-btn active" onclick="switchSummaryTab('agent')">
+                    <svg class="ui-ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+                    <span>Theo Đại Lý</span>
+                </button>
+                <button id="btnTabDay" class="summary-tab-btn" onclick="switchSummaryTab('day')">
+                    <svg class="ui-ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                    <span>Theo Ngày</span>
+                </button>
             </div>
 
             <!-- BẢNG TỔNG HỢP THEO ĐẠI LÝ (tab mặc định) -->
-            <div id="summaryPrintContainer" style="background:#ffffff; padding: 4px; border-radius: 4px;">
-                <h3 id="summaryTitle" style="margin: 5px 0 8px 0; line-height: 1.35;">TỔNG HỢP DOANH SỐ THEO ĐẠI LÝ</h3>
+            <div id="summaryPrintContainer" style="background:#ffffff; padding: 4px; border-radius: 8px;">
+                <h3 id="summaryTitle" style="margin: 4px 0 6px 0; line-height: 1.35;">TỔNG HỢP DOANH SỐ THEO ĐẠI LÝ</h3>
                 <h4 id="summaryDate" class="report-date"></h4>
                 <div id="summaryTableContainer"></div>
             </div>
 
             <!-- BẢNG TỔNG HỢP THEO NGÀY (tab ẩn mặc định) -->
-            <div id="dailySummaryWrapper" style="display:none; background:#ffffff; padding:4px; border-radius:4px;">
-                <h3 id="dailySummaryTitle" style="margin: 5px 0 8px 0; line-height: 1.35;">TỔNG HỢP DOANH SỐ THEO NGÀY</h3>
+            <div id="dailySummaryWrapper" style="display:none; background:#ffffff; padding:4px; border-radius:8px;">
+                <h3 id="dailySummaryTitle" style="margin: 4px 0 6px 0; line-height: 1.35;">TỔNG HỢP DOANH SỐ THEO NGÀY</h3>
                 <h4 id="dailySummarySubtitle" class="report-date"></h4>
                 <div id="dailySummaryContainer" style="width:100%; max-height:600px; overflow-y:auto; overflow-x:auto; -webkit-overflow-scrolling:touch; text-align:center;"></div>
             </div>
 
             <div class="summary-actions-bottom">
-                <button id="btnCopySummary" class="success">📷 Copy Ảnh</button>
-                <button id="btnPrintReport" class="secondary" style="background:#ffffff; color:#201f1e;">🖨️ In</button>
-                <button id="btnExportExcel" class="success" style="background-color: #107c41;">📊 Excel</button>
+                <button id="btnCopySummary" class="success">
+                    <svg class="ui-ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+                    <span>Copy Ảnh</span>
+                </button>
+                <button id="btnPrintReport" class="secondary">
+                    <svg class="ui-ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+                    <span>In</span>
+                </button>
+                <button id="btnExportExcel" class="success">
+                    <svg class="ui-ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="16" y2="17"/><line x1="12" y1="10" x2="12" y2="20"/></svg>
+                    <span>Excel</span>
+                </button>
             </div>
 
         </div>
 
+
         <!-- 2. PHÂN HỆ TRA CỨU & BÁO CÁO -->
         <div id="reportSection" class="main-section" style="display: none;">
             <div class="home-menu-grid">
-                <button class="home-menu-btn" id="btnGoToSummary">📊 Xem Tổng hợp</button>
-                <button class="home-menu-btn" id="btnGoToSell">🎫 Bán thêm Vé</button>
+                <button class="home-menu-btn" id="btnGoToSummary">
+                    <svg class="ui-ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+                    <span>Xem Tổng hợp</span>
+                </button>
+                <button class="home-menu-btn" id="btnGoToSell">
+                    <svg class="ui-ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/><path d="M13 5v2"/><path d="M13 17v2"/><path d="M13 11v2"/></svg>
+                    <span>Bán thêm Vé</span>
+                </button>
             </div>
 
             <h3>Tra cứu & Tạo Báo Cáo</h3>
 
             <div class="controls-panel">
                 <!-- CHỌN CHẾ ĐỘ XEM: 1 (CSDL GỐC) VÀ 2 (GỘP) -->
-                <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; padding-bottom: 8px; border-bottom: 1px dashed #dcdde1;">
+                <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin-bottom: 4px; padding-bottom: 8px; border-bottom: 1px dashed #E2E8F0;">
                     <div style="display: flex; align-items: center; gap: 8px;">
-                        <div class="combine-mode-selector" style="display: inline-flex; border: 1.5px solid #0078d4; border-radius: 6px; overflow: hidden; background: #fff;">
-                            <button type="button" id="btnCombineMode1_Det" class="combine-mode-btn" onclick="setCombineMode(1)" style="padding: 5px 12px; border: none; cursor: pointer; font-size: 12.5px; font-weight: bold; background: #0078d4; color: #ffffff;" title="Chế độ 1: CSDL Gốc">
+                        <div class="combine-mode-selector" style="display: inline-flex; border: 1.5px solid #0F2958; border-radius: 6px; overflow: hidden; background: #fff;">
+                            <button type="button" id="btnCombineMode1_Det" class="combine-mode-btn" onclick="setCombineMode(1)" style="padding: 5px 12px; border: none; border-radius: 0; box-shadow: none; cursor: pointer; font-size: 12.5px; font-weight: 700; background: #0F2958; color: #ffffff;" title="Chế độ 1: CSDL Gốc">
                                 1 (CSDL Gốc)
                             </button>
-                            <button type="button" id="btnCombineMode2_Det" class="combine-mode-btn" onclick="setCombineMode(2)" style="padding: 5px 12px; border: none; cursor: pointer; font-size: 12.5px; font-weight: bold; background: #f8fafc; color: #64748b;" title="Chế độ 2: Gộp">
+                            <button type="button" id="btnCombineMode2_Det" class="combine-mode-btn" onclick="setCombineMode(2)" style="padding: 5px 12px; border: none; border-radius: 0; box-shadow: none; cursor: pointer; font-size: 12.5px; font-weight: 700; background: #f8fafc; color: #475569;" title="Chế độ 2: Gộp">
                                 2 (Gộp)
                             </button>
                         </div>
                         <!-- NÚT VÀO NHẬP THÊM & NÚT XEM THÊM: Chỉ hiện khi ở quyền Admin/Super Admin và xem Chế độ Gộp / Xem thêm, bình thường ẩn đi -->
-                        <button type="button" id="btnOpenExtraSales_Det" onclick="openExtraSalesDirect()" style="display: none; padding: 5px 14px; font-size: 12.5px; font-weight: bold; background: #16a34a; color: #ffffff; border: none; border-radius: 6px; cursor: pointer; box-shadow: 0 2px 4px rgba(22,163,74,0.3); align-items: center; gap: 5px;" title="Vào phân hệ nhập thêm doanh số & thưởng">
+                        <button type="button" id="btnOpenExtraSales_Det" onclick="openExtraSalesDirect()" style="display: none; padding: 5px 14px; font-size: 12.5px; font-weight: bold; background: #15803D; color: #ffffff; border: none; border-radius: 6px; cursor: pointer; box-shadow: 0 2px 4px rgba(21,128,61,0.25); align-items: center; gap: 5px;" title="Vào phân hệ nhập thêm doanh số & thưởng">
                             📝 Nhập thêm
                         </button>
-                        <button type="button" id="btnViewExtraOnly_Det" onclick="toggleViewExtraOnly()" style="display: none; padding: 5px 14px; font-size: 12.5px; font-weight: bold; background: #0284c7; color: #ffffff; border: none; border-radius: 6px; cursor: pointer; box-shadow: 0 2px 4px rgba(2,132,199,0.3); align-items: center; gap: 5px;" title="Xem dữ liệu khi đã bỏ phần CSDL gốc (chỉ xem số bổ sung)">
+                        <button type="button" id="btnViewExtraOnly_Det" onclick="toggleViewExtraOnly()" style="display: none; padding: 5px 14px; font-size: 12.5px; font-weight: bold; background: #1D4ED8; color: #ffffff; border: none; border-radius: 6px; cursor: pointer; box-shadow: 0 2px 4px rgba(29,78,216,0.25); align-items: center; gap: 5px;" title="Xem dữ liệu khi đã bỏ phần CSDL gốc (chỉ xem số bổ sung)">
                             👁️ Xem thêm
                         </button>
                     </div>
-                    <div id="combineModeStatusBadge_Det" onclick="if(combineMode>=2) openExtraSalesWithAuth()" style="font-size: 12px; font-weight: bold; color: #0078d4; padding: 3px 8px; background: #eff6ff; border-radius: 4px; border: 1px solid #bfdbfe; cursor: pointer;" title="Đang xem chế độ">
+                    <div id="combineModeStatusBadge_Det" onclick="if(combineMode>=2) openExtraSalesWithAuth()" style="font-size: 12px; font-weight: 700; color: #1D4ED8; padding: 3px 10px; background: #EFF6FF; border-radius: 999px; border: 1px solid #BFDBFE; cursor: pointer;" title="Đang xem chế độ">
                         Đang xem: 1 - CSDL Gốc
                     </div>
                 </div>
 
                 <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 6px;">
                     <div style="display: flex; align-items: center; gap: 6px;">
-                        <label style="margin: 0; font-size: 13px; color: #2c3e50;">Chế độ Chi Nhánh:</label>
-                        <select id="selBranchMode_Detailed" style="padding: 4px 8px; font-size: 12.5px; font-weight: bold; width: auto;">
+                        <label style="margin: 0; font-size: 13px; color: #334155;">Chế độ Chi Nhánh:</label>
+                        <select id="selBranchMode_Detailed" style="padding: 4px 8px; font-size: 12.5px; font-weight: 700; width: auto;">
                             <option value="all">Xem Tất Cả</option>
                         </select>
                     </div>
-                    <div style="display: flex; gap: 10px; flex-wrap: wrap;">
-                        <label style="font-size: 13px; cursor: pointer; color: var(--danger-color); display: flex; align-items: center; gap: 4px; margin: 0;">
-                            <input type="checkbox" id="cbExcludeNumeric_Detailed"> Bỏ Bán Vé
+                    <div style="display: flex; gap: 6px; flex-wrap: wrap;">
+                        <label class="filter-chip filter-chip--danger">
+                            <input type="checkbox" id="cbExcludeNumeric_Detailed"> <span>Bỏ Bán Vé</span>
                         </label>
-                        <label style="font-size: 13px; cursor: pointer; color: #d35400; display: flex; align-items: center; gap: 4px; margin: 0;">
-                            <input type="checkbox" id="cbExcludeXSKT_Detailed"> Bỏ XSKT
+                        <label class="filter-chip filter-chip--warn">
+                            <input type="checkbox" id="cbExcludeXSKT_Detailed"> <span>Bỏ XSKT</span>
                         </label>
-                        <label style="font-size: 13px; cursor: pointer; color: #7c3aed; font-weight: bold; display: flex; align-items: center; gap: 4px; margin: 0;">
-                            <input type="checkbox" id="cbOnlyXSKT_Detailed"> Xem Xổ Số bán
+                        <label class="filter-chip filter-chip--accent">
+                            <input type="checkbox" id="cbOnlyXSKT_Detailed"> <span>Xem Xổ Số bán</span>
                         </label>
                     </div>
                 </div>
 
-                <div style="display: flex; gap: 8px; align-items: center;">
-                    <label for="soSoInput" style="margin: 0; white-space: nowrap;">Số sổ:</label>
-                    <input type="text" id="soSoInput" inputmode="numeric" placeholder="919" style="width: 95px; text-align: center; font-weight: 900; font-size: 20px; color: #c42b1c; border: 2px solid var(--primary-color);">
-                    <button id="btnCreateDailyReport" class="success" style="flex: 1; padding: 10px 4px;">Chi tiết</button>
-                    <button id="btnCreateSummaryReport" class="danger" style="flex: 1; padding: 10px 4px;">Công nợ</button>
+                <div class="soso-search-bar">
+                    <label for="soSoInput" style="margin: 0; white-space: nowrap; font-weight: 700;">Đại lý:</label>
+                    <div class="soso-input-group">
+                        <button type="button" class="soso-step-btn" onclick="window.stepDetailedAgent(-1)" title="Đại lý trước">◀</button>
+                        <div class="soso-input-wrap">
+                            <input type="text" id="soSoInput" inputmode="text" autocomplete="off" placeholder="Số sổ / Tên / SĐT" style="width: 100%; text-align: center; font-weight: 800; font-size: 16px; color: #B91C1C; border: 1.5px solid var(--primary-color); height: 38px; padding: 0 6px;">
+                            <div id="soSoSuggestList" class="soso-suggest-list" style="display: none;"></div>
+                        </div>
+                        <button type="button" class="soso-step-btn" onclick="window.stepDetailedAgent(1)" title="Đại lý kế tiếp">▶</button>
+                    </div>
+                    <div class="soso-action-btns">
+                        <button id="btnCreateDailyReport" class="success" style="flex: 1; padding: 9px 6px;">Chi tiết</button>
+                        <button id="btnCreateSummaryReport" class="danger" style="flex: 1; padding: 9px 6px;">Công nợ</button>
+                    </div>
                 </div>
+                <div id="recentAgentsBar" class="recent-agents-bar" style="display: none;"></div>
 
                 <!-- LỊCH TRA CỨU ĐẠI LÝ -->
-                <div id="detailedDatePickerContainer" style="display: none; border-top: 1px dashed #dcdde1; padding-top: 8px; margin-top: 6px;">
+                <div id="detailedDatePickerContainer" style="display: none; border-top: 1px dashed #E2E8F0; padding-top: 8px; margin-top: 6px;">
                     <div style="display: flex; justify-content: space-between; align-items: center;">
-                        <label id="lblDetailedWinCalToggle" style="font-size: 12.5px; color: #0078d4; margin: 0; font-weight: bold; cursor: pointer;" onclick="toggleWinCalendar('detailedWinCalBox', event)">
-                            📅 Lịch Ngày Đang Chọn (<span id="detailedSelectedCount">Tất cả</span>) ▾
+                        <label id="lblDetailedWinCalToggle" style="font-size: 12.5px; color: #0F2958; margin: 0; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 5px;" onclick="toggleWinCalendar('detailedWinCalBox', event)">
+                            <svg class="ui-ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#1D4ED8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                            <span>Lịch Ngày Đang Chọn (<span id="detailedSelectedCount">Tất cả</span>) ▾</span>
                         </label>
-                        <button id="btnDetailedWinCalToggle" class="secondary" style="padding: 2px 8px; font-size: 11.5px; height: 24px;" onclick="toggleWinCalendar('detailedWinCalBox', event)">Đổi ngày</button>
+                        <button id="btnDetailedWinCalToggle" class="secondary" style="padding: 2px 10px; font-size: 11.5px; height: 26px;" onclick="toggleWinCalendar('detailedWinCalBox', event)">Đổi ngày</button>
                     </div>
 
                     <div id="detailedWinCalBox" class="win-calendar-box" style="display: none;">
@@ -1876,6 +2306,12 @@
                                 <button class="secondary" style="padding: 2px 6px; font-size: 11px; background: transparent; color: #fff; border-color: #555;" onclick="selectDetailedAllDates(true, event)">Chọn hết</button>
                                 <button class="secondary" style="padding: 2px 6px; font-size: 11px; background: transparent; color: #fff; border-color: #555;" onclick="selectDetailedAllDates(false, event)">Bỏ hết</button>
                             </div>
+                        </div>
+                        <div class="win-cal-presets">
+                            <button type="button" onclick="window.applyDatePreset('latest', 'detailed', event)">Mới nhất</button>
+                            <button type="button" onclick="window.applyDatePreset('last2', 'detailed', event)">2 ngày</button>
+                            <button type="button" onclick="window.applyDatePreset('last7', 'detailed', event)">7 ngày</button>
+                            <button type="button" onclick="window.applyDatePreset('month_start', 'detailed', event)">Từ đầu tháng</button>
                         </div>
                         <div class="win-calendar-weekdays">
                             <div>H</div><div>B</div><div>T</div><div>N</div><div>S</div><div>B</div><div>C</div>
@@ -1891,7 +2327,10 @@
             </div>
 
             <div id="actionButtonContainer">
-                <button id="btnCopyReport" class="success">📷 Copy Ảnh</button>
+                <button id="btnCopyReport" class="success">
+                    <svg class="ui-ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+                    <span>Copy Ảnh</span>
+                </button>
                 <button id="toggleChoicesBtn" class="secondary">Thêm tiền Thưởng/Nợ</button>
                 <div id="actionChoices"></div>
             </div>
@@ -1899,7 +2338,12 @@
 
         <!-- 3. PHÂN HỆ BÁN THÊM VÉ -->
         <div id="sellSection" class="main-section" style="display: none;">
-            <div class="nav-header"><button class="back-btn" id="btnBackFromSell">⬅ Quay lại Báo cáo</button></div>
+            <div class="nav-header">
+                <button class="back-btn nav-btn-primary" id="btnBackFromSell">
+                    <svg class="ui-ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+                    <span>Quay lại Báo cáo</span>
+                </button>
+            </div>
             <h3>Bán thêm Vé phát sinh</h3>
             <div id="sellTicketControls" class="controls-panel" style="max-width: 480px; margin: 0 auto;">
                 <div class="sell-row-container">
@@ -1948,6 +2392,7 @@
                 </div>
             </div>
         </div>
+
 
         <!-- 4. PHÂN HỆ QUẢN LÝ CẤU HÌNH & CƠ SỞ DỮ LIỆU FIREBASE -->
         <div id="configSection" class="main-section" style="display: none;">
@@ -2452,7 +2897,8 @@
         </div>
 
     
-                        <!-- 7. PHÂN HỆ DANH SÁCH ĐẠI LÝ -->
+                
+        <!-- 7. PHÂN HỆ DANH SÁCH ĐẠI LÝ -->
         <div id="agentDirectorySection" class="main-section" style="display: none;">
             <div class="nav-header agent-dir-no-print" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; padding: 8px;">
                 <div style="display: flex; gap: 6px; align-items: center; flex-wrap: wrap;">
@@ -2495,7 +2941,7 @@
                     Thứ tự cột hỗ trợ (phân cách bằng phím <b>Tab</b> khi copy từ Excel hoặc dấu <b>;</b> / <b>|</b>):<br>
                     <code>Mã đại lý</code> &rarr; <code>Số điện thoại</code> &rarr; <code>Số CCCD</code> &rarr; <code>Địa chỉ bán hàng (ghi kèm Phường/Xã)</code> &rarr; <code>Địa chỉ thường trú</code> &rarr; <code>Đơn vị quản lý</code> (và các cột tự thêm tiếp theo nếu có)
                 </div>
-                <textarea id="txtAgentDirPasteInput" rows="5" placeholder="Ví dụ:&#10;965&#9;0912345678&#9;036085001234&#9;Thị trấn Lâm, Ý Yên&#9;Xã Yên Tiến, Ý Yên&#9;Dũng tổ 6&#10;550&#9;0987654321&#9;036088005678&#9;Xã Yên Phong, Ý Yên&#9;Xã Yên Phong, Ý Yên&#9;H. Ý Yên" style="font-family: Consolas, monospace; font-size: 12.5px;"></textarea>
+                <textarea id="txtAgentDirPasteInput" rows="5" placeholder="Ví dụ:&#10;965&#9;0912345678&#9;036085001234&#9;163 Trần Thánh Tông, Phường Nam Định&#9;163 Trần Thánh Tông, Phường Nam Định&#9;Dũng tổ 6&#10;001&#9;0987654321&#9;036088005678&#9;25 Hàng Tiện, Phường Nam Định&#9;25 Hàng Tiện, Phường Nam Định&#9;Chi Nhánh Nam NĐ" style="font-family: Consolas, monospace; font-size: 12.5px;"></textarea>
                 <div style="display: flex; justify-content: flex-end; gap: 8px;">
                     <button type="button" class="success" onclick="parseAndSavePastedAgents()" style="padding: 8px 18px; font-size: 13px;">
                         💾 Nạp Dữ Liệu & Lưu Lên Firebase
@@ -2564,7 +3010,6 @@
                 <div class="agent-dir-formal-header">
                     <div class="agent-dir-header-company">
                         <div class="company-title">CÔNG TY TNHH MTV XSKT NAM ĐỊNH</div>
-                        
                     </div>
                     <div class="agent-dir-header-title">
                         <div class="main-title">THÔNG TIN DANH SÁCH ĐẠI LÝ</div>
@@ -2815,24 +3260,97 @@
         </div>
     </div>
 
-<script>
-'use strict';
-(function() {
-     // ==================== CẤU HÌNH FIREBASE ====================
-    const firebaseConfig = {
+    <script>
+const NAMDINH_APP_CONFIG = {
+    firebaseConfig: {
         apiKey: "AIzaSyAoYKJJoZNVPDnVJHCqtS6EcwJPCrdcWmk",
         authDomain: "xosonamdinh-app.firebaseapp.com",
         projectId: "xosonamdinh-app",
         storageBucket: "xosonamdinh-app.firebasestorage.app",
         messagingSenderId: "910031847496",
         appId: "1:910031847496:web:3696e9d88330b61c12587d"
-    };
+    },
+    adminEmail: "apeo.d3@gmail.com",
+    recentAgentsStorageKey: "zeng_recent_agents_namdinh",
+    defaultXemMaText: `Xem Bán Vé: 0,1,2,3,4,5,6,7,8,9
+Xem Zalo: P
+Xem Techcom: U,H,J,E,C,K,G,B,D`,
+    defaultDonViText: `Chi Nhánh Nam NĐ: 01+02+03+06+07+09+11+12+18+20+21+28+33+37+38+39+40+41+42+45+46+48+49+64+064+68+079+084+087+091+095+096+86+140+208+210+211+212+219+223+225+226+227+228+229+231+232+235+236+238+239+240+242+243+244+245+246+248+249+254+255+259+263+264+266+267+268+269+270+272+273+275+276+278+279+280+283+284+285+286+287+288+290+291+292+296+300+310+329+333+348+349+350+351+352+353+354+356+357+359+360+361+362+363+366+369+370+372+373+380+381+383+385+386+387+389+392+393+394+395+397+398+901+903+904+905+906+907+908+909+910+911+912+913+914+915+916+917+918+919+921+922+927+938+939+949+9411+9412+9413+9414+9421+9422+9431+9432
+Chi Nhánh Bắc NĐ: 4+5+10+14+15+17+22+24+25+26+27+29+31+32+36+43+47+50+51+53+54+55+56+57+58+61+63+66+68+69+70+71+72+73+75+77+82+83+85+89+92+93+97+101+103+104+105+107+108+109+110+111+112+113+114+115+116+117+118+119+120+122+123+125+127+128+129+130+131+132+133+134+135+136+145+146+147+148+149+203+204+205+207+214+215+216+217+218+220+221+222+233+237+241+250+251+252+253+256+257+260+261+262+265+271+281+282+289+293+295+297+312+314+315+319+322+323+325+328+330+334+336+339+346+378+379+944+961+965+966+967+968+969+976+978+980+986+988+989+990+991+996+998+999+9441+9442+9443+9444+9451+9452+9461+9462+9463+9464+250
+Tổ 6 - CNBắc(Doanh số): 108+222+253+322+323+325+328+336+339+378+379+961+965+966+967+968+969+976+978+980+986+988+989+990+991+996+998+999+9461+9462+9463
+Tổ 5 - CNBắc(Doanh số): 4+22+24+25+26+29+31+32+36+123+146+147+148+149+214+215+216+217+218+220+221+233+241+251+252+256+260+261+262+265+271+282+289+293+295+297+334+346+9451+9452
+Tổ 4 - CNBắc(Doanh số): 5+10+14+15+17+27+43+47+50+51+53+54+56+57+58+61+63+66+68+69+70+71+72+73+75+77+82+83+85+89+92+93+97+101+103+104+105+107+109+110+111+112+113+114+115+116+117+118+119+120+122+125+127+128+129+130+131+132+133+134+135+136+203+204+207+257+281+312+314+319+330+944+9441+9442+9443+9444
+Dũng tổ 6 - CN Bắc: 965+966+967+968+976+978+980+988+991
+Kiên tổ 6 - CN Bắc: 108+986+990+996+998+999+9461
+Đạt tổ 6 - CN Bắc: 222+322+325+336+339+378+9463+250
+Hương tổ 6 - CN Bắc: 328+961+969+986+989+9462
+Thanh tổ 5 - CN Bắc: 26+31+32+36+146+149+214+215+216+217+256+260+261+262+271+289+293+295+334+9451
+Thủy tổ 5 - CN Bắc: 22+24+25+29+123+147+148+216+217+220+241+251+265+297+346+9452
+Huyền tổ 4 - CN Bắc: 5+14+17+47+51+56+68+71+93+103+104+105+107+109+110+111+112+113+119+133+257+330+9443
+Hương tổ 4 - CN Bắc: 15+27+54+57+66+72+97+105+125+127+204+312+314+319+944+9441
+Khuê tổ 4 - CN Bắc: 10+50+58+61+63+69+73+75+77+82+83+85+89+92+97+101+115+117+122+207+9442
+Việt tổ 4 - CN Bắc: 43+53+70+114+116+118+128+129+130+131+132+134+135+136+203+281+9444
+H. Ý Yên: 550_599+650_699+6500_6999
+H. Vụ Bản: 600_649+6000_6449
+H. Trực Ninh: 700_749+7000_7449
+H. Giao Thủy: 800_849+8000_8449
+H. Nghĩa Hưng: 150_169+450_499+1500_1690+4500_4999
+H. Hải Hậu: 500_549+5000_5499
+H. Xuân Trường: 850_899+8500_8999
+H. Nam Trực: 400_449`
+};
+
+
+     // ==================== CẤU HÌNH FIREBASE ====================
+    const firebaseConfig = NAMDINH_APP_CONFIG.firebaseConfig;
+    window.firebaseConfig = firebaseConfig;
     if (!firebase.apps.length) {
         firebase.initializeApp(firebaseConfig);
     }
     const db = firebase.firestore();
+    try {
+        db.enablePersistence({ synchronizeTabs: true }).catch(() => {});
+    } catch (e) {}
     const auth = firebase.auth();
-    const ADMIN_EMAIL = "apeo.d3@gmail.com";
+
+    const _externalScriptPromises = {};
+    function loadExternalScriptOnce(url, globalCheck) {
+        if (globalCheck()) return Promise.resolve();
+        if (_externalScriptPromises[url]) return _externalScriptPromises[url];
+        _externalScriptPromises[url] = new Promise((resolve, reject) => {
+            const s = document.createElement('script');
+            s.src = url;
+            s.async = true;
+            s.onload = () => globalCheck() ? resolve() : reject(new Error('Không khởi tạo được thư viện: ' + url));
+            s.onerror = () => {
+                delete _externalScriptPromises[url];
+                reject(new Error('Không tải được thư viện từ mạng. Vui lòng kiểm tra kết nối!'));
+            };
+            document.head.appendChild(s);
+        });
+        return _externalScriptPromises[url];
+    }
+    function ensureXlsxLoaded() {
+        return loadExternalScriptOnce(
+            'https://cdn.jsdelivr.net/npm/xlsx-js-style@1.2.0/dist/xlsx.bundle.min.js',
+            () => typeof window.XLSX !== 'undefined'
+        );
+    }
+    function ensureHtml2CanvasLoaded() {
+        return loadExternalScriptOnce(
+            'https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js',
+            () => typeof window.html2canvas !== 'undefined'
+        );
+    }
+    const ADMIN_EMAIL = NAMDINH_APP_CONFIG.adminEmail;
+
+    function signOutFirebaseAuthQuiet() {
+        try {
+            if (firebase.auth && firebase.auth().currentUser) {
+                firebase.auth().signOut().catch(() => {});
+            }
+        } catch (e) {}
+    }
 
     async function ensureAdminAuth() {
         if (firebase.auth && !firebase.auth().currentUser) {
@@ -2898,15 +3416,8 @@
                 });
                 appPasswordsList = list;
             }
-            try {
-                localStorage.setItem('cached_app_passwords', JSON.stringify(appPasswordsList));
-            } catch(_) {}
         } catch(err) {
-            console.warn("Lỗi tải app_passwords từ Firebase, dùng cache/dự phòng:", err);
-            const cached = localStorage.getItem('cached_app_passwords');
-            if (cached) {
-                try { appPasswordsList = JSON.parse(cached); } catch(_) {}
-            }
+            console.warn("Lỗi tải app_passwords từ Firebase, dùng dự phòng:", err);
             if (!appPasswordsList || appPasswordsList.length === 0) {
                 appPasswordsList = [
                     { id: "seed_super", name: "Super Admin", role: "super_admin", password: "Zeng6986", note: "Mặc định hệ thống" },
@@ -2974,6 +3485,8 @@
     window.logoutAuthSession = function() {
         currentUserRole = null;
         currentUserName = '';
+        appPasswordsList = [];
+        signOutFirebaseAuthQuiet();
         updateUserSessionBadge();
         if (combineMode >= 2) {
             executeSetCombineMode(1);
@@ -3275,6 +3788,8 @@
     let currentExtraTimeKey = '';
     let currentExtraRows = [];
 
+
+
     const DOM = {
         homePage: document.getElementById('homePage'), mainPage: document.getElementById('mainPage'),
         excelFile1: document.getElementById('excelFile1'), excelFile2: document.getElementById('excelFile2'), btnLoadData: document.getElementById('btnLoadData'),
@@ -3362,33 +3877,9 @@
     function removeVietnameseTones(str) { return str.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'D'); }
 
     // ==================== CẤU HÌNH MẶC ĐỊNH CHI NHÁNH & ĐƠN VỊ ====================
-    const DEFAULT_XEMMA_TEXT = `Xem Bán Vé: 0,1,2,3,4,5,6,7,8,9
-Xem Zalo: P
-Xem Techcom: U,H,J,E,C,K,G,B,D`;
+    const DEFAULT_XEMMA_TEXT = NAMDINH_APP_CONFIG.defaultXemMaText;
 
-    const DEFAULT_DONVI_TEXT = `Chi Nhánh Nam NĐ: 01+02+03+06+07+09+11+12+18+20+21+28+33+37+38+39+40+41+42+45+46+48+49+64+064+68+079+084+087+091+095+096+86+140+208+210+211+212+219+223+225+226+227+228+229+231+232+235+236+238+239+240+242+243+244+245+246+248+249+254+255+259+263+264+266+267+268+269+270+272+273+275+276+278+279+280+283+284+285+286+287+288+290+291+292+296+300+310+329+333+348+349+350+351+352+353+354+356+357+359+360+361+362+363+366+369+370+372+373+380+381+383+385+386+387+389+392+393+394+395+397+398+901+903+904+905+906+907+908+909+910+911+912+913+914+915+916+917+918+919+921+922+927+938+939+949+9411+9412+9413+9414+9421+9422+9431+9432
-Chi Nhánh Bắc NĐ: 4+5+10+14+15+17+22+24+25+26+27+29+31+32+36+43+47+50+51+53+54+55+56+57+58+61+63+66+68+69+70+71+72+73+75+77+82+83+85+89+92+93+97+101+103+104+105+107+108+109+110+111+112+113+114+115+116+117+118+119+120+122+123+125+127+128+129+130+131+132+133+134+135+136+145+146+147+148+149+203+204+205+207+214+215+216+217+218+220+221+222+233+237+241+250+251+252+253+256+257+260+261+262+265+271+281+282+289+293+295+297+312+314+315+319+322+323+325+328+330+334+336+339+346+378+379+944+961+965+966+967+968+969+976+978+980+986+988+989+990+991+996+998+999+9441+9442+9443+9444+9451+9452+9461+9462+9463+9464+250
-Tổ 6 - CNBắc(Doanh số): 108+222+253+322+323+325+328+336+339+378+379+961+965+966+967+968+969+976+978+980+986+988+989+990+991+996+998+999+9461+9462+9463
-Tổ 5 - CNBắc(Doanh số): 4+22+24+25+26+29+31+32+36+123+146+147+148+149+214+215+216+217+218+220+221+233+241+251+252+256+260+261+262+265+271+282+289+293+295+297+334+346+9451+9452
-Tổ 4 - CNBắc(Doanh số): 5+10+14+15+17+27+43+47+50+51+53+54+56+57+58+61+63+66+68+69+70+71+72+73+75+77+82+83+85+89+92+93+97+101+103+104+105+107+109+110+111+112+113+114+115+116+117+118+119+120+122+125+127+128+129+130+131+132+133+134+135+136+203+204+207+257+281+312+314+319+330+944+9441+9442+9443+9444
-Dũng tổ 6 - CN Bắc: 965+966+967+968+976+978+980+988+991
-Kiên tổ 6 - CN Bắc: 108+986+990+996+998+999+9461
-Đạt tổ 6 - CN Bắc: 222+322+325+336+339+378+9463+250
-Hương tổ 6 - CN Bắc: 328+961+969+986+989+9462
-Thanh tổ 5 - CN Bắc: 26+31+32+36+146+149+214+215+216+217+256+260+261+262+271+289+293+295+334+9451
-Thủy tổ 5 - CN Bắc: 22+24+25+29+123+147+148+216+217+220+241+251+265+297+346+9452
-Huyền tổ 4 - CN Bắc: 5+14+17+47+51+56+68+71+93+103+104+105+107+109+110+111+112+113+119+133+257+330+9443
-Hương tổ 4 - CN Bắc: 15+27+54+57+66+72+97+105+125+127+204+312+314+319+944+9441
-Khuê tổ 4 - CN Bắc: 10+50+58+61+63+69+73+75+77+82+83+85+89+92+97+101+115+117+122+207+9442
-Việt tổ 4 - CN Bắc: 43+53+70+114+116+118+128+129+130+131+132+134+135+136+203+281+9444
-H. Ý Yên: 550_599+650_699+6500_6999
-H. Vụ Bản: 600_649+6000_6449
-H. Trực Ninh: 700_749+7000_7449
-H. Giao Thủy: 800_849+8000_8449
-H. Nghĩa Hưng: 150_169+450_499+1500_1690+4500_4999
-H. Hải Hậu: 500_549+5000_5499
-H. Xuân Trường: 850_899+8500_8999
-H. Nam Trực: 400_449`;
+    const DEFAULT_DONVI_TEXT = NAMDINH_APP_CONFIG.defaultDonViText;
 
     function parseDonViText(text) {
         if (!text) return;
@@ -3449,7 +3940,7 @@ H. Nam Trực: 400_449`;
     function populateRegionDropdowns() {
         if (!DOM.regionSelect) return;
         const curVal = DOM.regionSelect.value;
-        DOM.regionSelect.innerHTML = '<option value="all">--- Tất cả các tổ ---</option>';
+        DOM.regionSelect.innerHTML = '<option value="all">Tất cả các tổ</option>';
         if (DOM.khSelectTo) {
             DOM.khSelectTo.innerHTML = '<option value="Tất Cả">Tất Cả</option>';
         }
@@ -3540,9 +4031,16 @@ H. Nam Trực: 400_449`;
     window.verifyAdminPassword = async function() {
         const inputVal = DOM.txtAdminPassword.value.trim();
         if (!inputVal) return showNotification("Vui lòng nhập mật khẩu!", "warning");
-        
+
+        if (!appPasswordsList || appPasswordsList.length === 0) {
+            await loadAppPasswordsFromFirebase();
+        }
         const matched = findAuthRecord(inputVal);
         if (!matched) {
+            if (!currentUserRole) {
+                appPasswordsList = [];
+                signOutFirebaseAuthQuiet();
+            }
             showNotification("Mật khẩu không chính xác!", "error");
             DOM.txtAdminPassword.value = '';
             DOM.txtAdminPassword.focus();
@@ -3551,6 +4049,10 @@ H. Nam Trực: 400_449`;
 
         const requiredRoles = pendingAuthRequiredRoles || ['super_admin', 'admin'];
         if (!checkRolePermission(matched.role, requiredRoles)) {
+            if (!currentUserRole) {
+                appPasswordsList = [];
+                signOutFirebaseAuthQuiet();
+            }
             if (matched.role === 'user') {
                 showNotification("❌ Mật khẩu quyền User chỉ được phép Nạp dữ liệu, không có quyền truy cập chức năng này!", "error");
             } else {
@@ -3737,47 +4239,40 @@ H. Nam Trực: 400_449`;
             let docsToProcess = [];
             snapshot.forEach(doc => docsToProcess.push(doc));
 
-            // Nếu khoảng tháng đang chọn chưa có bản ghi nào (VD: bước sang tháng mới chưa nạp), tự động kiểm tra toàn bộ CSDL để lấy tháng mới nhất có dữ liệu
+            // Nếu khoảng tháng đang chọn chưa có bản ghi nào (VD: bước sang tháng mới chưa nạp), chỉ đọc 1 bản ghi mới nhất để tự động chuyển sang tháng gần nhất có dữ liệu
             if (docsToProcess.length === 0) {
-                const allSnap = await db.collection("daily_records").get();
-                if (!allSnap.empty) {
-                    const allDocs = [];
-                    allSnap.forEach(d => allDocs.push(d));
-                    // Thử khớp theo tháng từ doc.id hoặc data.ngay bất kể năm
-                    const matchedByMonth = allDocs.filter(d => {
-                        const dtStr = String(d.data()?.ngay || d.id || '');
-                        const m = parseInt(dtStr.split('-')[1], 10);
-                        return !isNaN(m) && m >= startMonth && m <= endMonth;
-                    });
-                    if (matchedByMonth.length > 0) {
-                        docsToProcess = matchedByMonth;
+                const latestSnap = await db.collection("daily_records")
+                    .where("ngay", ">=", "2000-01-01")
+                    .where("ngay", "<=", "2100-12-31")
+                    .orderBy("ngay", "desc")
+                    .limit(1)
+                    .get();
+                if (!latestSnap.empty) {
+                    const latestDoc = latestSnap.docs[0];
+                    const latestDateStr = String(latestDoc.data()?.ngay || latestDoc.id || '');
+                    const latestParts = latestDateStr.split('-');
+                    const latestYear = parseInt(latestParts[0], 10);
+                    const latestMonth = parseInt(latestParts[1], 10);
+                    if (!isNaN(latestYear) && !isNaN(latestMonth) && latestMonth >= 1 && latestMonth <= 12) {
+                        const mStart = `${latestYear}-${String(latestMonth).padStart(2, '0')}-01`;
+                        const mLastDay = new Date(latestYear, latestMonth, 0).getDate();
+                        const mEnd = `${latestYear}-${String(latestMonth).padStart(2, '0')}-${String(mLastDay).padStart(2, '0')}`;
+                        const fallbackSnap = await db.collection("daily_records")
+                            .where("ngay", ">=", mStart)
+                            .where("ngay", "<=", mEnd)
+                            .get();
+                        fallbackSnap.forEach(d => docsToProcess.push(d));
+                        if (DOM.selFromMonthHome) DOM.selFromMonthHome.value = String(latestMonth);
+                        if (DOM.selToMonthHome) DOM.selToMonthHome.value = String(latestMonth);
+                        if (DOM.selFromMonthMain) DOM.selFromMonthMain.value = String(latestMonth);
+                        if (DOM.selToMonthMain) DOM.selToMonthMain.value = String(latestMonth);
+                        if (DOM.selFromYearHome) DOM.selFromYearHome.value = String(latestYear);
+                        if (DOM.selToYearHome) DOM.selToYearHome.value = String(latestYear);
+                        if (DOM.selFromYearMain) DOM.selFromYearMain.value = String(latestYear);
+                        if (DOM.selToYearMain) DOM.selToYearMain.value = String(latestYear);
+                        autoSwitchedMonthMsg = ` (Tháng ${startMonth}/${y1} chưa có dữ liệu — Đã tự động chuyển sang Tháng ${latestMonth}/${latestYear})`;
                     } else {
-                        // Tự động chuyển về tháng gần nhất có dữ liệu trên Firebase
-                        allDocs.sort((a, b) => String(a.id).localeCompare(String(b.id)));
-                        const latestDoc = allDocs[allDocs.length - 1];
-                        const latestDateStr = String(latestDoc.data()?.ngay || latestDoc.id || '');
-                        const latestYear = parseInt(latestDateStr.split('-')[0], 10);
-                        const latestMonth = parseInt(latestDateStr.split('-')[1], 10);
-                        if (!isNaN(latestMonth) && latestMonth >= 1 && latestMonth <= 12) {
-                            docsToProcess = allDocs.filter(d => {
-                                const dtStr = String(d.data()?.ngay || d.id || '');
-                                const parts = dtStr.split('-');
-                                return parseInt(parts[0], 10) === latestYear && parseInt(parts[1], 10) === latestMonth;
-                            });
-                            if (DOM.selFromMonthHome) DOM.selFromMonthHome.value = String(latestMonth);
-                            if (DOM.selToMonthHome) DOM.selToMonthHome.value = String(latestMonth);
-                            if (DOM.selFromMonthMain) DOM.selFromMonthMain.value = String(latestMonth);
-                            if (DOM.selToMonthMain) DOM.selToMonthMain.value = String(latestMonth);
-                            if (!isNaN(latestYear)) {
-                                if (DOM.selFromYearHome) DOM.selFromYearHome.value = String(latestYear);
-                                if (DOM.selToYearHome) DOM.selToYearHome.value = String(latestYear);
-                                if (DOM.selFromYearMain) DOM.selFromYearMain.value = String(latestYear);
-                                if (DOM.selToYearMain) DOM.selToYearMain.value = String(latestYear);
-                            }
-                            autoSwitchedMonthMsg = ` (Tháng ${startMonth}/${y1} chưa có dữ liệu — Đã tự động chuyển sang Tháng ${latestMonth}/${latestYear})`;
-                        } else {
-                            docsToProcess = allDocs;
-                        }
+                        docsToProcess.push(latestDoc);
                     }
                 }
             }
@@ -3878,8 +4373,11 @@ H. Nam Trực: 400_449`;
     if (DOM.selFromYearMain) DOM.selFromYearMain.onchange = handleMainMonthChange;
     if (DOM.selToYearMain) DOM.selToYearMain.onchange = handleMainMonthChange;
 
+
+
     // ==================== BÓC TÁCH EXCEL THỦ CÔNG ====================
     async function readExcelFileAsync(file) {
+        await ensureXlsxLoaded();
         return new Promise((resolve, reject) => {
             const reader = new FileReader();
             reader.onload = (e) => {
@@ -4203,23 +4701,23 @@ H. Nam Trực: 400_449`;
         if (tab === 'excel') {
             tabExcel.className = 'tab-btn active';
             tabRaw.className = 'tab-btn secondary';
-            tabExcel.style.backgroundColor = '#0a246a';
+            tabExcel.style.backgroundColor = '#0F2958';
             tabExcel.style.color = '#ffffff';
-            tabExcel.style.border = '1px solid #000000';
-            tabRaw.style.backgroundColor = '#ece9d8';
-            tabRaw.style.color = '#000000';
-            tabRaw.style.border = '1px solid #7f9db9';
+            tabExcel.style.border = '1px solid #0F2958';
+            tabRaw.style.backgroundColor = 'transparent';
+            tabRaw.style.color = '#475569';
+            tabRaw.style.border = '1px solid transparent';
             panelExcel.style.display = 'block';
             panelRaw.style.display = 'none';
         } else {
             tabExcel.className = 'tab-btn secondary';
             tabRaw.className = 'tab-btn active';
-            tabRaw.style.backgroundColor = '#0a246a';
+            tabRaw.style.backgroundColor = '#0F2958';
             tabRaw.style.color = '#ffffff';
-            tabRaw.style.border = '1px solid #000000';
-            tabExcel.style.backgroundColor = '#ece9d8';
-            tabExcel.style.color = '#000000';
-            tabExcel.style.border = '1px solid #7f9db9';
+            tabRaw.style.border = '1px solid #0F2958';
+            tabExcel.style.backgroundColor = 'transparent';
+            tabExcel.style.color = '#475569';
+            tabExcel.style.border = '1px solid transparent';
             panelExcel.style.display = 'none';
             panelRaw.style.display = 'block';
             const ta = document.getElementById('txtRawDataInput');
@@ -4511,6 +5009,8 @@ H. Nam Trực: 400_449`;
         };
     }
 
+
+
     window.toggleWinCalendar = function(boxId, event) {
         if (event) event.stopPropagation();
         const box = document.getElementById(boxId);
@@ -4600,6 +5100,65 @@ H. Nam Trực: 400_449`;
         currentSearchSelectedDates = isSelectAll ? [...currentSearchAllDates] : [];
         renderDetailedWinCalendar();
         if (state.currentSoSo) createReport(true);
+    };
+
+    window.applyDatePreset = function(preset, type, event) {
+        if (event) event.stopPropagation();
+        const isDetailed = (type === 'detailed');
+        const pool = [...(isDetailed ? currentSearchAllDates : globalAllDates)].sort();
+
+        if (!isDetailed && preset === 'prev_month') {
+            const curM = parseInt(DOM.selToMonthMain?.value || DOM.selFromMonthMain?.value || (new Date().getMonth() + 1), 10);
+            const curY = parseInt(DOM.selToYearMain?.value || DOM.selFromYearMain?.value || new Date().getFullYear(), 10);
+            const prevM = curM === 1 ? 12 : curM - 1;
+            const prevY = curM === 1 ? curY - 1 : curY;
+            [DOM.selFromMonthMain, DOM.selToMonthMain, DOM.selFromMonthHome, DOM.selToMonthHome].forEach(el => { if (el) el.value = String(prevM); });
+            [DOM.selFromYearMain, DOM.selToYearMain, DOM.selFromYearHome, DOM.selToYearHome].forEach(el => { if (el) el.value = String(prevY); });
+            const calBox = document.getElementById('winCalendarBox');
+            if (calBox) calBox.style.display = 'none';
+            loadDataFromFirebase(prevM, prevM, prevY, prevY);
+            return;
+        }
+
+        if (pool.length === 0) {
+            showNotification('Chưa có dữ liệu ngày để chọn nhanh!', 'warning');
+            return;
+        }
+
+        let picked = [];
+        const lastDate = pool[pool.length - 1];
+        if (preset === 'latest') {
+            picked = [lastDate];
+        } else if (preset === 'last2' || preset === 'yesterday') {
+            picked = pool.slice(-2);
+        } else if (preset === 'last7') {
+            picked = pool.slice(-7);
+        } else if (preset === 'month_start') {
+            const targetMk = lastDate.substring(0, 7);
+            picked = pool.filter(d => d.startsWith(targetMk));
+        }
+
+        if (isDetailed) {
+            currentSearchSelectedDates = picked;
+            if (picked.length > 0) {
+                const p = picked[picked.length - 1].split('-');
+                detailedCalView = { year: parseInt(p[0], 10), month: parseInt(p[1], 10) };
+            }
+            renderDetailedWinCalendar();
+            if (state.currentSoSo) createReport(true);
+        } else {
+            globalSelectedDates = picked;
+            currentSearchSelectedDates = [...picked];
+            if (picked.length > 0) {
+                const p = picked[picked.length - 1].split('-');
+                summaryCalView = { year: parseInt(p[0], 10), month: parseInt(p[1], 10) };
+                detailedCalView = { ...summaryCalView };
+            }
+            renderWinCalendarGrid();
+            renderDetailedWinCalendar();
+            generateSummaryView();
+            if (DOM.reportSection.style.display === 'block' && state.currentSoSo) createReport(true);
+        }
     };
 
     function renderDetailedWinCalendar() {
@@ -5038,6 +5597,49 @@ H. Nam Trực: 400_449`;
         }
     }
 
+    function buildAgentMetaLookup() {
+        const meta = new Map();
+        if (typeof agentDirectoryList !== 'undefined' && Array.isArray(agentDirectoryList)) {
+            agentDirectoryList.forEach(ag => {
+                if (!ag || !ag.ma_dl) return;
+                const bid = String(getBaseId(ag.ma_dl)).trim();
+                const name = String(ag.ho_ten || '').trim();
+                const phone = String(ag.sdt || '').replace(/\s+/g, '');
+                if (!meta.has(bid)) meta.set(bid, { name: '', phone: '' });
+                const cur = meta.get(bid);
+                if (name && !cur.name) cur.name = name;
+                if (phone && !cur.phone) cur.phone = phone;
+            });
+        }
+        return meta;
+    }
+
+    window.clearSummaryQuickSearch = function() {
+        const el = document.getElementById('summaryAgentQuickSearch');
+        if (el) el.value = '';
+        const clr = document.getElementById('btnClearSummaryQuickSearch');
+        if (clr) clr.style.display = 'none';
+        const cnt = document.getElementById('summaryQuickSearchCount');
+        if (cnt) cnt.style.display = 'none';
+        generateSummaryView();
+    };
+
+    let _quickSearchTimer = null;
+    const _quickSearchInputEl = document.getElementById('summaryAgentQuickSearch');
+    if (_quickSearchInputEl) {
+        _quickSearchInputEl.addEventListener('input', function() {
+            const clr = document.getElementById('btnClearSummaryQuickSearch');
+            if (clr) clr.style.display = this.value.trim() ? 'block' : 'none';
+            clearTimeout(_quickSearchTimer);
+            _quickSearchTimer = setTimeout(() => generateSummaryView(), 120);
+        });
+        _quickSearchInputEl.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                window.clearSummaryQuickSearch();
+            }
+        });
+    }
+
     window._activeSummaryAvgMode = '';
     window.handleSummaryAvgRadioClick = function(radioEl) {
         if (!radioEl) return;
@@ -5056,13 +5658,40 @@ H. Nam Trực: 400_449`;
         generateSummaryView();
     };
 
+    function buildSummaryKpiHtml(dateText, opts) {
+        const isOnlyXSKT = !!(opts && opts.isOnlyXSKT);
+        const revText = (opts && opts.revText) || '0';
+        const bonusText = (opts && opts.bonusText) || '0';
+        const payText = (opts && opts.payText) || '0';
+        const percentNum = Number(opts && opts.percentNum) || 0;
+        const percentText = (opts && opts.percentText !== undefined) ? String(opts.percentText) : '0';
+        const rateClass = percentNum >= 60 ? 'kpi-rate--high' : (percentNum >= 45 ? 'kpi-rate--mid' : 'kpi-rate--low');
+        const exportDate = String(dateText || '');
+        const exportStats = isOnlyXSKT
+            ? `Doanh số: ${revText} - Phải nộp: ${payText}`
+            : `Doanh số: ${revText} - Thưởng: ${bonusText} (${percentText}%)`;
+        const secondCard = isOnlyXSKT
+            ? `<div class="kpi-card kpi-card--pay"><span class="kpi-label">PHẢI NỘP (90%)</span><span class="kpi-val">${escapeHTML(payText)}</span></div>`
+            : `<div class="kpi-card kpi-card--bonus"><span class="kpi-label">TỔNG THƯỞNG</span><span class="kpi-val">${escapeHTML(bonusText)}</span></div>`;
+        const thirdCard = isOnlyXSKT
+            ? ''
+            : `<div class="kpi-card kpi-card--rate ${rateClass}"><span class="kpi-label">TỶ LỆ THƯỞNG</span><span class="kpi-val">${escapeHTML(percentText)}%</span></div>`;
+        const html = `<span class="report-date-line">${escapeHTML(exportDate)}</span><div class="kpi-strip${isOnlyXSKT ? ' kpi-strip--2' : ''}">` +
+            `<div class="kpi-card kpi-card--rev"><span class="kpi-label">${isOnlyXSKT ? 'TỔNG BÁN XSKT' : 'TỔNG DOANH SỐ'}</span><span class="kpi-val">${escapeHTML(revText)}</span></div>` +
+            `${secondCard}${thirdCard}</div>`;
+        return { html, exportDate, exportStats };
+    }
+    window.buildSummaryKpiHtml = buildSummaryKpiHtml;
+
     function generateSummaryView() {
         const regVal = DOM.regionSelect.value;
         if (!currentDbData.length && (combineMode === 1 || extraSalesMap.size === 0)) {
             DOM.summaryTitle.innerHTML = `TỔNG HỢP DOANH SỐ THEO ĐẠI LÝ<br><span style="color:var(--primary-color)">${regVal==='all'?'TẤT CẢ CÁC ĐƠN VỊ':escapeHTML(regVal).replace(/\s*\(/g, '<br class="mobile-only-br">(')}</span>`;
             DOM.summaryDate.innerHTML = `Chưa có dữ liệu doanh số trong tháng đang chọn.`;
+            delete DOM.summaryDate.dataset.exportDate;
+            delete DOM.summaryDate.dataset.exportStats;
             DOM.summaryTableContainer.innerHTML = `<div style="padding: 32px 16px; text-align: center; color: #334155; font-size: 14px; line-height: 1.6;">
-                <div style="font-size: 16px; font-weight: 800; color: #0a246a; margin-bottom: 8px;">📭 Chưa có dữ liệu báo cáo cho tháng đang chọn</div>
+                <div style="font-size: 16px; font-weight: 800; color: #0F2958; margin-bottom: 8px;">Chưa có dữ liệu báo cáo cho tháng đang chọn</div>
                 <div style="margin-bottom: 14px;">Vui lòng chọn tháng khác ở góc trên hoặc bấm nút bên dưới để tải dữ liệu từ CSDL Firebase:</div>
                 <div style="display: flex; justify-content: center; gap: 10px; flex-wrap: wrap;">
                     <button type="button" class="success" onclick="loadDataFromFirebase(DOM.selFromMonthMain.value, DOM.selToMonthMain.value)" style="padding: 8px 18px; font-weight: bold;">🔄 Tải Dữ Liệu Từ CSDL</button>
@@ -5195,7 +5824,55 @@ H. Nam Trực: 400_449`;
         let htmlBody = `<tbody>`;
 
         let sortedGroups = [...groups.entries()];
-        
+        const quickQueryRaw = (document.getElementById('summaryAgentQuickSearch')?.value || '').trim();
+        const quickQueryNorm = removeVietnameseTones(quickQueryRaw).toLowerCase();
+        const quickCountEl = document.getElementById('summaryQuickSearchCount');
+        let footTotals = { ...totals };
+        let footTotalAvgText = totalAvgText;
+        let footTotalLabel = 'TỔNG';
+
+        if (quickQueryNorm) {
+            const metaLookup = buildAgentMetaLookup();
+            const qDigits = quickQueryRaw.replace(/\D/g, '');
+            let matchedAvgSum = 0;
+            footTotals = { rev:0, th:0, lotoDB:0, lotoCap:0, c227:0, c323:0, xskt:0, final:0 };
+
+            sortedGroups = sortedGroups.filter(([gk, g]) => {
+                const gkStr = String(gk);
+                const gkPad = gkStr.padStart(3, '0');
+                const meta = metaLookup.get(gkStr) || { name: '', phone: '' };
+                const nameNorm = removeVietnameseTones(meta.name).toLowerCase();
+                const hit = gkStr.toLowerCase().includes(quickQueryNorm)
+                    || gkPad.toLowerCase().includes(quickQueryNorm)
+                    || (nameNorm && nameNorm.includes(quickQueryNorm))
+                    || (qDigits && meta.phone && meta.phone.includes(qDigits))
+                    || g.agents.some(ag => String(ag.code).toLowerCase().includes(quickQueryNorm));
+                if (hit) {
+                    footTotals.rev += g.gr;
+                    footTotals.th += g.gth;
+                    footTotals.lotoDB += g.gdb;
+                    footTotals.lotoCap += g.gc;
+                    footTotals.c323 += g.gc3;
+                    footTotals.c227 += g.gc2;
+                    footTotals.xskt += g.gx;
+                    footTotals.final += g.gt;
+                    if (showAvgCol) matchedAvgSum += getGroupAvgNum(gk, g.gr);
+                }
+                return hit;
+            });
+
+            footTotalLabel = `TỔNG (${sortedGroups.length} ĐL)`;
+            if (showAvgCol) {
+                footTotalAvgText = (totalAvgText === '...') ? '...' : Math.round(matchedAvgSum / 1000).toLocaleString('vi-VN');
+            }
+            if (quickCountEl) {
+                quickCountEl.textContent = `Khớp: ${sortedGroups.length} ĐL`;
+                quickCountEl.style.display = 'block';
+            }
+        } else if (quickCountEl) {
+            quickCountEl.style.display = 'none';
+        }
+
         const cbSortAvg = document.getElementById('cbSortAvgDesc');
         if (showAvgCol && cbSortAvg && cbSortAvg.checked) {
             sortedGroups.sort((a, b) => {
@@ -5233,7 +5910,7 @@ H. Nam Trực: 400_449`;
                     ${hasC227 ? `<td>${formatNumberHiddenK(d.c227)}</td>` : ''}
                     ${hasXSKT ? `<td>${formatNumberHiddenK(d.xskt)}</td>` : ''}
                     <td>${formatNumberHiddenK(d.totRev)}</td>
-                    ${showAvgCol ? `<td style="color:#0369a1;">${getMemberAvgText(ag.code, d.totRev, gk, isGroup)}</td>` : ''}
+                    ${showAvgCol ? `<td style="color:#1D4ED8;">${getMemberAvgText(ag.code, d.totRev, gk, isGroup)}</td>` : ''}
                     ${hasThuong ? `<td>${formatNumberHiddenK(d.thuong)}</td>` : ''}
                     <td>${final<0?`<span class="negative-value">`:''}${formatNumberHiddenK(final)}${final<0?'</span>':''}</td>
                 </tr>`;
@@ -5251,37 +5928,45 @@ H. Nam Trực: 400_449`;
                     ${hasC227 ? `<td>${formatNumberHiddenK(g.gc2)}</td>` : ''}
                     ${hasXSKT ? `<td>${formatNumberHiddenK(g.gx)}</td>` : ''}
                     <td>${formatNumberHiddenK(g.gr)}</td>
-                    ${showAvgCol ? `<td style="color:#0369a1;">${getGroupAvgText(gk, g.gr)}</td>` : ''}
+                    ${showAvgCol ? `<td style="color:#1D4ED8;">${getGroupAvgText(gk, g.gr)}</td>` : ''}
                     ${hasThuong ? `<td>${formatNumberHiddenK(g.gth)}</td>` : ''}
-                    <td style="color:#c0392b;">${formatNumberHiddenK(g.gt)}</td>
+                    <td style="color:#B91C1C;">${formatNumberHiddenK(g.gt)}</td>
                 </tr>`;
             }
             stt++;
         });
 
         htmlBody += `</tbody>`;
-        let htmlFoot = `<tfoot><tr id="summaryTotalRow" style="background-color: #5d4037 !important; color: #ffffff !important;">
-            <td class="stt-col" style="background-color: #5d4037 !important; color: #ffffff !important;"></td>
-            <td class="total-label-cell" style="background-color: #5d4037 !important; color: #ffffff !important; font-weight: bold;">TỔNG</td>
-            ${hasLotoDB ? `<td style="background-color: #5d4037 !important; color: #ffffff !important;">${formatNumberHiddenK(totals.lotoDB)}</td>` : ''}
-            ${hasLotoCap ? `<td style="background-color: #5d4037 !important; color: #ffffff !important;">${formatNumberHiddenK(totals.lotoCap)}</td>` : ''}
-            ${hasC323 ? `<td style="background-color: #5d4037 !important; color: #ffffff !important;">${formatNumberHiddenK(totals.c323)}</td>` : ''}
-            ${hasC227 ? `<td style="background-color: #5d4037 !important; color: #ffffff !important;">${formatNumberHiddenK(totals.c227)}</td>` : ''}
-            ${hasXSKT ? `<td style="background-color: #5d4037 !important; color: #ffffff !important;">${formatNumberHiddenK(totals.xskt)}</td>` : ''}
-            <td style="background-color: #5d4037 !important; color: #ffffff !important;">${formatNumberHiddenK(totals.rev)}</td>
-            ${showAvgCol ? `<td style="background-color: #5d4037 !important; color: #ffffff !important;" title="${avgTooltip}">${totalAvgText}</td>` : ''}
-            ${hasThuong ? `<td style="background-color: #5d4037 !important; color: #ffffff !important;">${formatNumberHiddenK(totals.th)}</td>` : ''}
-            <td class="${totals.final>=0?'final-amount-positive':'final-amount-negative'}" style="color: #ffffff !important;">${formatNumberHiddenK(totals.final)}</td>
+        let htmlFoot = `<tfoot><tr id="summaryTotalRow" style="background-color: #0F2958 !important; color: #ffffff !important;">
+            <td class="stt-col" style="background-color: #0F2958 !important; color: #ffffff !important;"></td>
+            <td class="total-label-cell" style="background-color: #0F2958 !important; color: #ffffff !important; font-weight: bold;">${footTotalLabel}</td>
+            ${hasLotoDB ? `<td style="background-color: #0F2958 !important; color: #ffffff !important;">${formatNumberHiddenK(footTotals.lotoDB)}</td>` : ''}
+            ${hasLotoCap ? `<td style="background-color: #0F2958 !important; color: #ffffff !important;">${formatNumberHiddenK(footTotals.lotoCap)}</td>` : ''}
+            ${hasC323 ? `<td style="background-color: #0F2958 !important; color: #ffffff !important;">${formatNumberHiddenK(footTotals.c323)}</td>` : ''}
+            ${hasC227 ? `<td style="background-color: #0F2958 !important; color: #ffffff !important;">${formatNumberHiddenK(footTotals.c227)}</td>` : ''}
+            ${hasXSKT ? `<td style="background-color: #0F2958 !important; color: #ffffff !important;">${formatNumberHiddenK(footTotals.xskt)}</td>` : ''}
+            <td style="background-color: #0F2958 !important; color: #ffffff !important;">${formatNumberHiddenK(footTotals.rev)}</td>
+            ${showAvgCol ? `<td style="background-color: #0F2958 !important; color: #ffffff !important;" title="${avgTooltip}">${footTotalAvgText}</td>` : ''}
+            ${hasThuong ? `<td style="background-color: #0F2958 !important; color: #ffffff !important;">${formatNumberHiddenK(footTotals.th)}</td>` : ''}
+            <td class="${footTotals.final>=0?'final-amount-positive':'final-amount-negative'}" style="color: #ffffff !important;">${formatNumberHiddenK(footTotals.final)}</td>
         </tr></tfoot>`;
 
         DOM.summaryTableContainer.innerHTML = `<table>${htmlHead}${htmlBody}${htmlFoot}</table>`;
         DOM.summaryTitle.innerHTML = `TỔNG HỢP DOANH SỐ THEO ĐẠI LÝ<br><span style="color:var(--primary-color)">${regVal==='all'?'TẤT CẢ CÁC ĐƠN VỊ':escapeHTML(regVal).replace(/\s*\(/g, '<br class="mobile-only-br">(')}</span>`;
         const isOnlyXSKTMode = DOM.cbOnlyXSKT ? DOM.cbOnlyXSKT.checked : false;
-        let percent = totals.rev > 0 ? (totals.th / totals.rev * 100).toFixed(1) : 0;
-        const summaryStatsHtml = isOnlyXSKTMode
-            ? `Doanh số: <b style="color:var(--danger-color)">${formatNumberHiddenK(totals.rev)}</b> - Phải nộp: <b style="color:var(--primary-dark)">${formatNumberHiddenK(totals.final)}</b>`
-            : `Doanh số: <b style="color:var(--danger-color)">${formatNumberHiddenK(totals.rev)}</b> - Thưởng: <b style="color:var(--primary-dark)">${formatNumberHiddenK(totals.th)}</b> (${percent}%)`;
-        DOM.summaryDate.innerHTML = `${getFormattedDateRange(globalSelectedDates, true)}<br>${summaryStatsHtml}`;
+        const percentNum = totals.rev > 0 ? (totals.th / totals.rev * 100) : 0;
+        const percentText = totals.rev > 0 ? percentNum.toFixed(1) : '0';
+        const kpi = buildSummaryKpiHtml(getFormattedDateRange(globalSelectedDates, true), {
+            isOnlyXSKT: isOnlyXSKTMode,
+            revText: formatNumberHiddenK(totals.rev),
+            bonusText: formatNumberHiddenK(totals.th),
+            payText: formatNumberHiddenK(totals.final),
+            percentNum,
+            percentText
+        });
+        DOM.summaryDate.innerHTML = kpi.html;
+        DOM.summaryDate.dataset.exportDate = kpi.exportDate;
+        DOM.summaryDate.dataset.exportStats = kpi.exportStats;
 
         if (DOM.dailySummaryWrapper && DOM.dailySummaryWrapper.style.display !== 'none') {
             generateDailySummaryView();
@@ -5290,6 +5975,8 @@ H. Nam Trực: 400_449`;
     window.generateSummaryView = generateSummaryView;
     window.processSummaryData = processSummaryData;
     window.createReport = createReport;
+
+
 
     window.viewAgentDetail = (code) => {
         if (DOM.selBranchMode && DOM.selBranchMode_Detailed) DOM.selBranchMode_Detailed.value = DOM.selBranchMode.value;
@@ -5303,8 +5990,152 @@ H. Nam Trực: 400_449`;
         createReport();
     };
 
+    const RECENT_AGENTS_STORAGE_KEY = NAMDINH_APP_CONFIG.recentAgentsStorageKey;
+
+    function getAvailableBaseAgentIds() {
+        const mapNum = new Map();
+        (currentDbData || []).forEach(r => {
+            const c = String(r && r.ma_dl || '').trim();
+            if (!c) return;
+            const b = String(getBaseId(c)).trim();
+            const n = parseInt(b, 10);
+            if (!isNaN(n) && !mapNum.has(n)) mapNum.set(n, b);
+        });
+        return Array.from(mapNum.entries()).sort((a, b) => a[0] - b[0]).map(e => e[1]);
+    }
+
+    function findAgentSuggestions(query) {
+        const qRaw = String(query || '').trim();
+        if (!qRaw) return [];
+        const qNorm = removeVietnameseTones(qRaw).toLowerCase();
+        const qDigits = qRaw.replace(/\D/g, '');
+        const metaLookup = buildAgentMetaLookup();
+
+        const candidates = new Map();
+        (currentDbData || []).forEach(r => {
+            const c = String(r && r.ma_dl || '').trim();
+            if (!c) return;
+            const bid = String(getBaseId(c)).trim();
+            if (!candidates.has(bid)) {
+                const m = metaLookup.get(bid) || { name: '', phone: '' };
+                candidates.set(bid, { baseId: bid, codes: new Set(), name: m.name, phone: m.phone });
+            }
+            candidates.get(bid).codes.add(c.toUpperCase());
+        });
+
+        const results = [];
+        candidates.forEach(item => {
+            const codesStr = Array.from(item.codes).join(', ');
+            const nameNorm = removeVietnameseTones(item.name || '').toLowerCase();
+            const exactCode = item.baseId === qRaw || item.codes.has(qRaw.toUpperCase());
+            const codeMatch = item.baseId.toLowerCase().includes(qNorm) || codesStr.toLowerCase().includes(qNorm);
+            const nameMatch = !!(nameNorm && nameNorm.includes(qNorm));
+            const phoneMatch = !!(qDigits && qDigits.length >= 3 && item.phone && item.phone.includes(qDigits));
+            if (exactCode || codeMatch || nameMatch || phoneMatch) {
+                const score = exactCode ? 0 : (codeMatch ? 1 : (nameMatch ? 2 : 3));
+                results.push({ ...item, codesStr, score, numVal: parseInt(item.baseId, 10) || 0 });
+            }
+        });
+        results.sort((a, b) => (a.score - b.score) || (a.numVal - b.numVal));
+        return results.slice(0, 8);
+    }
+
+    function renderSoSoSuggestions(query) {
+        const listEl = document.getElementById('soSoSuggestList');
+        if (!listEl) return;
+        const matches = findAgentSuggestions(query);
+        if (matches.length === 0) {
+            listEl.style.display = 'none';
+            listEl.innerHTML = '';
+            return;
+        }
+        listEl.innerHTML = matches.map(m => {
+            const metaText = [m.name, m.phone].filter(Boolean).join(' • ') || m.codesStr;
+            return `<div class="soso-suggest-item" onmousedown="window.selectSuggestedAgent('${escapeHTML(m.baseId)}')">
+                <span class="soso-suggest-code">${escapeHTML(m.baseId)}</span>
+                <span class="soso-suggest-meta">${escapeHTML(metaText)}</span>
+            </div>`;
+        }).join('');
+        listEl.style.display = 'block';
+    }
+
+    function resolveSoSoInputToBaseId(rawVal) {
+        const val = String(rawVal || '').trim();
+        if (!val) return '';
+        if (/^\d+$/.test(val)) return val;
+        const matches = findAgentSuggestions(val);
+        return matches.length > 0 ? matches[0].baseId : val;
+    }
+
+    function renderRecentAgentsBar() {
+        const bar = document.getElementById('recentAgentsBar');
+        if (!bar) return;
+        let list = [];
+        try { list = JSON.parse(localStorage.getItem(RECENT_AGENTS_STORAGE_KEY) || '[]'); } catch (e) {}
+        if (!Array.isArray(list) || list.length === 0) {
+            bar.style.display = 'none';
+            bar.innerHTML = '';
+            return;
+        }
+        const cur = String(state.currentSoSo || '');
+        bar.innerHTML = '<span class="recent-agents-label">Gần đây:</span>' + list.map(id => {
+            const cls = (String(id) === cur) ? 'recent-agent-chip active' : 'recent-agent-chip';
+            return `<button type="button" class="${cls}" onclick="window.selectSuggestedAgent('${escapeHTML(String(id))}')">${escapeHTML(String(id))}</button>`;
+        }).join('');
+        bar.style.display = 'flex';
+    }
+
+    function recordRecentAgent(baseId) {
+        const clean = String(baseId || '').trim();
+        if (!clean) return;
+        let list = [];
+        try { list = JSON.parse(localStorage.getItem(RECENT_AGENTS_STORAGE_KEY) || '[]'); } catch (e) {}
+        if (!Array.isArray(list)) list = [];
+        list = [clean, ...list.filter(x => String(x) !== clean)].slice(0, 5);
+        try { localStorage.setItem(RECENT_AGENTS_STORAGE_KEY, JSON.stringify(list)); } catch (e) {}
+        renderRecentAgentsBar();
+    }
+
+    window.selectSuggestedAgent = function(baseId) {
+        const listEl = document.getElementById('soSoSuggestList');
+        if (listEl) listEl.style.display = 'none';
+        DOM.soSoInput.value = String(baseId);
+        DOM.soSoInput.dispatchEvent(new Event('input'));
+        if (listEl) listEl.style.display = 'none';
+        createReport();
+    };
+
+    window.stepDetailedAgent = function(delta) {
+        const ids = getAvailableBaseAgentIds();
+        if (ids.length === 0) return showNotification('Chưa có danh sách đại lý!', 'warning');
+        const cur = String(state.currentSoSo || DOM.soSoInput.value.trim());
+        const idx = ids.indexOf(cur);
+        let nextIdx;
+        if (idx === -1) {
+            nextIdx = delta >= 0 ? 0 : ids.length - 1;
+        } else {
+            nextIdx = Math.max(0, Math.min(ids.length - 1, idx + delta));
+        }
+        window.selectSuggestedAgent(ids[nextIdx]);
+    };
+
+    document.addEventListener('click', function(e) {
+        const listEl = document.getElementById('soSoSuggestList');
+        if (listEl && !e.target.closest('.soso-input-wrap')) {
+            listEl.style.display = 'none';
+        }
+    });
+
     DOM.soSoInput.addEventListener('input', function() {
-        const searchCode = this.value.trim().toUpperCase();
+        const raw = this.value.trim();
+        if (raw && (document.activeElement === this)) {
+            renderSoSoSuggestions(raw);
+        } else {
+            const listEl = document.getElementById('soSoSuggestList');
+            if (listEl) listEl.style.display = 'none';
+        }
+
+        const searchCode = resolveSoSoInputToBaseId(raw).toUpperCase();
         let baseId = null; 
         let availableDates = new Set();
         if (searchCode) {
@@ -5338,10 +6169,20 @@ H. Nam Trực: 400_449`;
     });
 
     DOM.soSoInput.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape') {
+            const listEl = document.getElementById('soSoSuggestList');
+            if (listEl) listEl.style.display = 'none';
+            return;
+        }
         if (e.key === 'Enter') {
             e.preventDefault(); this.blur();
+            const listEl = document.getElementById('soSoSuggestList');
+            if (listEl) listEl.style.display = 'none';
             if (!this.value.trim()) return;
+            const resolved = resolveSoSoInputToBaseId(this.value.trim());
+            if (resolved !== this.value.trim()) this.value = resolved;
             this.dispatchEvent(new Event('input'));
+            if (listEl) listEl.style.display = 'none';
             currentReportType = globalAllDates.length <= 1 ? 'summary' : 'detailed';
             createReport();
         }
@@ -5894,11 +6735,13 @@ H. Nam Trực: 400_449`;
     };
 
     function createReport(silent = false) {
-        const s = DOM.soSoInput.value.trim(); 
-        if (!s) {
-            if (!silent) showNotification("Nhập số sổ!", 'error');
+        const rawInput = DOM.soSoInput.value.trim();
+        if (!rawInput) {
+            if (!silent) showNotification("Nhập số sổ, tên hoặc SĐT!", 'error');
             return;
         }
+        const s = resolveSoSoInputToBaseId(rawInput);
+        if (s !== rawInput) DOM.soSoInput.value = s;
         const d = processDetailedReport(s); 
         if (!d) {
             const b = document.getElementById('detailedAgentAvgBox');
@@ -5919,15 +6762,15 @@ H. Nam Trực: 400_449`;
             <table class="report-table" style="border: 1px solid var(--border-color); width: 100%;">
                 <colgroup><col style="width: 34%;"><col style="width: 33%;"><col style="width: 33%;"></colgroup>
                 <tbody>
-                    <tr><td class="header" style="font-weight:bold; background:#fafafa;">Đại Lý:</td><td colspan="2" class="so-so" style="font-size: 22px !important; font-weight: 900 !important; color: #c42b1c !important;">${agentDisplay}</td></tr>
-                    <tr><td class="header" style="font-weight:bold; background:#fafafa;">Đợt:</td><td colspan="2" class="report-dot-cell">${reportDate}</td></tr>
-                    <tr style="background:#107c41; color:#fff;"><th>Loại hình</th><th>Doanh thu</th><th>Hoa hồng</th></tr>
+                    <tr><td class="header" style="font-weight:bold; background:#F8FAFC;">Đại Lý:</td><td colspan="2" class="so-so" style="font-size: 22px !important; font-weight: 900 !important; color: #B91C1C !important;">${agentDisplay}</td></tr>
+                    <tr><td class="header" style="font-weight:bold; background:#F8FAFC;">Đợt:</td><td colspan="2" class="report-dot-cell">${reportDate}</td></tr>
+                    <tr style="background:#0F2958; color:#fff;"><th>Loại hình</th><th>Doanh thu</th><th>Hoa hồng</th></tr>
                     <tr><td>Lôtô ĐB</td><td>${formatNumberHiddenK(d.t.lotoDB)}</td><td>${formatNumberHiddenK(d.c.ldb)}</td></tr>
                     <tr><td>Lôtô cặp</td><td>${formatNumberHiddenK(d.t.loCap)}</td><td>${formatNumberHiddenK(d.c.lc)}</td></tr>
                     <tr><td>Lô 2/27</td><td>${formatNumberHiddenK(d.t.c227)}</td><td>${formatNumberHiddenK(d.c.c2)}</td></tr>
                     <tr><td>Lô 3/23</td><td>${formatNumberHiddenK(d.t.c323)}</td><td>${formatNumberHiddenK(d.c.c3)}</td></tr>
                     ${d.t.xskt > 0 ? `<tr><td>XSKT</td><td>${formatNumberHiddenK(d.t.xskt)}</td><td>${formatNumberHiddenK(d.c.x)}</td></tr>` : ''}
-                    <tr id="tongCongRow" style="font-weight:900; font-size:18px; background-color:#5d4037 !important; color:#ffffff !important;"><td style="background-color:#5d4037 !important; color:#ffffff !important; font-weight:900; font-size:18px; text-align:center;">Tổng Đợt</td><td id="tongDT" style="background-color:#5d4037 !important; color:#ffffff !important; font-weight:900; font-size:18px;"></td><td id="tongHH" style="background-color:#5d4037 !important; color:#ffffff !important; font-weight:900; font-size:18px;"></td></tr>
+                    <tr id="tongCongRow" style="font-weight:900; font-size:18px; background-color:#0F2958 !important; color:#ffffff !important;"><td style="background-color:#0F2958 !important; color:#ffffff !important; font-weight:900; font-size:18px; text-align:center;">Tổng Đợt</td><td id="tongDT" style="background-color:#0F2958 !important; color:#ffffff !important; font-weight:900; font-size:18px;"></td><td id="tongHH" style="background-color:#0F2958 !important; color:#ffffff !important; font-weight:900; font-size:18px;"></td></tr>
                     <tr id="mainBonusRow" style="background-color: var(--success-color); color: white; font-weight: bold;"><td>Thưởng</td><td colspan="2">${formatNumberHiddenK(state.baseThuong)}</td></tr>
                     <tr id="finalResultRow"><td id="ketQuaLabel"></td><td colspan="2" id="ketQuaValue"></td></tr>
                     <tr id="bangChuRow"><td class="header" style="font-size:13px;">Bằng chữ</td><td colspan="2" id="ketQuaBangChu" class="bang-chu-cell"></td></tr>
@@ -5970,11 +6813,11 @@ H. Nam Trực: 400_449`;
             <table class="report-table" style="border: 1px solid var(--border-color); width: 100%;">
                 <colgroup><col style="width: 33%;"><col style="width: 16%;"><col style="width: 16%;"><col style="width: 16%;"><col style="width: 19%;"></colgroup>
                 <tbody>
-                    <tr><td class="header" style="font-weight:bold; background:#fafafa;">Đại Lý:</td><td colspan="4" class="so-so" style="font-size: 22px !important; font-weight: 900 !important; color: #c42b1c !important;">${agentDisplay}</td></tr>
-                    <tr><td class="header" style="font-weight:bold; background:#fafafa;">Đợt:</td><td colspan="4" class="report-dot-cell">${reportDate}</td></tr>
-                    <tr style="background:#107c41; color:#fff;"><th>Ngày/Loại</th><th>D.Thu</th><th>H.Hồng</th><th>Thưởng</th><th>Nộp/Lấy</th></tr>
+                    <tr><td class="header" style="font-weight:bold; background:#F8FAFC;">Đại Lý:</td><td colspan="4" class="so-so" style="font-size: 22px !important; font-weight: 900 !important; color: #B91C1C !important;">${agentDisplay}</td></tr>
+                    <tr><td class="header" style="font-weight:bold; background:#F8FAFC;">Đợt:</td><td colspan="4" class="report-dot-cell">${reportDate}</td></tr>
+                    <tr style="background:#0F2958; color:#fff;"><th>Ngày/Loại</th><th>D.Thu</th><th>H.Hồng</th><th>Thưởng</th><th>Nộp/Lấy</th></tr>
                     ${rowsHtml}
-                    <tr id="tongCongRow" style="font-weight:900; font-size:18px; background-color:#5d4037 !important; color:#ffffff !important; border-top: 2px solid #4e342e; border-bottom: 2px solid #4e342e;"><td style="background-color:#5d4037 !important; color:#ffffff !important; font-weight:900; font-size:18px; text-align:center;">Tổng Đợt</td><td id="tongDT" style="background-color:#5d4037 !important; color:#ffffff !important; font-weight:900; font-size:18px;"></td><td id="tongHH" style="background-color:#5d4037 !important; color:#ffffff !important; font-weight:900; font-size:18px;"></td><td colspan="2" style="background-color:#5d4037 !important; color:#ffffff !important;"></td></tr>
+                    <tr id="tongCongRow" style="font-weight:900; font-size:18px; background-color:#0F2958 !important; color:#ffffff !important; border-top: 2px solid #091B3A; border-bottom: 2px solid #091B3A;"><td style="background-color:#0F2958 !important; color:#ffffff !important; font-weight:900; font-size:18px; text-align:center;">Tổng Đợt</td><td id="tongDT" style="background-color:#0F2958 !important; color:#ffffff !important; font-weight:900; font-size:18px;"></td><td id="tongHH" style="background-color:#0F2958 !important; color:#ffffff !important; font-weight:900; font-size:18px;"></td><td colspan="2" style="background-color:#0F2958 !important; color:#ffffff !important;"></td></tr>
                     <tr id="mainBonusRow" style="background-color: var(--success-color); color: white; font-weight: bold;"><td>Thưởng</td><td colspan="4">${formatNumberHiddenK(state.baseThuong)}</td></tr>
                     <tr id="finalResultRow"><td id="ketQuaLabel"></td><td colspan="4" id="ketQuaValue"></td></tr>
                     <tr id="bangChuRow"><td class="header" style="font-size:13px;">Bằng chữ</td><td colspan="4" id="ketQuaBangChu" class="bang-chu-cell"></td></tr>
@@ -5990,6 +6833,7 @@ H. Nam Trực: 400_449`;
         DOM.actionChoices.style.display = 'none';
         DOM.toggleChoicesBtn.textContent = 'Thêm tiền Thưởng/Nợ';
         DOM.toggleChoicesBtn.className = 'secondary';
+        recordRecentAgent(state.currentSoSo);
     }
 
     // ==================== BÁN THÊM VÉ ====================
@@ -6168,6 +7012,8 @@ H. Nam Trực: 400_449`;
         }
     }
 
+
+
     // ==================== SAO CHÉP ẢNH TỰ ĐỘNG (GỘP TỐI ĐA 4 TRANG DỌC, TỪ TRANG 5 CHIA TRANG) ====================
     async function copyElementAsImage(sel, msg, btn) {
         const oldTxt = btn ? btn.textContent : ''; 
@@ -6265,6 +7111,7 @@ H. Nam Trực: 400_449`;
                 const targetW = TARGET_MOBILE_WIDTH;
                 const targetH = Math.ceil(Math.max(cloneWrapper.scrollHeight, cloneWrapper.offsetHeight));
 
+                await ensureHtml2CanvasLoaded();
                 const rawCanvas = await html2canvas(cloneWrapper, { 
                     backgroundColor: "#ffffff", 
                     scale: 2.5, 
@@ -6357,6 +7204,7 @@ H. Nam Trực: 400_449`;
         });
 
         cloned.querySelectorAll('div, #summaryTableContainer, #dailySummaryContainer').forEach(c => {
+            if (c.classList.contains('kpi-strip') || c.classList.contains('kpi-card') || c.closest('.kpi-strip')) return;
             if (c.id) c.id = 'cloned_' + c.id;
             c.style.setProperty('width', '100%', 'important');
             c.style.setProperty('margin', '0', 'important');
@@ -6498,6 +7346,7 @@ H. Nam Trực: 400_449`;
                 scaleVal = Math.max(1.2, 4000 / targetH);
             }
 
+            await ensureHtml2CanvasLoaded();
             const canvas = await html2canvas(cloneSummaryWrapper, { 
                 backgroundColor: "#ffffff", 
                 scale: scaleVal, 
@@ -6565,11 +7414,12 @@ H. Nam Trực: 400_449`;
     DOM.btnCopyReport.onclick = function() { copyElementAsImage('#reportContainer', 'Đã copy ảnh Công nợ!', this); };
 
     // ==================== XUẤT EXCEL THEO ĐẠI LÝ ====================
-    function exportAgentSummaryToExcel() {
+    async function exportAgentSummaryToExcel() {
         const table = document.querySelector('#summaryTableContainer table');
         if (!table) return showNotification("Chưa có dữ liệu để xuất Excel!", "warning");
 
         try {
+            await ensureXlsxLoaded();
             const wb = XLSX.utils.book_new();
             const ws = {};
 
@@ -6578,8 +7428,8 @@ H. Nam Trực: 400_449`;
             
             const tempDateDiv = document.createElement("div");
             tempDateDiv.innerHTML = DOM.summaryDate.innerHTML;
-            const dateRangeRaw = tempDateDiv.innerText.split('\n')[0] || getFormattedDateRange(globalSelectedDates, true);
-            const statsRaw = tempDateDiv.innerText.split('\n')[1] || '';
+            const dateRangeRaw = (DOM.summaryDate.dataset && DOM.summaryDate.dataset.exportDate) || tempDateDiv.innerText.split('\n')[0] || getFormattedDateRange(globalSelectedDates, true);
+            const statsRaw = (DOM.summaryDate.dataset && DOM.summaryDate.dataset.exportStats) || tempDateDiv.innerText.split('\n')[1] || '';
 
             const styleBorderThin = {
                 top: { style: "thin", color: { rgb: "DCDDE1" } },
@@ -6720,17 +7570,22 @@ H. Nam Trực: 400_449`;
     }
 
     // ==================== XUẤT EXCEL THEO NGÀY ====================
-    function exportDailySummaryToExcel() {
+    async function exportDailySummaryToExcel() {
         const table = document.querySelector('#dailySummaryContainer table');
         if (!table) return showNotification("Chưa có dữ liệu theo ngày để xuất Excel!", "warning");
 
         try {
+            await ensureXlsxLoaded();
             const wb = XLSX.utils.book_new();
             const ws = {};
 
             const regVal = DOM.regionSelect.value === 'all' ? 'TẤT CẢ CÁC ĐƠN VỊ' : DOM.regionSelect.value.toUpperCase();
             const titleMain = `TỔNG HỢP DOANH SỐ THEO NGÀY - ${regVal}`;
-            const subTitle = DOM.dailySummarySubtitle ? DOM.dailySummarySubtitle.innerText.trim().replace(/\s*\n\s*/g, '  |  ') : '';
+            const subTitle = DOM.dailySummarySubtitle
+                ? ((DOM.dailySummarySubtitle.dataset && DOM.dailySummarySubtitle.dataset.exportDate)
+                    ? [DOM.dailySummarySubtitle.dataset.exportDate, DOM.dailySummarySubtitle.dataset.exportStats].filter(Boolean).join('  |  ')
+                    : DOM.dailySummarySubtitle.innerText.trim().replace(/\s*\n\s*/g, '  |  '))
+                : '';
 
             const styleBorderThin = {
                 top: { style: "thin", color: { rgb: "DCDDE1" } },
@@ -6901,7 +7756,10 @@ H. Nam Trực: 400_449`;
         }
         window.scrollTo(0,0);
     }
+    window.showHomePage = () => showSection('homePage');
     window.showSection = showSection;
+
+
 
     // ==================== TAB CHUYỂN ĐỔI TỔNG HỢP ====================
     function switchSummaryTab(tab) {
@@ -6911,13 +7769,13 @@ H. Nam Trực: 400_449`;
         if (tab === 'agent') {
             DOM.summaryPrintContainer.style.display = 'block';
             DOM.dailySummaryWrapper.style.display   = 'none';
-            if (btnAgent) { btnAgent.style.background = '#0a246a'; btnAgent.style.color = '#fff'; btnAgent.style.border = '1px solid #000'; }
-            if (btnDay)   { btnDay.style.background   = '#ece9d8'; btnDay.style.color   = '#000'; btnDay.style.border   = '1px solid #7f9db9'; }
+            if (btnAgent) { btnAgent.classList.add('active'); btnAgent.style.background = '#0F2958'; btnAgent.style.color = '#ffffff'; btnAgent.style.border = '1px solid #0F2958'; }
+            if (btnDay)   { btnDay.classList.remove('active'); btnDay.style.background = 'transparent'; btnDay.style.color = '#475569'; btnDay.style.border = '1px solid transparent'; }
         } else {
             DOM.summaryPrintContainer.style.display = 'none';
             DOM.dailySummaryWrapper.style.display   = 'block';
-            if (btnDay)   { btnDay.style.background   = '#0a246a'; btnDay.style.color   = '#fff'; btnDay.style.border   = '1px solid #000'; }
-            if (btnAgent) { btnAgent.style.background = '#ece9d8'; btnAgent.style.color = '#000'; btnAgent.style.border = '1px solid #7f9db9'; }
+            if (btnDay)   { btnDay.classList.add('active'); btnDay.style.background = '#0F2958'; btnDay.style.color = '#ffffff'; btnDay.style.border = '1px solid #0F2958'; }
+            if (btnAgent) { btnAgent.classList.remove('active'); btnAgent.style.background = 'transparent'; btnAgent.style.color = '#475569'; btnAgent.style.border = '1px solid transparent'; }
             generateDailySummaryView();
         }
     }
@@ -6975,7 +7833,11 @@ H. Nam Trực: 400_449`;
             DOM.dailySummaryContainer.innerHTML = '<p style="padding:20px; color:#64748b; text-align:center;">Không có đại lý nào có số liệu XSKT phù hợp với bộ lọc hiện tại.</p>';
             const dailyUnitHtml = regVal === 'all' ? 'TẤT CẢ CÁC ĐƠN VỊ' : escapeHTML(regVal).replace(/\s*\(/g, '<br class="mobile-only-br">(');
             if (DOM.dailySummaryTitle) DOM.dailySummaryTitle.innerHTML = `TỔNG HỢP DOANH SỐ THEO NGÀY<span class="desktop-only-sep"> — </span><br class="mobile-only-br">XSKT (0 đại lý)<br><span style="color:var(--primary-color)">${dailyUnitHtml}</span>`;
-            if (DOM.dailySummarySubtitle) DOM.dailySummarySubtitle.textContent = (typeof getFormattedDateRange === 'function' ? getFormattedDateRange(globalSelectedDates, true) : dateRangeText);
+            if (DOM.dailySummarySubtitle) {
+                DOM.dailySummarySubtitle.textContent = (typeof getFormattedDateRange === 'function' ? getFormattedDateRange(globalSelectedDates, true) : dateRangeText);
+                delete DOM.dailySummarySubtitle.dataset.exportDate;
+                delete DOM.dailySummarySubtitle.dataset.exportStats;
+            }
             return;
         }
 
@@ -7157,7 +8019,7 @@ H. Nam Trực: 400_449`;
             .replace(/border-bottom:[^;]+;/, 'border-bottom: 1px solid #bfdbfe;');
 
         const tdPayDateStyle = tdMonthDateStyle
-            .replace('#0b592e', '#0a246a')
+            .replace('#0b592e', '#0F2958')
             .replace(/border-bottom:[^;]+;/, 'border-bottom: 1px solid #1e3a8a;')
             .replace(/border-right:[^;]+;/, 'border-right: 1px solid #1e3a8a;');
         const tdPayAgentStyle = tdMonthAgentStyle
@@ -7188,7 +8050,7 @@ H. Nam Trực: 400_449`;
         </tr>`;
 
         // 3. Tiền nộp (Tổng bán - Hoa hồng)
-        html += `<tr style="background:#0a246a; color:#ffffff; font-weight:700;">
+        html += `<tr style="background:#0F2958; color:#ffffff; font-weight:700;">
             <td class="col-ngay" style="${tdPayDateStyle}">Tiền nộp</td>
             ${sortedAgents.map(ag => {
                 const val = xsktAgentTotalMap.get(ag) || 0;
@@ -7202,7 +8064,16 @@ H. Nam Trực: 400_449`;
         const dailyUnitHtml = regVal === 'all' ? 'TẤT CẢ CÁC ĐƠN VỊ' : escapeHTML(regVal).replace(/\s*\(/g, '<br class="mobile-only-br">(');
         if (DOM.dailySummaryTitle) DOM.dailySummaryTitle.innerHTML = `TỔNG HỢP DOANH SỐ THEO NGÀY<span class="desktop-only-sep"> — </span><br class="mobile-only-br">XSKT (${sortedAgents.length} đại lý bán)<br><span style="color:var(--primary-color)">${dailyUnitHtml}</span>`;
         const xsktRangeText = (typeof getFormattedDateRange === 'function' ? getFormattedDateRange(globalSelectedDates, true) : dateRangeText);
-        if (DOM.dailySummarySubtitle) DOM.dailySummarySubtitle.innerHTML = `${escapeHTML(xsktRangeText)}<br>Doanh số: <b style="color:var(--danger-color)">${formatNumberHiddenK(grandXsktRev)}</b> - Phải nộp: <b style="color:var(--primary-dark)">${formatNumberHiddenK(grandXsktFinal)}</b>`;
+        if (DOM.dailySummarySubtitle) {
+            const xsktKpi = window.buildSummaryKpiHtml(xsktRangeText, {
+                isOnlyXSKT: true,
+                revText: formatNumberHiddenK(grandXsktRev),
+                payText: formatNumberHiddenK(grandXsktFinal)
+            });
+            DOM.dailySummarySubtitle.innerHTML = xsktKpi.html;
+            DOM.dailySummarySubtitle.dataset.exportDate = xsktKpi.exportDate;
+            DOM.dailySummarySubtitle.dataset.exportStats = xsktKpi.exportStats;
+        }
 
         DOM.dailySummaryContainer.innerHTML = html;
     }
@@ -7269,6 +8140,9 @@ H. Nam Trực: 400_449`;
             }
             if (document.getElementById('rbAvgYear')?.checked && DOM.summarySection && DOM.summarySection.style.display !== 'none' && typeof generateSummaryView === 'function') {
                 generateSummaryView();
+            }
+            if (DOM.reportSection && DOM.reportSection.style.display !== 'none' && typeof window.updateDetailedAgentAvgBox === 'function') {
+                window.updateDetailedAgentAvgBox();
             }
         } catch (e) {
             console.warn('Lỗi tải dữ liệu lũy kế năm ' + nam + ':', e);
@@ -7937,8 +8811,20 @@ H. Nam Trực: 400_449`;
         const modeLabel = isExcludeXSKT ? ' (Không XSKT)' : '';
         if (DOM.dailySummaryTitle) DOM.dailySummaryTitle.innerHTML = `TỔNG HỢP DOANH SỐ THEO NGÀY${escapeHTML(modeLabel)}<br><span style="color:var(--primary-color)">${dailyUnitHtml}</span>`;
         const dailyRangeText = (typeof getFormattedDateRange === 'function' ? getFormattedDateRange(sortedDays, true) : dateRangeText);
-        const dailyPercent = grandTotRev > 0 ? (grandThuong / grandTotRev * 100).toFixed(1) : 0;
-        if (DOM.dailySummarySubtitle) DOM.dailySummarySubtitle.innerHTML = `${escapeHTML(dailyRangeText)}<br>Doanh số: <b style="color:var(--danger-color)">${formatNumberHiddenK(grandTotRev)}</b> - Thưởng: <b style="color:var(--primary-dark)">${formatNumberHiddenK(grandThuong)}</b> (${dailyPercent}%)`;
+        const dailyPercentNum = grandTotRev > 0 ? (grandThuong / grandTotRev * 100) : 0;
+        const dailyPercent = grandTotRev > 0 ? dailyPercentNum.toFixed(1) : '0';
+        if (DOM.dailySummarySubtitle) {
+            const dailyKpi = window.buildSummaryKpiHtml(dailyRangeText, {
+                isOnlyXSKT: false,
+                revText: formatNumberHiddenK(grandTotRev),
+                bonusText: formatNumberHiddenK(grandThuong),
+                percentNum: dailyPercentNum,
+                percentText: dailyPercent
+            });
+            DOM.dailySummarySubtitle.innerHTML = dailyKpi.html;
+            DOM.dailySummarySubtitle.dataset.exportDate = dailyKpi.exportDate;
+            DOM.dailySummarySubtitle.dataset.exportStats = dailyKpi.exportStats;
+        }
 
         DOM.dailySummaryContainer.innerHTML = html;
     }
@@ -8354,17 +9240,45 @@ H. Nam Trực: 400_449`;
         window.syncAvailableDataYearsFromFirebase = async function() {
             try {
                 if (typeof db === 'undefined') return;
-                const snap = await db.collection("daily_records").get();
-                const yearSet = new Set();
-                snap.forEach(doc => {
-                    const dtStr = String(doc.data()?.ngay || doc.id || '');
-                    const y = parseInt(dtStr.split('-')[0], 10);
-                    if (!isNaN(y) && y >= 2000 && y <= 2100) yearSet.add(y);
-                });
-                if (yearSet.size > 0) {
-                    const arr = Array.from(yearSet).sort((a, b) => a - b);
-                    try { localStorage.setItem('zeng_available_data_years', JSON.stringify(arr)); } catch(e) {}
-                    window.populateDataYearDropdowns(arr);
+                const [firstSnap, lastSnap] = await Promise.all([
+                    db.collection("daily_records").where("ngay", ">=", "2000-01-01").where("ngay", "<=", "2100-12-31").orderBy("ngay", "asc").limit(1).get(),
+                    db.collection("daily_records").where("ngay", ">=", "2000-01-01").where("ngay", "<=", "2100-12-31").orderBy("ngay", "desc").limit(1).get()
+                ]);
+                if (firstSnap.empty || lastSnap.empty) return;
+                const firstDate = String(firstSnap.docs[0].data()?.ngay || firstSnap.docs[0].id || '');
+                const lastDate  = String(lastSnap.docs[0].data()?.ngay || lastSnap.docs[0].id || '');
+                const minY = parseInt(firstDate.split('-')[0], 10);
+                const maxY = parseInt(lastDate.split('-')[0], 10);
+                if (isNaN(minY) || isNaN(maxY) || minY < 2000 || maxY > 2100 || minY > maxY) return;
+
+                const years = [];
+                if (minY === maxY) {
+                    years.push(minY);
+                } else {
+                    const checks = [];
+                    for (let y = minY; y <= maxY; y++) {
+                        if (y === minY || y === maxY) {
+                            checks.push(Promise.resolve(y));
+                        } else {
+                            checks.push(
+                                db.collection("daily_records")
+                                    .where("ngay", ">=", `${y}-01-01`)
+                                    .where("ngay", "<=", `${y}-12-31`)
+                                    .limit(1)
+                                    .get()
+                                    .then(s => (s.empty ? null : y))
+                                    .catch(() => null)
+                            );
+                        }
+                    }
+                    const found = await Promise.all(checks);
+                    found.forEach(y => { if (y) years.push(y); });
+                }
+
+                if (years.length > 0) {
+                    years.sort((a, b) => a - b);
+                    try { localStorage.setItem('zeng_available_data_years', JSON.stringify(years)); } catch(e) {}
+                    window.populateDataYearDropdowns(years);
                 }
             } catch(e) {
                 console.warn('Lỗi tải danh sách năm có dữ liệu:', e);
@@ -8372,6 +9286,8 @@ H. Nam Trực: 400_449`;
         };
         window.syncAvailableDataYearsFromFirebase();
     }
+
+
 
     // ==================== QUẢN LÝ CẤU HÌNH (TRẢI DÀI, SWIPE, NÚT SỬA) ====================
     let configData = [];
@@ -8691,30 +9607,7 @@ H. Nam Trực: 400_449`;
 
     // ==================== TẢI CẤU HÌNH TỪ FIREBASE ====================
     async function initFirebaseConfigs() {
-        // Dự phòng tải file cấu hình tĩnh nếu có
-        try {
-            const resX = await fetch('xemma.txt');
-            if (resX.ok) {
-                const txtX = await resX.text();
-                parseXemMaText(txtX);
-                populateBranchModeDropdowns();
-            }
-        } catch(e) {}
-
-        try {
-            const resD = await fetch('donvi.txt');
-            if (resD.ok) {
-                const txtD = await resD.text();
-                if (!localStorage.getItem('zengRegions') && Object.keys(regionDefinitions).length === 0) {
-                    regionDefinitions = {};
-                    parseDonViText(txtD);
-                    populateRegionDropdowns();
-                }
-            }
-        } catch(e) {}
-
-        try {
-            const snapDonVi = await db.collection("config_donvi").get();
+        const loadDonViTask = db.collection("config_donvi").get().then(snapDonVi => {
             if (!snapDonVi.empty) {
                 const docs = [];
                 snapDonVi.forEach(doc => docs.push(doc.data()));
@@ -8737,12 +9630,11 @@ H. Nam Trực: 400_449`;
                 });
                 populateRegionDropdowns();
             }
-        } catch (e) {
+        }).catch(e => {
             console.warn("Lỗi tải config_donvi từ Firebase:", e);
-        }
+        });
 
-        try {
-            const snapXemMa = await db.collection("config_xemma").get();
+        const loadXemMaTask = db.collection("config_xemma").get().then(snapXemMa => {
             if (!snapXemMa.empty) {
                 const docs = [];
                 snapXemMa.forEach(doc => docs.push(doc.data()));
@@ -8758,24 +9650,25 @@ H. Nam Trực: 400_449`;
                 });
                 populateBranchModeDropdowns();
             }
-        } catch (e) {
+        }).catch(e => {
             console.warn("Lỗi tải config_xemma từ Firebase:", e);
-        }
+        });
 
-        // Tải kế hoạch doanh số
-        await loadKeHoach();
+        await Promise.allSettled([
+            loadDonViTask,
+            loadXemMaTask,
+            loadKeHoach(),
+            loadAllExtraSalesFromFirebase()
+        ]);
         loadKeHoachEditor();
-
-        // Tải dữ liệu bổ sung doanh số & thưởng từ Firebase
-        await loadAllExtraSalesFromFirebase();
-
-        // Tải danh sách tài khoản & mật khẩu phân quyền từ Firebase
-        await loadAppPasswordsFromFirebase();
     }
 
     DOM.btnClearRevenueFilter.onclick = () => {
         DOM.regionSelect.value = 'all'; DOM.selBranchMode.value = 'all';
         DOM.cbExcludeNumeric.checked = false; DOM.cbExcludeXSKT.checked = false; DOM.cbSortDesc.checked = false; const cbAvgReset = document.getElementById('cbSortAvgDesc'); if (cbAvgReset) cbAvgReset.checked = false; ['rbAvgDay','rbAvgMonth','rbAvgYear'].forEach(id => { const el = document.getElementById(id); if (el) el.checked = false; }); window._activeSummaryAvgMode = ''; if (DOM.cbOnlyXSKT) DOM.cbOnlyXSKT.checked = false;
+        const qInput = document.getElementById('summaryAgentQuickSearch'); if (qInput) qInput.value = '';
+        const qClr = document.getElementById('btnClearSummaryQuickSearch'); if (qClr) qClr.style.display = 'none';
+        const qCnt = document.getElementById('summaryQuickSearchCount'); if (qCnt) qCnt.style.display = 'none';
         selectAllDates(true);
         generateSummaryView();
         showNotification('Đã xóa tất cả bộ lọc!', 'info');
@@ -9157,6 +10050,7 @@ H. Nam Trực: 400_449`;
         let filenameTag = "TAT_CA";
         showLoading();
         try {
+            if (format === 'excel') await ensureXlsxLoaded();
             const dateStr = new Date().toISOString().slice(0,10);
 
             // 1. SAO LƯU TOÀN BỘ HỆ THỐNG (GỘP TẤT CẢ)
@@ -9645,6 +10539,7 @@ H. Nam Trực: 400_449`;
 
             // XỬ LÝ FILE EXCEL (.XLSX / .XLS)
             if (fileName.endsWith('.xlsx') || fileName.endsWith('.xls')) {
+                await ensureXlsxLoaded();
                 const data = await file.arrayBuffer();
                 const workbook = XLSX.read(data, { type: 'array' });
                 const sheetNames = workbook.SheetNames;
@@ -10452,6 +11347,8 @@ H. Nam Trực: 400_449`;
         if (mInp && !mInp.value) mInp.value = `${curY}-${curM}`;
     }
 
+
+
     // ==================== QUẢN LÝ DOANH SỐ & THƯỞNG BỔ SUNG ====================
     function toggleViewExtraOnly() {
         if (combineMode === 3) {
@@ -10503,21 +11400,21 @@ H. Nam Trực: 400_449`;
         const btnViewExtraDet = document.getElementById('btnViewExtraOnly_Det');
 
         if (mode === 1) {
-            if (b1) { b1.style.background = '#0078d4'; b1.style.color = '#ffffff'; }
-            if (b2) { b2.style.background = '#f8fafc'; b2.style.color = '#64748b'; }
-            if (b1Det) { b1Det.style.background = '#0078d4'; b1Det.style.color = '#ffffff'; }
-            if (b2Det) { b2Det.style.background = '#f8fafc'; b2Det.style.color = '#64748b'; }
+            if (b1) { b1.style.background = '#0F2958'; b1.style.color = '#ffffff'; }
+            if (b2) { b2.style.background = '#f8fafc'; b2.style.color = '#475569'; }
+            if (b1Det) { b1Det.style.background = '#0F2958'; b1Det.style.color = '#ffffff'; }
+            if (b2Det) { b2Det.style.background = '#f8fafc'; b2Det.style.color = '#475569'; }
             if (badge) {
                 badge.textContent = 'Đang xem: 1 - CSDL Gốc';
-                badge.style.color = '#0078d4';
-                badge.style.background = '#eff6ff';
-                badge.style.borderColor = '#bfdbfe';
+                badge.style.color = '#1D4ED8';
+                badge.style.background = '#EFF6FF';
+                badge.style.borderColor = '#BFDBFE';
             }
             if (badgeDet) {
                 badgeDet.textContent = 'Đang xem: 1 - CSDL Gốc';
-                badgeDet.style.color = '#0078d4';
-                badgeDet.style.background = '#eff6ff';
-                badgeDet.style.borderColor = '#bfdbfe';
+                badgeDet.style.color = '#1D4ED8';
+                badgeDet.style.background = '#EFF6FF';
+                badgeDet.style.borderColor = '#BFDBFE';
             }
             // Ẩn nút Nhập thêm và nút Xem thêm
             if (btnExtraSum) btnExtraSum.style.display = 'none';
@@ -10525,36 +11422,36 @@ H. Nam Trực: 400_449`;
             if (btnViewExtraSum) btnViewExtraSum.style.display = 'none';
             if (btnViewExtraDet) btnViewExtraDet.style.display = 'none';
         } else if (mode === 2) {
-            if (b1) { b1.style.background = '#f8fafc'; b1.style.color = '#64748b'; }
-            if (b2) { b2.style.background = '#107c41'; b2.style.color = '#ffffff'; }
-            if (b1Det) { b1Det.style.background = '#f8fafc'; b1Det.style.color = '#64748b'; }
-            if (b2Det) { b2Det.style.background = '#107c41'; b2Det.style.color = '#ffffff'; }
+            if (b1) { b1.style.background = '#f8fafc'; b1.style.color = '#475569'; }
+            if (b2) { b2.style.background = '#15803D'; b2.style.color = '#ffffff'; }
+            if (b1Det) { b1Det.style.background = '#f8fafc'; b1Det.style.color = '#475569'; }
+            if (b2Det) { b2Det.style.background = '#15803D'; b2Det.style.color = '#ffffff'; }
             if (badge) {
                 badge.textContent = 'Đang xem: 2 - Gộp CSDL + Thêm';
-                badge.style.color = '#107c41';
-                badge.style.background = '#f0fdf4';
-                badge.style.borderColor = '#bbf7d0';
+                badge.style.color = '#15803D';
+                badge.style.background = '#F0FDF4';
+                badge.style.borderColor = '#86EFAC';
             }
             if (badgeDet) {
                 badgeDet.textContent = 'Đang xem: 2 - Gộp CSDL + Thêm';
-                badgeDet.style.color = '#107c41';
-                badgeDet.style.background = '#f0fdf4';
-                badgeDet.style.borderColor = '#bbf7d0';
+                badgeDet.style.color = '#15803D';
+                badgeDet.style.background = '#F0FDF4';
+                badgeDet.style.borderColor = '#86EFAC';
             }
             // Hiện nút Nhập thêm và Xem thêm
             if (btnExtraSum) btnExtraSum.style.display = 'inline-flex';
             if (btnExtraDet) btnExtraDet.style.display = 'inline-flex';
             if (btnViewExtraSum) {
                 btnViewExtraSum.style.display = 'inline-flex';
-                btnViewExtraSum.style.background = '#0284c7';
-                btnViewExtraSum.style.boxShadow = '0 2px 4px rgba(2,132,199,0.3)';
+                btnViewExtraSum.style.background = '#1D4ED8';
+                btnViewExtraSum.style.boxShadow = '0 2px 4px rgba(29,78,216,0.25)';
                 btnViewExtraSum.innerHTML = '👁️ Xem thêm';
                 btnViewExtraSum.title = 'Xem dữ liệu khi đã bỏ phần CSDL gốc (chỉ xem số bổ sung)';
             }
             if (btnViewExtraDet) {
                 btnViewExtraDet.style.display = 'inline-flex';
-                btnViewExtraDet.style.background = '#0284c7';
-                btnViewExtraDet.style.boxShadow = '0 2px 4px rgba(2,132,199,0.3)';
+                btnViewExtraDet.style.background = '#1D4ED8';
+                btnViewExtraDet.style.boxShadow = '0 2px 4px rgba(29,78,216,0.25)';
                 btnViewExtraDet.innerHTML = '👁️ Xem thêm';
                 btnViewExtraDet.title = 'Xem dữ liệu khi đã bỏ phần CSDL gốc (chỉ xem số bổ sung)';
             }
@@ -10626,7 +11523,10 @@ H. Nam Trực: 400_449`;
     async function verifyExtraSalesPassword() {
         const pass = DOM.txtExtraSalesPassword ? DOM.txtExtraSalesPassword.value.trim() : '';
         if (!pass) return showNotification("Vui lòng nhập mật khẩu!", "warning");
-        
+
+        if (!appPasswordsList || appPasswordsList.length === 0) {
+            await loadAppPasswordsFromFirebase();
+        }
         const matched = findAuthRecord(pass);
         if (matched) {
             if (matched.role === 'super_admin' || matched.role === 'admin') {
@@ -10643,6 +11543,10 @@ H. Nam Trực: 400_449`;
                 showNotification(`Đã mở phân hệ bổ sung doanh số (${matched.name})!`, 'success');
                 return;
             } else {
+                if (!currentUserRole) {
+                    appPasswordsList = [];
+                    signOutFirebaseAuthQuiet();
+                }
                 showNotification("❌ Quyền User không được phép vào Gộp (bổ sung doanh số & thưởng)!", "error");
                 if (DOM.txtExtraSalesPassword) {
                     DOM.txtExtraSalesPassword.value = '';
@@ -10652,6 +11556,10 @@ H. Nam Trực: 400_449`;
             }
         }
 
+        if (!currentUserRole) {
+            appPasswordsList = [];
+            signOutFirebaseAuthQuiet();
+        }
         showNotification("Mật khẩu không chính xác!", "error");
         if (DOM.txtExtraSalesPassword) {
             DOM.txtExtraSalesPassword.value = '';
@@ -11468,7 +12376,9 @@ H. Nam Trực: 400_449`;
     window.quickDeleteExtraDoc = quickDeleteExtraDoc;
 
 
-            // ==================== PHÂN HỆ QUẢN LÝ DANH SÁCH ĐẠI LÝ & PHÂN CẤP ĐA TẦNG ====================
+        
+
+    // ==================== PHÂN HỆ QUẢN LÝ DANH SÁCH ĐẠI LÝ & PHÂN CẤP ĐA TẦNG ====================
     const AGENT_DIR_STORAGE_KEY = 'namdinh_agent_directory_v1';
     const AGENT_DIR_COLS_STORAGE_KEY = 'namdinh_agent_dir_cols_v1';
     const AGENT_DIR_CUSTOM_COLS_KEY = 'namdinh_agent_custom_cols_v1';
@@ -12697,8 +13607,9 @@ H. Nam Trực: 400_449`;
         } catch (e) {}
     };
 
-    window.exportUnitHierarchyToExcel = function() {
+    window.exportUnitHierarchyToExcel = async function() {
         try {
+            await ensureXlsxLoaded();
             const wb = XLSX.utils.book_new();
             const treeRows = buildOrderedHierarchyTreeRows();
             const maxDepth = getMaxHierarchyDepth();
@@ -12744,7 +13655,7 @@ H. Nam Trực: 400_449`;
             headers1.push('Dải Mã Đại Lý Tự Động Nhận');
 
             const totalCols1 = headers1.length;
-            setCell(ws1, 0, 0, 'BẢNG PHÂN CẤP ĐƠN VỊ & TỔ QUẢN LÝ ĐẠI LÝ XỔ SỐ Ý YÊN', styleTitle);
+            setCell(ws1, 0, 0, 'BẢNG PHÂN CẤP ĐƠN VỊ & TỔ QUẢN LÝ ĐẠI LÝ XỔ SỐ NAM ĐỊNH', styleTitle);
             setCell(ws1, 1, 0, 'Có thể chỉnh sửa hoặc thêm dòng phân cấp mới trong file Excel này rồi dùng nút "📥 Nhập Phân Cấp Từ Excel" trên phần mềm', styleSub);
             headers1.forEach((h, idx) => setCell(ws1, 3, idx, h, styleHeader1));
 
@@ -12853,6 +13764,7 @@ H. Nam Trực: 400_449`;
         if (!file) return;
         showLoading();
         try {
+            await ensureXlsxLoaded();
             const buf = await file.arrayBuffer();
             const wb = XLSX.read(buf, { type: 'array' });
             const sheet = wb.Sheets[wb.SheetNames[0]];
@@ -14008,6 +14920,7 @@ H. Nam Trực: 400_449`;
         if (!file) return;
         showLoading();
         try {
+            await ensureXlsxLoaded();
             const buf = await file.arrayBuffer();
             const wb = XLSX.read(buf, { type: 'array' });
             const sheet = wb.Sheets[wb.SheetNames[0]];
@@ -14292,6 +15205,7 @@ H. Nam Trực: 400_449`;
         container.style.maxWidth = '1414px';
 
         try {
+            await ensureHtml2CanvasLoaded();
             const canvas = await html2canvas(container, {
                 scale: 2,
                 backgroundColor: '#ffffff',
@@ -14350,7 +15264,7 @@ H. Nam Trực: 400_449`;
         }
     };
 
-    window.exportAgentDirectoryToExcel = function() {
+    window.exportAgentDirectoryToExcel = async function() {
         const filtered = getFilteredAgentDirectoryList();
         if (filtered.length === 0) {
             return showNotification('Chưa có dữ liệu đại lý để xuất Excel!', 'warning');
@@ -14361,6 +15275,7 @@ H. Nam Trực: 400_449`;
         }
 
         try {
+            await ensureXlsxLoaded();
             const wb = XLSX.utils.book_new();
             const ws = {};
             const totalColsCount = visibleCols.length + 1;
@@ -14551,17 +15466,32 @@ H. Nam Trực: 400_449`;
     };
 
 
+
+
+    try { localStorage.removeItem('cached_app_passwords'); } catch (_) {}
     loadAgentDirFromLocalCache();
 
     // Khởi tạo
     initMonthDropdowns();
-    initFirebaseConfigs();
+    const _cfgInitPromise = initFirebaseConfigs();
     initManageAgentDates();
     initExtraSalesDateInputs();
     loadSelectedExtraSalesEditor();
-})();
-</script>
-
+    renderRecentAgentsBar();
+    if (!window.location.search.includes('home=1')) {
+        _cfgInitPromise.then(() => {
+            const fromM = DOM.selFromMonthHome ? DOM.selFromMonthHome.value : (new Date().getMonth() + 1);
+            const toM   = DOM.selToMonthHome ? DOM.selToMonthHome.value : fromM;
+            const fromY = DOM.selFromYearHome ? DOM.selFromYearHome.value : new Date().getFullYear();
+            const toY   = DOM.selToYearHome ? DOM.selToYearHome.value : fromY;
+            if (DOM.selFromMonthMain) DOM.selFromMonthMain.value = fromM;
+            if (DOM.selToMonthMain) DOM.selToMonthMain.value = toM;
+            if (DOM.selFromYearMain) DOM.selFromYearMain.value = fromY;
+            if (DOM.selToYearMain) DOM.selToYearMain.value = toY;
+            loadDataFromFirebase(fromM, toM, fromY, toY);
+        });
+    }
+    </script>
 <script>
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => {
