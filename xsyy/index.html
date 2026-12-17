@@ -1276,9 +1276,11 @@
         }
     
         .mobile-only-br { display: none; }
+        .desktop-only-sep { display: inline; }
         .summary-date-part { display: inline-flex; align-items: center; gap: 5px; }
         @media (max-width: 768px) {
             .mobile-only-br { display: inline; }
+            .desktop-only-sep { display: none; }
             .summary-nav-btns {
                 display: flex !important;
                 flex-wrap: wrap !important;
@@ -1725,11 +1727,11 @@
                                     <option value="all">Xem Tất Cả</option>
                                 </select>
                             </label>
-                            <div class="avg-mode-group" title="Chọn kiểu tính cột Bình quân (Đợt / Tháng / Năm)">
+                            <div class="avg-mode-group" title="Chọn kiểu tính cột Bình quân (Đợt / Tháng / Năm) — bấm lại để ẩn">
                                 <span>BQ:</span>
-                                <label class="avg-radio-item"><input type="radio" name="summaryAvgMode" id="rbAvgDay" value="day" checked onchange="handleSummaryAvgModeChange()"> Đợt</label>
-                                <label class="avg-radio-item"><input type="radio" name="summaryAvgMode" id="rbAvgMonth" value="month" onchange="handleSummaryAvgModeChange()"> Tháng</label>
-                                <label class="avg-radio-item"><input type="radio" name="summaryAvgMode" id="rbAvgYear" value="year" onchange="handleSummaryAvgModeChange()"> Năm</label>
+                                <label class="avg-radio-item"><input type="radio" name="summaryAvgMode" id="rbAvgDay" value="day" onclick="handleSummaryAvgRadioClick(this)"> Đợt</label>
+                                <label class="avg-radio-item"><input type="radio" name="summaryAvgMode" id="rbAvgMonth" value="month" onclick="handleSummaryAvgRadioClick(this)"> Tháng</label>
+                                <label class="avg-radio-item"><input type="radio" name="summaryAvgMode" id="rbAvgYear" value="year" onclick="handleSummaryAvgRadioClick(this)"> Năm</label>
                             </div>
                         </div>
                         
@@ -5036,6 +5038,20 @@ H. Nam Trực: 400_449`;
         }
     }
 
+    window._activeSummaryAvgMode = '';
+    window.handleSummaryAvgRadioClick = function(radioEl) {
+        if (!radioEl) return;
+        if (window._activeSummaryAvgMode === radioEl.value) {
+            radioEl.checked = false;
+            window._activeSummaryAvgMode = '';
+            const cbAvg = document.getElementById('cbSortAvgDesc');
+            if (cbAvg && cbAvg.checked) cbAvg.checked = false;
+        } else {
+            window._activeSummaryAvgMode = radioEl.value;
+        }
+        generateSummaryView();
+    };
+
     window.handleSummaryAvgModeChange = function() {
         generateSummaryView();
     };
@@ -5060,7 +5076,10 @@ H. Nam Trực: 400_449`;
 
         const avgMode = document.getElementById('rbAvgYear')?.checked
             ? 'year'
-            : (document.getElementById('rbAvgMonth')?.checked ? 'month' : 'day');
+            : (document.getElementById('rbAvgMonth')?.checked
+                ? 'month'
+                : (document.getElementById('rbAvgDay')?.checked ? 'day' : ''));
+        const showAvgCol = avgMode !== '';
         const activeDatesArr = globalSelectedDates.length > 0
             ? [...globalSelectedDates].sort()
             : Array.from(new Set(currentDbData.map(r => r && r.ngay).filter(Boolean))).sort();
@@ -5079,7 +5098,9 @@ H. Nam Trực: 400_449`;
         let getGroupAvgNum = () => 0;
         let totalAvgText = '0';
 
-        if (avgMode === 'day') {
+        if (!showAvgCol) {
+            // Cột BQ đang ẩn
+        } else if (avgMode === 'day') {
             avgDenomDays = countEffectiveDaysForAvg(activeDatesArr, periodMonths);
             avgTooltip = `Bình quân 1 ngày trong đợt đang chọn (${avgDenomDays} ngày)`;
             getMemberAvgText = (code, rev, gk, isGroup) => fmtAvgK(rev / avgDenomDays);
@@ -5167,7 +5188,7 @@ H. Nam Trực: 400_449`;
             ${hasC227 ? '<th>Lô 2/27</th>' : ''}
             ${hasXSKT ? '<th>XSKT</th>' : ''}
             <th>Dsố</th>
-            <th title="${avgTooltip}">BQ<br>${avgMode === 'year' ? 'Năm' : (avgMode === 'month' ? 'Tháng' : 'Đợt')}</th>
+            ${showAvgCol ? `<th title="${avgTooltip}">BQ<br>${avgMode === 'year' ? 'Năm' : (avgMode === 'month' ? 'Tháng' : 'Đợt')}</th>` : ''}
             ${hasThuong ? '<th>Thưởng</th>' : ''}
             <th>Tiền nộp</th>
         </tr></thead>`;
@@ -5176,7 +5197,7 @@ H. Nam Trực: 400_449`;
         let sortedGroups = [...groups.entries()];
         
         const cbSortAvg = document.getElementById('cbSortAvgDesc');
-        if (cbSortAvg && cbSortAvg.checked) {
+        if (showAvgCol && cbSortAvg && cbSortAvg.checked) {
             sortedGroups.sort((a, b) => {
                 const diff = getGroupAvgNum(b[0], b[1].gr) - getGroupAvgNum(a[0], a[1].gr);
                 if (diff !== 0) return diff;
@@ -5212,7 +5233,7 @@ H. Nam Trực: 400_449`;
                     ${hasC227 ? `<td>${formatNumberHiddenK(d.c227)}</td>` : ''}
                     ${hasXSKT ? `<td>${formatNumberHiddenK(d.xskt)}</td>` : ''}
                     <td>${formatNumberHiddenK(d.totRev)}</td>
-                    <td style="color:#0369a1;">${getMemberAvgText(ag.code, d.totRev, gk, isGroup)}</td>
+                    ${showAvgCol ? `<td style="color:#0369a1;">${getMemberAvgText(ag.code, d.totRev, gk, isGroup)}</td>` : ''}
                     ${hasThuong ? `<td>${formatNumberHiddenK(d.thuong)}</td>` : ''}
                     <td>${final<0?`<span class="negative-value">`:''}${formatNumberHiddenK(final)}${final<0?'</span>':''}</td>
                 </tr>`;
@@ -5230,7 +5251,7 @@ H. Nam Trực: 400_449`;
                     ${hasC227 ? `<td>${formatNumberHiddenK(g.gc2)}</td>` : ''}
                     ${hasXSKT ? `<td>${formatNumberHiddenK(g.gx)}</td>` : ''}
                     <td>${formatNumberHiddenK(g.gr)}</td>
-                    <td style="color:#0369a1;">${getGroupAvgText(gk, g.gr)}</td>
+                    ${showAvgCol ? `<td style="color:#0369a1;">${getGroupAvgText(gk, g.gr)}</td>` : ''}
                     ${hasThuong ? `<td>${formatNumberHiddenK(g.gth)}</td>` : ''}
                     <td style="color:#c0392b;">${formatNumberHiddenK(g.gt)}</td>
                 </tr>`;
@@ -5248,7 +5269,7 @@ H. Nam Trực: 400_449`;
             ${hasC227 ? `<td style="background-color: #5d4037 !important; color: #ffffff !important;">${formatNumberHiddenK(totals.c227)}</td>` : ''}
             ${hasXSKT ? `<td style="background-color: #5d4037 !important; color: #ffffff !important;">${formatNumberHiddenK(totals.xskt)}</td>` : ''}
             <td style="background-color: #5d4037 !important; color: #ffffff !important;">${formatNumberHiddenK(totals.rev)}</td>
-            <td style="background-color: #5d4037 !important; color: #ffffff !important;" title="${avgTooltip}">${totalAvgText}</td>
+            ${showAvgCol ? `<td style="background-color: #5d4037 !important; color: #ffffff !important;" title="${avgTooltip}">${totalAvgText}</td>` : ''}
             ${hasThuong ? `<td style="background-color: #5d4037 !important; color: #ffffff !important;">${formatNumberHiddenK(totals.th)}</td>` : ''}
             <td class="${totals.final>=0?'final-amount-positive':'final-amount-negative'}" style="color: #ffffff !important;">${formatNumberHiddenK(totals.final)}</td>
         </tr></tfoot>`;
@@ -5401,7 +5422,14 @@ H. Nam Trực: 400_449`;
     const cbSortAvgDescEl = document.getElementById('cbSortAvgDesc');
     if (cbSortAvgDescEl) {
         cbSortAvgDescEl.addEventListener('change', () => {
-            if (cbSortAvgDescEl.checked && DOM.cbSortDesc) DOM.cbSortDesc.checked = false;
+            if (cbSortAvgDescEl.checked) {
+                if (DOM.cbSortDesc) DOM.cbSortDesc.checked = false;
+                const hasAnyAvg = document.getElementById('rbAvgDay')?.checked || document.getElementById('rbAvgMonth')?.checked || document.getElementById('rbAvgYear')?.checked;
+                if (!hasAnyAvg) {
+                    const rbDay = document.getElementById('rbAvgDay');
+                    if (rbDay) { rbDay.checked = true; window._activeSummaryAvgMode = 'day'; }
+                }
+            }
             generateSummaryView();
         });
     }
@@ -6946,7 +6974,7 @@ H. Nam Trực: 400_449`;
         if (distinctAgents.size === 0) {
             DOM.dailySummaryContainer.innerHTML = '<p style="padding:20px; color:#64748b; text-align:center;">Không có đại lý nào có số liệu XSKT phù hợp với bộ lọc hiện tại.</p>';
             const dailyUnitHtml = regVal === 'all' ? 'TẤT CẢ CÁC ĐƠN VỊ' : escapeHTML(regVal).replace(/\s*\(/g, '<br class="mobile-only-br">(');
-            if (DOM.dailySummaryTitle) DOM.dailySummaryTitle.innerHTML = `TỔNG HỢP DOANH SỐ THEO NGÀY — XSKT (0 đại lý)<br><span style="color:var(--primary-color)">${dailyUnitHtml}</span>`;
+            if (DOM.dailySummaryTitle) DOM.dailySummaryTitle.innerHTML = `TỔNG HỢP DOANH SỐ THEO NGÀY<span class="desktop-only-sep"> — </span><br class="mobile-only-br">XSKT (0 đại lý)<br><span style="color:var(--primary-color)">${dailyUnitHtml}</span>`;
             if (DOM.dailySummarySubtitle) DOM.dailySummarySubtitle.textContent = (typeof getFormattedDateRange === 'function' ? getFormattedDateRange(globalSelectedDates, true) : dateRangeText);
             return;
         }
@@ -7172,7 +7200,7 @@ H. Nam Trực: 400_449`;
         html += `</tbody></table>`;
 
         const dailyUnitHtml = regVal === 'all' ? 'TẤT CẢ CÁC ĐƠN VỊ' : escapeHTML(regVal).replace(/\s*\(/g, '<br class="mobile-only-br">(');
-        if (DOM.dailySummaryTitle) DOM.dailySummaryTitle.innerHTML = `TỔNG HỢP DOANH SỐ THEO NGÀY — XSKT (${sortedAgents.length} đại lý bán)<br><span style="color:var(--primary-color)">${dailyUnitHtml}</span>`;
+        if (DOM.dailySummaryTitle) DOM.dailySummaryTitle.innerHTML = `TỔNG HỢP DOANH SỐ THEO NGÀY<span class="desktop-only-sep"> — </span><br class="mobile-only-br">XSKT (${sortedAgents.length} đại lý bán)<br><span style="color:var(--primary-color)">${dailyUnitHtml}</span>`;
         const xsktRangeText = (typeof getFormattedDateRange === 'function' ? getFormattedDateRange(globalSelectedDates, true) : dateRangeText);
         if (DOM.dailySummarySubtitle) DOM.dailySummarySubtitle.innerHTML = `${escapeHTML(xsktRangeText)}<br>Doanh số: <b style="color:var(--danger-color)">${formatNumberHiddenK(grandXsktRev)}</b> - Phải nộp: <b style="color:var(--primary-dark)">${formatNumberHiddenK(grandXsktFinal)}</b>`;
 
@@ -8747,7 +8775,7 @@ H. Nam Trực: 400_449`;
 
     DOM.btnClearRevenueFilter.onclick = () => {
         DOM.regionSelect.value = 'all'; DOM.selBranchMode.value = 'all';
-        DOM.cbExcludeNumeric.checked = false; DOM.cbExcludeXSKT.checked = false; DOM.cbSortDesc.checked = false; const cbAvgReset = document.getElementById('cbSortAvgDesc'); if (cbAvgReset) cbAvgReset.checked = false; if (DOM.cbOnlyXSKT) DOM.cbOnlyXSKT.checked = false;
+        DOM.cbExcludeNumeric.checked = false; DOM.cbExcludeXSKT.checked = false; DOM.cbSortDesc.checked = false; const cbAvgReset = document.getElementById('cbSortAvgDesc'); if (cbAvgReset) cbAvgReset.checked = false; ['rbAvgDay','rbAvgMonth','rbAvgYear'].forEach(id => { const el = document.getElementById(id); if (el) el.checked = false; }); window._activeSummaryAvgMode = ''; if (DOM.cbOnlyXSKT) DOM.cbOnlyXSKT.checked = false;
         selectAllDates(true);
         generateSummaryView();
         showNotification('Đã xóa tất cả bộ lọc!', 'info');
