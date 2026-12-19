@@ -86,7 +86,7 @@
         #homePage { 
             max-width: 540px !important; 
             margin: 20px auto; 
-            padding: 24px 20px; 
+            padding: 14px 18px 20px 18px; 
             background: #FFFFFF; 
         }
         #mainPage { 
@@ -171,6 +171,50 @@
             background: #EFF6FF;
             border-color: #93C5FD;
             color: #0F2958;
+        }
+        .topbar-right-actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-shrink: 0;
+        }
+        .topbar-at-toggle {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 5px 10px;
+            font-size: 12px;
+            font-weight: 700;
+            color: #334155;
+            background: #F8FAFC;
+            border: 1px solid #CBD5E1;
+            border-radius: 999px;
+            cursor: pointer;
+            white-space: nowrap;
+            user-select: none;
+            -webkit-user-select: none;
+            margin: 0;
+            line-height: 1.2;
+        }
+        .topbar-at-toggle:hover {
+            background: #EFF6FF;
+            border-color: #93C5FD;
+            color: #0F2958;
+        }
+        .topbar-at-toggle input[type="checkbox"] {
+            margin: 0;
+            width: 14px;
+            height: 14px;
+            accent-color: #0F2958;
+            cursor: pointer;
+        }
+        .at-toggle-txt-short { display: none; }
+        @media (max-width: 520px) {
+            .at-toggle-txt-full { display: none; }
+            .at-toggle-txt-short { display: inline; }
+            .topbar-right-actions { gap: 4px; }
+            .topbar-at-toggle { padding: 4px 7px; font-size: 10.5px; gap: 3px; }
+            .topbar-at-toggle input[type="checkbox"] { width: 13px; height: 13px; }
         }
 
         /* KPI SUMMARY STRIP */
@@ -1056,7 +1100,8 @@
             .app-brand-logo { width: 32px; height: 32px; }
             .app-brand-title { font-size: 13.5px; }
             .app-brand-sub { font-size: 10px; }
-            .topbar-home-btn { padding: 4px 9px; font-size: 11px; }
+            .topbar-home-btn { padding: 4px 8px; font-size: 11px; }
+            .topbar-at-toggle { padding: 4px 8px; font-size: 11px; }
             .kpi-strip { gap: 5px; margin: 4px auto 8px auto; }
             .kpi-card { padding: 5px 4px; border-radius: 6px; }
             .kpi-label { font-size: 9px; letter-spacing: 0.2px; }
@@ -1816,6 +1861,185 @@
             .quick-search-count, .soso-suggest-list, .recent-agents-bar, .win-cal-presets {
                 display: none !important;
             }
+            #assistiveTouchBtn,
+            #assistiveTouchMenu,
+            #assistiveTouchBackdrop {
+                display: none !important;
+            }
+        }
+
+        /* ==================== ASSISTIVETOUCH CHUYỂN NHANH TỔNG HỢP ↔ TRA CỨU ==================== */
+        #assistiveTouchBtn.assistive-touch-btn {
+            position: fixed;
+            right: 12px;
+            bottom: 92px;
+            width: 58px;
+            height: 58px;
+            padding: 0;
+            border-radius: 50%;
+            border: 1.5px solid rgba(255, 255, 255, 0.34);
+            background-color: rgba(15, 41, 88, 0.92);
+            background-image: none;
+            -webkit-backdrop-filter: blur(8px);
+            backdrop-filter: blur(8px);
+            color: #ffffff;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 2px;
+            cursor: pointer;
+            z-index: 9000;
+            box-shadow: 0 8px 22px rgba(15, 23, 42, 0.34), inset 0 1px 1px rgba(255, 255, 255, 0.25);
+            touch-action: none;
+            user-select: none;
+            -webkit-user-select: none;
+            -webkit-tap-highlight-color: transparent;
+            transition: opacity 0.25s ease, transform 0.16s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+        }
+        #assistiveTouchBtn.assistive-touch-btn::before {
+            content: '';
+            position: absolute;
+            inset: 4px;
+            border-radius: 50%;
+            border: 1px solid rgba(255, 255, 255, 0.28);
+            background: radial-gradient(circle at 32% 28%, rgba(255, 255, 255, 0.22), rgba(255, 255, 255, 0.03) 62%, transparent 100%);
+            pointer-events: none;
+        }
+        #assistiveTouchBtn.assistive-touch-btn.at-to-report {
+            border-color: rgba(96, 165, 250, 0.72);
+            box-shadow: 0 8px 22px rgba(15, 23, 42, 0.34), 0 0 0 2px rgba(59, 130, 246, 0.24), inset 0 1px 1px rgba(255, 255, 255, 0.25);
+        }
+        #assistiveTouchBtn.assistive-touch-btn.at-to-summary {
+            border-color: rgba(255, 255, 255, 0.45);
+        }
+        #assistiveTouchBtn.assistive-touch-btn.at-idle {
+            opacity: 0.56;
+        }
+        #assistiveTouchBtn.assistive-touch-btn:hover,
+        #assistiveTouchBtn.assistive-touch-btn:focus-visible {
+            opacity: 1 !important;
+            background-color: rgba(15, 41, 88, 0.96);
+            color: #ffffff;
+            border-color: rgba(147, 197, 253, 0.88);
+            transform: scale(1.05);
+            outline: none;
+        }
+        #assistiveTouchBtn.assistive-touch-btn:active {
+            background-color: rgba(29, 78, 216, 0.96);
+            color: #ffffff;
+            border-color: rgba(191, 219, 254, 0.95);
+            transform: scale(0.95);
+            box-shadow: 0 6px 16px rgba(15, 23, 42, 0.35);
+        }
+        #assistiveTouchBtn.assistive-touch-btn.at-dragging {
+            opacity: 1 !important;
+            background-color: rgba(15, 41, 88, 0.96);
+            color: #ffffff;
+            transition: none !important;
+            cursor: grabbing;
+            box-shadow: 0 12px 28px rgba(15, 23, 42, 0.45), 0 0 0 3px rgba(59, 130, 246, 0.32);
+        }
+        #assistiveTouchBtn.assistive-touch-btn.at-snapping {
+            transition: left 0.24s cubic-bezier(0.22, 1, 0.36, 1), top 0.24s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
+        }
+        #assistiveTouchBtn.assistive-touch-btn .at-ico {
+            width: 19px;
+            height: 19px;
+            position: relative;
+            z-index: 1;
+            flex-shrink: 0;
+            color: #ffffff;
+            stroke: #ffffff;
+        }
+        #assistiveTouchBtn.assistive-touch-btn .at-lbl {
+            font-size: 9px;
+            font-weight: 800;
+            line-height: 1.05;
+            letter-spacing: -0.02em;
+            position: relative;
+            z-index: 1;
+            white-space: nowrap;
+            color: #ffffff;
+        }
+        .assistive-touch-backdrop {
+            position: fixed;
+            inset: 0;
+            z-index: 9001;
+            background: rgba(15, 23, 42, 0.14);
+        }
+        .assistive-touch-menu {
+            position: fixed;
+            z-index: 9002;
+            width: 228px;
+            padding: 10px;
+            border-radius: 18px;
+            border: 1px solid rgba(255, 255, 255, 0.24);
+            background: rgba(15, 41, 88, 0.94);
+            -webkit-backdrop-filter: blur(14px);
+            backdrop-filter: blur(14px);
+            box-shadow: 0 16px 38px rgba(15, 23, 42, 0.46);
+            color: #ffffff;
+        }
+        .at-menu-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 6px;
+        }
+        #assistiveTouchMenu .at-menu-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+            min-height: 62px;
+            padding: 8px 4px;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            background-color: rgba(255, 255, 255, 0.08);
+            color: #f1f5f9;
+            font-size: 10.5px;
+            font-weight: 700;
+            line-height: 1.15;
+            text-align: center;
+            cursor: pointer;
+            box-shadow: none;
+            transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.12s ease;
+        }
+        #assistiveTouchMenu .at-menu-item svg {
+            width: 19px;
+            height: 19px;
+            flex-shrink: 0;
+        }
+        #assistiveTouchMenu .at-menu-item:hover {
+            background-color: rgba(255, 255, 255, 0.20);
+            border-color: rgba(255, 255, 255, 0.36);
+            color: #ffffff;
+        }
+        #assistiveTouchMenu .at-menu-item:active {
+            background-color: rgba(29, 78, 216, 0.85);
+            border-color: #93C5FD;
+            color: #ffffff;
+            transform: scale(0.95);
+        }
+        #assistiveTouchMenu .at-menu-item.active {
+            background-color: #1D4ED8;
+            border-color: #93C5FD;
+            color: #ffffff;
+            box-shadow: 0 0 0 1px rgba(147, 197, 253, 0.45);
+        }
+        @media (max-width: 768px) {
+            #assistiveTouchBtn.assistive-touch-btn {
+                width: 54px;
+                height: 54px;
+            }
+            #assistiveTouchBtn.assistive-touch-btn .at-ico {
+                width: 17px;
+                height: 17px;
+            }
+            #assistiveTouchBtn.assistive-touch-btn .at-lbl {
+                font-size: 8.5px;
+            }
         }
     </style>
 </head>
@@ -1896,12 +2120,21 @@
     </div>
 
 
-    <!-- HOME PAGE -->
-    <div id="homePage" class="page">
-        <div class="simple-animated-logo" onclick="window.location.href = window.location.pathname; return false;">
-            <img src="logoXSND.gif" alt="Logo XSKT Nam Định" style="width: 100px; height: 100px; object-fit: contain;">
-        </div>
-        <h2>Báo cáo Thu Tiền</h2>
+    <!-- HOME PAGE (CÀI ĐẶT / DATA CENTER) -->
+    <div id="homePage" class="page" style="display: none;">
+        <header class="app-topbar simple-animated-logo">
+            <div class="app-brand" onclick="showSection('summarySection'); if (typeof generateSummaryView === 'function') generateSummaryView(); return false;" title="Quay lại Trang chủ (Tổng hợp)">
+                <img src="logoXSND.gif" alt="Logo XSKT Nam Định" class="app-brand-logo">
+                <div class="app-brand-text">
+                    <div class="app-brand-title">XSKT NAM ĐỊNH</div>
+                    <div class="app-brand-sub">BÁO CÁO THU TIỀN</div>
+                </div>
+            </div>
+            <button type="button" class="topbar-home-btn" onclick="showSection('summarySection'); if (typeof generateSummaryView === 'function') generateSummaryView(); return false;" title="Quay lại Trang chủ (Tổng hợp)">
+                <svg class="ui-ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+                <span>Trang chủ</span>
+            </button>
+        </header>
         <div style="text-align: center; margin-top: -6px; margin-bottom: 8px;">
             <span class="auth-session-badge" style="display:none; font-size:12px; font-weight:bold; background:#e0f2fe; color:#0369a1; padding:3px 10px; border-radius:12px; border:1px solid #bae6fd; align-items:center; gap:5px;"></span>
         </div>
@@ -1999,24 +2232,31 @@
 
 
     <!-- MAIN PAGE -->
-    <div id="mainPage" class="page" style="display: none;">
+    <div id="mainPage" class="page">
         
         <header class="app-topbar simple-animated-logo main-page-logo">
-            <div class="app-brand" onclick="window.showHomePage(); return false;" title="Bấm vào logo để về Trang chủ (Nạp dữ liệu & Cấu hình)">
+            <div class="app-brand" onclick="showSection('summarySection'); if (typeof generateSummaryView === 'function') generateSummaryView(); return false;" title="Về Trang chủ (Tổng hợp)">
                 <img src="logoXSND.gif" alt="Logo XSKT Nam Định" class="app-brand-logo">
                 <div class="app-brand-text">
                     <div class="app-brand-title">XSKT NAM ĐỊNH</div>
-                    <div class="app-brand-sub">Báo cáo Thu Tiền</div>
+                    <div class="app-brand-sub">BÁO CÁO THU TIỀN</div>
                 </div>
             </div>
-            <button type="button" class="topbar-home-btn" onclick="window.showHomePage(); return false;" title="Về Trang chủ (Nạp dữ liệu & Cấu hình)">
-                <svg class="ui-ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 10v10a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V10"/></svg>
-                <span>Trang chủ</span>
-            </button>
+            <div class="topbar-right-actions">
+                <label class="topbar-at-toggle" title="Bật / tắt nút nổi AssistiveTouch">
+                    <input type="checkbox" id="cbToggleAssistiveTouch" checked>
+                    <span class="at-toggle-txt-full">AssistiveTouch</span>
+                    <span class="at-toggle-txt-short">Nút nổi</span>
+                </label>
+                <button type="button" class="topbar-home-btn" onclick="window.showHomePage(); return false;" title="Cài đặt (Nạp dữ liệu & Cấu hình)">
+                    <svg class="ui-ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+                    <span>Cài đặt</span>
+                </button>
+            </div>
         </header>
 
         <!-- 1. PHÂN HỆ TỔNG HỢP -->
-        <div id="summarySection" class="main-section" style="display: none;">
+        <div id="summarySection" class="main-section">
             <div class="nav-header" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;">
                 <div class="summary-nav-btns" style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
                     <button class="back-btn nav-btn-primary" id="btnBackFromSummary">
@@ -2271,12 +2511,10 @@
                 <div class="soso-search-bar">
                     <label for="soSoInput" style="margin: 0; white-space: nowrap; font-weight: 700;">Đại lý:</label>
                     <div class="soso-input-group">
-                        <button type="button" class="soso-step-btn" onclick="window.stepDetailedAgent(-1)" title="Đại lý trước">◀</button>
                         <div class="soso-input-wrap">
                             <input type="text" id="soSoInput" inputmode="text" autocomplete="off" placeholder="Số sổ / Tên / SĐT" style="width: 100%; text-align: center; font-weight: 800; font-size: 16px; color: #B91C1C; border: 1.5px solid var(--primary-color); height: 38px; padding: 0 6px;">
                             <div id="soSoSuggestList" class="soso-suggest-list" style="display: none;"></div>
                         </div>
-                        <button type="button" class="soso-step-btn" onclick="window.stepDetailedAgent(1)" title="Đại lý kế tiếp">▶</button>
                     </div>
                     <div class="soso-action-btns">
                         <button id="btnCreateDailyReport" class="success" style="flex: 1; padding: 9px 6px;">Chi tiết</button>
@@ -3259,6 +3497,41 @@
             <div id="imagePreviewHolder" class="preview-images-container"></div>
         </div>
     </div>
+
+    <!-- ASSISTIVETOUCH CHUYỂN NHANH TỔNG HỢP ↔ TRA CỨU -->
+    <div id="assistiveTouchBackdrop" class="assistive-touch-backdrop" style="display:none;"></div>
+    <div id="assistiveTouchMenu" class="assistive-touch-menu" style="display:none;" role="menu" aria-label="Menu chuyển nhanh">
+        <div class="at-menu-grid">
+            <button type="button" class="at-menu-item" data-at-action="summary" role="menuitem">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+                <span>Tổng hợp</span>
+            </button>
+            <button type="button" class="at-menu-item" data-at-action="report" role="menuitem">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                <span>Tra cứu</span>
+            </button>
+            <button type="button" class="at-menu-item" data-at-action="kehoach" role="menuitem">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><line x1="9" y1="12" x2="15" y2="12"/><line x1="9" y1="16" x2="13" y2="16"/></svg>
+                <span>Kế hoạch</span>
+            </button>
+            <button type="button" class="at-menu-item" data-at-action="agentdir" role="menuitem">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                <span>DS Đại lý</span>
+            </button>
+            <button type="button" class="at-menu-item" data-at-action="top" role="menuitem">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>
+                <span>Lên đầu</span>
+            </button>
+            <button type="button" class="at-menu-item" data-at-action="home" role="menuitem">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+                <span>Cài đặt</span>
+            </button>
+        </div>
+    </div>
+    <button type="button" id="assistiveTouchBtn" class="assistive-touch-btn at-to-report" style="display:none;" aria-label="Chuyển nhanh Tổng hợp và Tra cứu" title="Bấm: chuyển nhanh Tổng hợp ↔ Tra cứu • Kéo: đổi vị trí • Giữ hoặc chuột phải: Menu nhanh">
+        <svg class="at-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <span class="at-lbl">Tra cứu</span>
+    </button>
 
     <script>
 const NAMDINH_APP_CONFIG = {
@@ -5686,7 +5959,7 @@ H. Nam Trực: 400_449`
     function generateSummaryView() {
         const regVal = DOM.regionSelect.value;
         if (!currentDbData.length && (combineMode === 1 || extraSalesMap.size === 0)) {
-            DOM.summaryTitle.innerHTML = `TỔNG HỢP DOANH SỐ THEO ĐẠI LÝ<br><span style="color:var(--primary-color)">${regVal==='all'?'TẤT CẢ CÁC ĐƠN VỊ':escapeHTML(regVal).replace(/\s*\(/g, '<br class="mobile-only-br">(')}</span>`;
+            DOM.summaryTitle.innerHTML = `TỔNG HỢP DOANH SỐ THEO ĐẠI LÝ<br><span style="color:var(--success-color)">${regVal==='all'?'TẤT CẢ CÁC ĐƠN VỊ':escapeHTML(regVal)}</span>`;
             DOM.summaryDate.innerHTML = `Chưa có dữ liệu doanh số trong tháng đang chọn.`;
             delete DOM.summaryDate.dataset.exportDate;
             delete DOM.summaryDate.dataset.exportStats;
@@ -5952,7 +6225,7 @@ H. Nam Trực: 400_449`
         </tr></tfoot>`;
 
         DOM.summaryTableContainer.innerHTML = `<table>${htmlHead}${htmlBody}${htmlFoot}</table>`;
-        DOM.summaryTitle.innerHTML = `TỔNG HỢP DOANH SỐ THEO ĐẠI LÝ<br><span style="color:var(--primary-color)">${regVal==='all'?'TẤT CẢ CÁC ĐƠN VỊ':escapeHTML(regVal).replace(/\s*\(/g, '<br class="mobile-only-br">(')}</span>`;
+        DOM.summaryTitle.innerHTML = `TỔNG HỢP DOANH SỐ THEO ĐẠI LÝ<br><span style="color:var(--success-color)">${regVal==='all'?'TẤT CẢ CÁC ĐƠN VỊ':escapeHTML(regVal)}</span>`;
         const isOnlyXSKTMode = DOM.cbOnlyXSKT ? DOM.cbOnlyXSKT.checked : false;
         const percentNum = totals.rev > 0 ? (totals.th / totals.rev * 100) : 0;
         const percentText = totals.rev > 0 ? percentNum.toFixed(1) : '0';
@@ -7754,6 +8027,9 @@ H. Nam Trực: 400_449`
             const tm = DOM.selToMonthMain?.value || DOM.selToMonthHome?.value || fm;
             loadDataFromFirebase(fm, tm);
         }
+        if (typeof window.updateAssistiveTouchState === 'function') {
+            window.updateAssistiveTouchState(id);
+        }
         window.scrollTo(0,0);
     }
     window.showHomePage = () => showSection('homePage');
@@ -7831,8 +8107,8 @@ H. Nam Trực: 400_449`
 
         if (distinctAgents.size === 0) {
             DOM.dailySummaryContainer.innerHTML = '<p style="padding:20px; color:#64748b; text-align:center;">Không có đại lý nào có số liệu XSKT phù hợp với bộ lọc hiện tại.</p>';
-            const dailyUnitHtml = regVal === 'all' ? 'TẤT CẢ CÁC ĐƠN VỊ' : escapeHTML(regVal).replace(/\s*\(/g, '<br class="mobile-only-br">(');
-            if (DOM.dailySummaryTitle) DOM.dailySummaryTitle.innerHTML = `TỔNG HỢP DOANH SỐ THEO NGÀY<span class="desktop-only-sep"> — </span><br class="mobile-only-br">XSKT (0 đại lý)<br><span style="color:var(--primary-color)">${dailyUnitHtml}</span>`;
+            const dailyUnitHtml = regVal === 'all' ? 'TẤT CẢ CÁC ĐƠN VỊ' : escapeHTML(regVal);
+            if (DOM.dailySummaryTitle) DOM.dailySummaryTitle.innerHTML = `TỔNG HỢP DOANH SỐ THEO NGÀY<span class="desktop-only-sep"> — </span><br class="mobile-only-br">XSKT (0 đại lý)<br><span style="color:var(--success-color)">${dailyUnitHtml}</span>`;
             if (DOM.dailySummarySubtitle) {
                 DOM.dailySummarySubtitle.textContent = (typeof getFormattedDateRange === 'function' ? getFormattedDateRange(globalSelectedDates, true) : dateRangeText);
                 delete DOM.dailySummarySubtitle.dataset.exportDate;
@@ -7877,44 +8153,44 @@ H. Nam Trực: 400_449`
             : `margin: 0 auto; width: max-content; min-width: 100%; border-collapse: separate; border-spacing: 0; background: #ffffff;`;
 
         const thAgentStyle = isFewAgents
-            ? `padding: 7px 10px; text-align: center; white-space: nowrap; border-bottom: 2px solid #166534; border-right: 1px solid #166534; position: sticky; top: 0; z-index: 20; background-color: #107c41 !important; color: #ffffff !important; width: 80px; min-width: 70px; max-width: 95px; cursor: pointer; font-size: 13px; font-weight: 700;`
-            : `padding: 6px 6px; text-align: center; white-space: nowrap; border-bottom: 2px solid #166534; border-right: 1px solid #166534; position: sticky; top: 0; z-index: 20; background-color: #107c41 !important; color: #ffffff !important; min-width: 55px; cursor: pointer; font-size: 12px;`;
+            ? `padding: 7px 10px; text-align: center; white-space: nowrap; border-bottom: 2px solid #1E3A6E; border-right: 1px solid #1E3A6E; position: sticky; top: 0; z-index: 20; background-color: #0F2958 !important; color: #ffffff !important; width: 80px; min-width: 70px; max-width: 95px; cursor: pointer; font-size: 13px; font-weight: 700;`
+            : `padding: 6px 6px; text-align: center; white-space: nowrap; border-bottom: 2px solid #1E3A6E; border-right: 1px solid #1E3A6E; position: sticky; top: 0; z-index: 20; background-color: #0F2958 !important; color: #ffffff !important; min-width: 55px; cursor: pointer; font-size: 12px;`;
 
         const tdAgentStyle = isFewAgents
             ? `padding: 5px 10px; text-align: center; border-bottom: 1px solid #e2e8f0; border-right: 1px solid #e2e8f0; white-space: nowrap; width: 80px; min-width: 70px; max-width: 95px; font-size: 13px;`
             : `padding: 4px 6px; text-align: center; border-bottom: 1px solid #e2e8f0; border-right: 1px solid #e2e8f0; white-space: nowrap; min-width: 55px; font-size: 12px;`;
 
         const tdMonthAgentStyle = isFewAgents
-            ? `padding: 6px 10px; text-align: center; border-bottom: 1px solid #166534; border-right: 1px solid #166534; color: #ffffff; white-space: nowrap; width: 80px; min-width: 70px; max-width: 95px; font-size: 13px; font-weight: 700;`
-            : `padding: 6px 6px; text-align: center; border-bottom: 1px solid #166534; border-right: 1px solid #166534; color: #ffffff; white-space: nowrap; min-width: 55px; font-size: 12px; font-weight: 700;`;
+            ? `padding: 6px 10px; text-align: center; border-bottom: 1px solid #334F82; border-right: 1px solid #334F82; color: #ffffff; white-space: nowrap; width: 80px; min-width: 70px; max-width: 95px; font-size: 13px; font-weight: 700;`
+            : `padding: 6px 6px; text-align: center; border-bottom: 1px solid #334F82; border-right: 1px solid #334F82; color: #ffffff; white-space: nowrap; min-width: 55px; font-size: 12px; font-weight: 700;`;
 
         const thTotalStyle = isFewAgents
-            ? `padding: 7px 12px; text-align: center; white-space: nowrap; border-bottom: 2px solid #166534; position: sticky; top: 0; z-index: 20; background-color: #1a5c28 !important; color: #ffffff !important; width: 85px; min-width: 75px; max-width: 100px; font-weight: 700; font-size: 13px;`
-            : `padding: 6px 8px; text-align: center; white-space: nowrap; border-bottom: 2px solid #166534; position: sticky; top: 0; z-index: 20; background-color: #1a5c28 !important; color: #ffffff !important; min-width: 75px; font-weight: 700; font-size: 12px;`;
+            ? `padding: 7px 12px; text-align: center; white-space: nowrap; border-bottom: 2px solid #1E3A6E; position: sticky; top: 0; z-index: 20; background-color: #091B3A !important; color: #ffffff !important; width: 85px; min-width: 75px; max-width: 100px; font-weight: 700; font-size: 13px;`
+            : `padding: 6px 8px; text-align: center; white-space: nowrap; border-bottom: 2px solid #1E3A6E; position: sticky; top: 0; z-index: 20; background-color: #091B3A !important; color: #ffffff !important; min-width: 75px; font-weight: 700; font-size: 12px;`;
 
         const tdTotalStyle = isFewAgents
-            ? `padding: 5px 12px; text-align: center; border-bottom: 1px solid #e2e8f0; font-weight: 700; color: #15803d; white-space: nowrap; width: 85px; min-width: 75px; max-width: 100px; font-size: 13px;`
-            : `padding: 4px 8px; text-align: center; border-bottom: 1px solid #e2e8f0; font-weight: 700; color: #15803d; white-space: nowrap; min-width: 75px; font-size: 12px;`;
+            ? `padding: 5px 12px; text-align: center; border-bottom: 1px solid #e2e8f0; font-weight: 700; color: #0F2958; white-space: nowrap; width: 85px; min-width: 75px; max-width: 100px; font-size: 13px;`
+            : `padding: 4px 8px; text-align: center; border-bottom: 1px solid #e2e8f0; font-weight: 700; color: #0F2958; white-space: nowrap; min-width: 75px; font-size: 12px;`;
 
         const tdMonthTotalStyle = isFewAgents
-            ? `padding: 6px 12px; text-align: center; border-bottom: 1px solid #166534; color: #86efac; font-size: 13.5px; font-weight: 700; white-space: nowrap; width: 85px; min-width: 75px; max-width: 100px;`
-            : `padding: 6px 8px; text-align: center; border-bottom: 1px solid #166534; color: #86efac; font-size: 13px; font-weight: 700; white-space: nowrap; min-width: 75px;`;
+            ? `padding: 6px 12px; text-align: center; border-bottom: 1px solid #334F82; color: #86efac; font-size: 13.5px; font-weight: 700; white-space: nowrap; width: 85px; min-width: 75px; max-width: 100px;`
+            : `padding: 6px 8px; text-align: center; border-bottom: 1px solid #334F82; color: #86efac; font-size: 13px; font-weight: 700; white-space: nowrap; min-width: 75px;`;
 
         const thDateStyle = isFewAgents
-            ? `padding: 7px 6px; text-align: center; white-space: nowrap; border-bottom: 2px solid #166534; border-right: 1px solid #166534; position: sticky; left: 0; top: 0; z-index: 30; background-color: #107c41 !important; color: #ffffff !important; width: 68px; min-width: 68px; max-width: 68px; font-size: 13px; font-weight: 700; box-shadow: 2px 0 4px rgba(0,0,0,0.12);`
-            : `padding: 6px 4px; text-align: center; white-space: nowrap; border-bottom: 2px solid #166534; border-right: 1px solid #166534; position: sticky; left: 0; top: 0; z-index: 30; background-color: #107c41 !important; color: #ffffff !important; width: 62px; min-width: 62px; max-width: 62px; font-size: 12px; font-weight: 700; box-shadow: 2px 0 4px rgba(0,0,0,0.15);`;
+            ? `padding: 7px 6px; text-align: center; white-space: nowrap; border-bottom: 2px solid #1E3A6E; border-right: 1px solid #1E3A6E; position: sticky; left: 0; top: 0; z-index: 30; background-color: #0F2958 !important; color: #ffffff !important; width: 68px; min-width: 68px; max-width: 68px; font-size: 13px; font-weight: 700; box-shadow: 2px 0 4px rgba(0,0,0,0.12);`
+            : `padding: 6px 4px; text-align: center; white-space: nowrap; border-bottom: 2px solid #1E3A6E; border-right: 1px solid #1E3A6E; position: sticky; left: 0; top: 0; z-index: 30; background-color: #0F2958 !important; color: #ffffff !important; width: 62px; min-width: 62px; max-width: 62px; font-size: 12px; font-weight: 700; box-shadow: 2px 0 4px rgba(0,0,0,0.15);`;
 
         const tdDateStyle = (bg) => isFewAgents
             ? `padding: 5px 6px; text-align: center; white-space: nowrap; border-bottom: 1px solid #e2e8f0; border-right: 1px solid #e2e8f0; font-weight: 600; position: sticky; left: 0; z-index: 10; background-color: ${bg} !important; width: 68px; min-width: 68px; max-width: 68px; font-size: 13px; box-shadow: 2px 0 4px rgba(0,0,0,0.08);`
             : `padding: 4px 4px; text-align: center; white-space: nowrap; border-bottom: 1px solid #e2e8f0; border-right: 1px solid #e2e8f0; font-weight: 600; position: sticky; left: 0; z-index: 10; background-color: ${bg} !important; width: 62px; min-width: 62px; max-width: 62px; font-size: 12px; box-shadow: 2px 0 4px rgba(0,0,0,0.10);`;
 
         const tdMonthDateStyle = isFewAgents
-            ? `padding: 6px 6px; text-align: center; border-bottom: 1px solid #166534; border-right: 1px solid #166534; white-space: nowrap; position: sticky; left: 0; z-index: 12; background-color: #0b592e !important; color: #ffffff !important; width: 68px; min-width: 68px; max-width: 68px; font-size: 13px; font-weight: 700; box-shadow: 2px 0 4px rgba(0,0,0,0.12);`
-            : `padding: 6px 4px; text-align: center; border-bottom: 1px solid #166534; border-right: 1px solid #166534; white-space: nowrap; position: sticky; left: 0; z-index: 12; background-color: #0b592e !important; color: #ffffff !important; width: 62px; min-width: 62px; max-width: 62px; font-size: 12px; font-weight: 700; box-shadow: 2px 0 4px rgba(0,0,0,0.15);`;
+            ? `padding: 6px 6px; text-align: center; border-bottom: 1px solid #334F82; border-right: 1px solid #334F82; white-space: nowrap; position: sticky; left: 0; z-index: 12; background-color: #1E3A6E !important; color: #ffffff !important; width: 68px; min-width: 68px; max-width: 68px; font-size: 13px; font-weight: 700; box-shadow: 2px 0 4px rgba(0,0,0,0.12);`
+            : `padding: 6px 4px; text-align: center; border-bottom: 1px solid #334F82; border-right: 1px solid #334F82; white-space: nowrap; position: sticky; left: 0; z-index: 12; background-color: #1E3A6E !important; color: #ffffff !important; width: 62px; min-width: 62px; max-width: 62px; font-size: 12px; font-weight: 700; box-shadow: 2px 0 4px rgba(0,0,0,0.15);`;
 
         let html = `<table id="dailySummaryTable" class="daily-summary-table xskt-matrix-table" style="${tableStyle}">
             <thead>
-                <tr style="background:#107c41; color:#fff;">
+                <tr style="background:#0F2958; color:#fff;">
                     <th class="col-ngay col-ngay-xskt-diag" data-excel-label="Ngày / Đại lý" style="${thDateStyle}"><span class="xskt-diag-wrap"><span class="xskt-diag-top">Đại lý</span><span class="xskt-diag-bot">Ngày</span></span></th>
                     ${sortedAgents.map(ag => `
                         <th style="${thAgentStyle}" onclick="window.viewAgentDetail('${escapeHTML(ag)}')" title="Xem chi tiết đại lý ${escapeHTML(ag)}">${escapeHTML(ag)}</th>
@@ -7948,7 +8224,7 @@ H. Nam Trực: 400_449`
                     const singleDay = days[0];
                     const monthTotal = xsktDayTotalMap.get(singleDay) || 0;
 
-                    html += `<tr style="background:#0b592e; color:#ffffff; font-weight:700;">
+                    html += `<tr style="background:#1E3A6E; color:#ffffff; font-weight:700;">
                         <td class="col-ngay" style="${tdMonthDateStyle}">Tháng ${thang}</td>
                         ${sortedAgents.map(ag => {
                             const val = xsktDayAgentMap.get(`${singleDay}|${ag}`) || 0;
@@ -7982,7 +8258,7 @@ H. Nam Trực: 400_449`
 
                 // Khi xem nhiều tháng: in thêm dòng subtotal Tháng
                 if (isMultiMonthXskt && days.length > 1) {
-                    html += `<tr style="background:#0b592e; color:#ffffff; font-weight:700;">
+                    html += `<tr style="background:#1E3A6E; color:#ffffff; font-weight:700;">
                         <td class="col-ngay" style="${tdMonthDateStyle}">Tháng ${thang}</td>
                         ${sortedAgents.map(ag => {
                             const val = monthAgentTotals.get(ag) || 0;
@@ -8006,7 +8282,7 @@ H. Nam Trực: 400_449`
         }
 
         const tdComDateStyle = tdMonthDateStyle
-            .replace('#0b592e', '#eff6ff')
+            .replace('#1E3A6E', '#eff6ff')
             .replace('#ffffff', '#1e3a8a')
             .replace(/border-bottom:[^;]+;/, 'border-bottom: 1px solid #bfdbfe;')
             .replace(/border-right:[^;]+;/, 'border-right: 1px solid #bfdbfe;');
@@ -8019,7 +8295,7 @@ H. Nam Trực: 400_449`
             .replace(/border-bottom:[^;]+;/, 'border-bottom: 1px solid #bfdbfe;');
 
         const tdPayDateStyle = tdMonthDateStyle
-            .replace('#0b592e', '#0F2958')
+            .replace('#1E3A6E', '#0F2958')
             .replace(/border-bottom:[^;]+;/, 'border-bottom: 1px solid #1e3a8a;')
             .replace(/border-right:[^;]+;/, 'border-right: 1px solid #1e3a8a;');
         const tdPayAgentStyle = tdMonthAgentStyle
@@ -8030,7 +8306,7 @@ H. Nam Trực: 400_449`
             .replace(/border-bottom:[^;]+;/, 'border-bottom: 1px solid #1e3a8a;');
 
         // 1. Tổng bán
-        html += `<tr style="background:#0b592e; color:#ffffff; font-weight:700;">
+        html += `<tr style="background:#1E3A6E; color:#ffffff; font-weight:700;">
             <td class="col-ngay" style="${tdMonthDateStyle}">Tổng bán</td>
             ${sortedAgents.map(ag => {
                 const val = xsktAgentTotalMap.get(ag) || 0;
@@ -8061,8 +8337,8 @@ H. Nam Trực: 400_449`
 
         html += `</tbody></table>`;
 
-        const dailyUnitHtml = regVal === 'all' ? 'TẤT CẢ CÁC ĐƠN VỊ' : escapeHTML(regVal).replace(/\s*\(/g, '<br class="mobile-only-br">(');
-        if (DOM.dailySummaryTitle) DOM.dailySummaryTitle.innerHTML = `TỔNG HỢP DOANH SỐ THEO NGÀY<span class="desktop-only-sep"> — </span><br class="mobile-only-br">XSKT (${sortedAgents.length} đại lý bán)<br><span style="color:var(--primary-color)">${dailyUnitHtml}</span>`;
+        const dailyUnitHtml = regVal === 'all' ? 'TẤT CẢ CÁC ĐƠN VỊ' : escapeHTML(regVal);
+        if (DOM.dailySummaryTitle) DOM.dailySummaryTitle.innerHTML = `TỔNG HỢP DOANH SỐ THEO NGÀY<span class="desktop-only-sep"> — </span><br class="mobile-only-br">XSKT (${sortedAgents.length} đại lý bán)<br><span style="color:var(--success-color)">${dailyUnitHtml}</span>`;
         const xsktRangeText = (typeof getFormattedDateRange === 'function' ? getFormattedDateRange(globalSelectedDates, true) : dateRangeText);
         if (DOM.dailySummarySubtitle) {
             const xsktKpi = window.buildSummaryKpiHtml(xsktRangeText, {
@@ -8318,38 +8594,38 @@ H. Nam Trực: 400_449`
         // Đếm tổng số cột để dùng cho colspan
         const totalCols = 1 + (showLotoDB?1:0) + (showLotoCap?1:0) + (showC323?1:0) + (showC227?1:0) + (showXSKT?1:0) + 1 + (showThuong?1:0) + planCols;
 
-        const stickyDateTh = `position:sticky; left:0; top:0; z-index:20; min-width:56px; width:56px; max-width:56px; background-color:#107c41 !important; color:#ffffff !important; box-shadow: 2px 0 4px rgba(0,0,0,0.15);`;
+        const stickyDateTh = `position:sticky; left:0; top:0; z-index:20; min-width:56px; width:56px; max-width:56px; background-color:#0F2958 !important; color:#ffffff !important; box-shadow: 2px 0 4px rgba(0,0,0,0.15);`;
         const stickyDateTd = (bg) => `position:sticky; left:0; z-index:5; min-width:56px; width:56px; max-width:56px; background-color:${bg} !important; box-shadow: 2px 0 4px rgba(0,0,0,0.10);`;
-        const stickyMonthTd = `position:sticky; left:0; z-index:6; min-width:56px; width:56px; max-width:56px; background-color:#0b592e !important; color:#ffffff !important; box-shadow: 2px 0 4px rgba(0,0,0,0.15);`;
+        const stickyMonthTd = `position:sticky; left:0; z-index:6; min-width:56px; width:56px; max-width:56px; background-color:#0F2958 !important; color:#ffffff !important; box-shadow: 2px 0 4px rgba(0,0,0,0.15);`;
 
         let planHeadersHtml = '';
         if (hasBothPlans) {
             planHeadersHtml = `
-                    <th style="padding:6px 6px; text-align:right; white-space:nowrap; border:1px solid #166534; position:sticky; top:0; z-index:10; background:#107c41;">(+/- KH1)</th>
-                    <th style="padding:6px 6px; text-align:center; white-space:nowrap; border:1px solid #166534; position:sticky; top:0; z-index:10; background:#107c41;">Đạt KH1</th>
-                    <th style="padding:6px 6px; text-align:right; white-space:nowrap; border:1px solid #166534; position:sticky; top:0; z-index:10; background:#0f766e;">(+/- KH2)</th>
-                    <th style="padding:6px 6px; text-align:center; white-space:nowrap; border:1px solid #166534; position:sticky; top:0; z-index:10; background:#0f766e;">Đạt KH2</th>`;
+                    <th style="padding:6px 6px; text-align:right; white-space:nowrap; border:1px solid #1E3A6E; position:sticky; top:0; z-index:10; background:#0F2958;">(+/- KH1)</th>
+                    <th style="padding:6px 6px; text-align:center; white-space:nowrap; border:1px solid #1E3A6E; position:sticky; top:0; z-index:10; background:#0F2958;">Đạt KH1</th>
+                    <th style="padding:6px 6px; text-align:right; white-space:nowrap; border:1px solid #1E3A6E; position:sticky; top:0; z-index:10; background:#1D4ED8;">(+/- KH2)</th>
+                    <th style="padding:6px 6px; text-align:center; white-space:nowrap; border:1px solid #1E3A6E; position:sticky; top:0; z-index:10; background:#1D4ED8;">Đạt KH2</th>`;
         } else if (!hasKH1 && hasKH2) {
             planHeadersHtml = `
-                    <th style="padding:6px 6px; text-align:right; white-space:nowrap; border:1px solid #166534; position:sticky; top:0; z-index:10; background:#0f766e;">(+/- KH2)</th>
-                    <th style="padding:6px 6px; text-align:center; white-space:nowrap; border:1px solid #166534; position:sticky; top:0; z-index:10; background:#0f766e;">Đạt KH2</th>`;
+                    <th style="padding:6px 6px; text-align:right; white-space:nowrap; border:1px solid #1E3A6E; position:sticky; top:0; z-index:10; background:#1D4ED8;">(+/- KH2)</th>
+                    <th style="padding:6px 6px; text-align:center; white-space:nowrap; border:1px solid #1E3A6E; position:sticky; top:0; z-index:10; background:#1D4ED8;">Đạt KH2</th>`;
         } else {
             planHeadersHtml = `
-                    <th style="padding:6px 6px; text-align:right; white-space:nowrap; border:1px solid #166534; position:sticky; top:0; z-index:10; background:#107c41;">${hasKH1 ? '(+/- KH1)' : '(+/-)'}</th>
-                    <th style="padding:6px 6px; text-align:center; white-space:nowrap; border:1px solid #166534; position:sticky; top:0; z-index:10; background:#107c41;">${hasKH1 ? 'Đạt KH1' : 'Đạt'}</th>`;
+                    <th style="padding:6px 6px; text-align:right; white-space:nowrap; border:1px solid #1E3A6E; position:sticky; top:0; z-index:10; background:#0F2958;">${hasKH1 ? '(+/- KH1)' : '(+/-)'}</th>
+                    <th style="padding:6px 6px; text-align:center; white-space:nowrap; border:1px solid #1E3A6E; position:sticky; top:0; z-index:10; background:#0F2958;">${hasKH1 ? 'Đạt KH1' : 'Đạt'}</th>`;
         }
 
         let html = `<table id="dailySummaryTable" class="daily-summary-table">
             <thead>
                 <tr style="background:var(--primary-color); color:#fff;">
-                    <th class="col-ngay" style="padding:6px 4px; text-align:center; white-space:nowrap; border:1px solid #166534; ${stickyDateTh}">Ngày</th>
-                    ${showLotoDB  ? `<th style="padding:6px 6px; text-align:right; white-space:nowrap; border:1px solid #166534; position:sticky; top:0; z-index:10; background:#107c41;">LTô ĐB</th>` : ''}
-                    ${showLotoCap ? `<th style="padding:6px 6px; text-align:right; white-space:nowrap; border:1px solid #166534; position:sticky; top:0; z-index:10; background:#107c41;">LCặp</th>` : ''}
-                    ${showC323    ? `<th style="padding:6px 6px; text-align:right; white-space:nowrap; border:1px solid #166534; position:sticky; top:0; z-index:10; background:#107c41;">3/23</th>` : ''}
-                    ${showC227    ? `<th style="padding:6px 6px; text-align:right; white-space:nowrap; border:1px solid #166534; position:sticky; top:0; z-index:10; background:#107c41;">2/27</th>` : ''}
-                    ${showXSKT   ? `<th style="padding:6px 6px; text-align:right; white-space:nowrap; border:1px solid #166534; position:sticky; top:0; z-index:10; background:#107c41;">XSKT</th>` : ''}
-                    <th style="padding:6px 6px; text-align:right; white-space:nowrap; border:1px solid #166534; position:sticky; top:0; z-index:10; background:#1a5c28;">Thực hiện</th>
-                    ${showThuong  ? `<th style="padding:6px 6px; text-align:right; white-space:nowrap; border:1px solid #166534; position:sticky; top:0; z-index:10; background:#107c41;">Thưởng</th>` : ''}
+                    <th class="col-ngay" style="padding:6px 4px; text-align:center; white-space:nowrap; border:1px solid #1E3A6E; ${stickyDateTh}">Ngày</th>
+                    ${showLotoDB  ? `<th style="padding:6px 6px; text-align:right; white-space:nowrap; border:1px solid #1E3A6E; position:sticky; top:0; z-index:10; background:#0F2958;">LTô ĐB</th>` : ''}
+                    ${showLotoCap ? `<th style="padding:6px 6px; text-align:right; white-space:nowrap; border:1px solid #1E3A6E; position:sticky; top:0; z-index:10; background:#0F2958;">LCặp</th>` : ''}
+                    ${showC323    ? `<th style="padding:6px 6px; text-align:right; white-space:nowrap; border:1px solid #1E3A6E; position:sticky; top:0; z-index:10; background:#0F2958;">3/23</th>` : ''}
+                    ${showC227    ? `<th style="padding:6px 6px; text-align:right; white-space:nowrap; border:1px solid #1E3A6E; position:sticky; top:0; z-index:10; background:#0F2958;">2/27</th>` : ''}
+                    ${showXSKT   ? `<th style="padding:6px 6px; text-align:right; white-space:nowrap; border:1px solid #1E3A6E; position:sticky; top:0; z-index:10; background:#0F2958;">XSKT</th>` : ''}
+                    <th style="padding:6px 6px; text-align:right; white-space:nowrap; border:1px solid #1E3A6E; position:sticky; top:0; z-index:10; background:#091B3A;">Thực hiện</th>
+                    ${showThuong  ? `<th style="padding:6px 6px; text-align:right; white-space:nowrap; border:1px solid #1E3A6E; position:sticky; top:0; z-index:10; background:#0F2958;">Thưởng</th>` : ''}
                     ${planHeadersHtml}
                 </tr>
             </thead>
@@ -8521,26 +8797,26 @@ H. Nam Trực: 400_449`
                 }
             }
 
-            const stickyMonthTd = `position:sticky; left:0; z-index:6; min-width:56px; width:56px; max-width:56px; background-color:#0b592e !important; color:#ffffff !important; box-shadow: 2px 0 4px rgba(0,0,0,0.15);`;
+            const stickyMonthTd = `position:sticky; left:0; z-index:6; min-width:56px; width:56px; max-width:56px; background-color:#0F2958 !important; color:#ffffff !important; box-shadow: 2px 0 4px rgba(0,0,0,0.15);`;
             const summaryRowLabel = isPartialMonthFilter ? `Tổng (${days.length}N)` : `Tháng ${thang}`;
-            if (!isPartialMonthFilter || days.length > 1) html += `<tr style="background:#0b592e; color:#ffffff; font-weight:700;">
-                <td class="col-ngay" style="padding:6px 4px; text-align:center; border:1px solid #166534; white-space:nowrap; ${stickyMonthTd}">${summaryRowLabel}</td>
-                ${showLotoDB  ? `<td style="padding:6px 6px; text-align:right; border:1px solid #166534; color:#ffffff; white-space:nowrap;">${fmtK(mLotoDB)}</td>` : ''}
-                ${showLotoCap ? `<td style="padding:6px 6px; text-align:right; border:1px solid #166534; color:#ffffff; white-space:nowrap;">${fmtK(mLotoCap)}</td>` : ''}
-                ${showC323    ? `<td style="padding:6px 6px; text-align:right; border:1px solid #166534; color:#ffffff; white-space:nowrap;">${fmtK(mC323)}</td>` : ''}
-                ${showC227    ? `<td style="padding:6px 6px; text-align:right; border:1px solid #166534; color:#ffffff; white-space:nowrap;">${fmtK(mC227)}</td>` : ''}
-                ${showXSKT   ? `<td style="padding:6px 6px; text-align:right; border:1px solid #166534; color:#ffffff; white-space:nowrap;">${fmtK(mXSKT)}</td>` : ''}
-                <td style="padding:6px 6px; text-align:right; border:1px solid #166534; color:#86efac; font-size:13px; white-space:nowrap;">${fmtK(mTotRev)}</td>
-                ${showThuong  ? `<td style="padding:6px 6px; text-align:right; border:1px solid #166534; color:#fca5a5; white-space:nowrap;">${fmtK(mThuong)}</td>` : ''}
+            if (!isPartialMonthFilter || days.length > 1) html += `<tr style="background:#0F2958; color:#ffffff; font-weight:700;">
+                <td class="col-ngay" style="padding:6px 4px; text-align:center; border:1px solid #1E3A6E; white-space:nowrap; ${stickyMonthTd}">${summaryRowLabel}</td>
+                ${showLotoDB  ? `<td style="padding:6px 6px; text-align:right; border:1px solid #1E3A6E; color:#ffffff; white-space:nowrap;">${fmtK(mLotoDB)}</td>` : ''}
+                ${showLotoCap ? `<td style="padding:6px 6px; text-align:right; border:1px solid #1E3A6E; color:#ffffff; white-space:nowrap;">${fmtK(mLotoCap)}</td>` : ''}
+                ${showC323    ? `<td style="padding:6px 6px; text-align:right; border:1px solid #1E3A6E; color:#ffffff; white-space:nowrap;">${fmtK(mC323)}</td>` : ''}
+                ${showC227    ? `<td style="padding:6px 6px; text-align:right; border:1px solid #1E3A6E; color:#ffffff; white-space:nowrap;">${fmtK(mC227)}</td>` : ''}
+                ${showXSKT   ? `<td style="padding:6px 6px; text-align:right; border:1px solid #1E3A6E; color:#ffffff; white-space:nowrap;">${fmtK(mXSKT)}</td>` : ''}
+                <td style="padding:6px 6px; text-align:right; border:1px solid #1E3A6E; color:#86efac; font-size:13px; white-space:nowrap;">${fmtK(mTotRev)}</td>
+                ${showThuong  ? `<td style="padding:6px 6px; text-align:right; border:1px solid #1E3A6E; color:#fca5a5; white-space:nowrap;">${fmtK(mThuong)}</td>` : ''}
                 ${hasBothPlans ? `
-                <td style="padding:4px 6px; text-align:right; border:1px solid #166534; white-space:nowrap;">${mKhCellHtml}</td>
-                <td style="padding:6px 6px; text-align:center; border:1px solid #166534; font-weight:700; color:${mPctColor}; font-size:13px; white-space:nowrap;">${mPctText}</td>
-                <td style="padding:4px 6px; text-align:right; border:1px solid #166534; white-space:nowrap;">${mKhCellHtml2}</td>
-                <td style="padding:6px 6px; text-align:center; border:1px solid #166534; font-weight:700; color:${mPctColor2}; font-size:13px; white-space:nowrap;">${mPctText2}</td>` : (!hasKH1 && hasKH2 ? `
-                <td style="padding:4px 6px; text-align:right; border:1px solid #166534; white-space:nowrap;">${mKhCellHtml2}</td>
-                <td style="padding:6px 6px; text-align:center; border:1px solid #166534; font-weight:700; color:${mPctColor2}; font-size:13px; white-space:nowrap;">${mPctText2}</td>` : `
-                <td style="padding:4px 6px; text-align:right; border:1px solid #166534; white-space:nowrap;">${mKhCellHtml}</td>
-                <td style="padding:6px 6px; text-align:center; border:1px solid #166534; font-weight:700; color:${mPctColor}; font-size:13px; white-space:nowrap;">${mPctText}</td>`)}
+                <td style="padding:4px 6px; text-align:right; border:1px solid #1E3A6E; white-space:nowrap;">${mKhCellHtml}</td>
+                <td style="padding:6px 6px; text-align:center; border:1px solid #1E3A6E; font-weight:700; color:${mPctColor}; font-size:13px; white-space:nowrap;">${mPctText}</td>
+                <td style="padding:4px 6px; text-align:right; border:1px solid #1E3A6E; white-space:nowrap;">${mKhCellHtml2}</td>
+                <td style="padding:6px 6px; text-align:center; border:1px solid #1E3A6E; font-weight:700; color:${mPctColor2}; font-size:13px; white-space:nowrap;">${mPctText2}</td>` : (!hasKH1 && hasKH2 ? `
+                <td style="padding:4px 6px; text-align:right; border:1px solid #1E3A6E; white-space:nowrap;">${mKhCellHtml2}</td>
+                <td style="padding:6px 6px; text-align:center; border:1px solid #1E3A6E; font-weight:700; color:${mPctColor2}; font-size:13px; white-space:nowrap;">${mPctText2}</td>` : `
+                <td style="padding:4px 6px; text-align:right; border:1px solid #1E3A6E; white-space:nowrap;">${mKhCellHtml}</td>
+                <td style="padding:6px 6px; text-align:center; border:1px solid #1E3A6E; font-weight:700; color:${mPctColor}; font-size:13px; white-space:nowrap;">${mPctText}</td>`)}
             </tr>`;
 
             const chiTieuDisp1 = mt.chiTieu > 0 ? fmtNum(mt.chiTieu) : '—';
@@ -8552,9 +8828,9 @@ H. Nam Trực: 400_449`
                 const tbInfo = hasBothPlans
                     ? `TB KH1: <b>${tbNgayDisp1}</b> | KH2: <b>${tbNgayDisp2}</b>`
                     : (hasKH1 ? `Chỉ tiêu TB: <b>${tbNgayDisp1}</b>` : (hasKH2 ? `Chỉ tiêu TB KH2: <b>${tbNgayDisp2}</b>` : 'Chưa có kế hoạch'));
-                html += `<tr class="daily-summary-footer summary-footer-plan" style="background:#dbeafe;">
+                html += `<tr class="daily-summary-footer summary-footer-plan" style="background:#F1F5F9;">
                     <td class="summary-footer-cell" colspan="${totalCols}">
-                        <div class="footer-text-main" style="color:#1d4ed8; text-align:left;">
+                        <div class="footer-text-main" style="color:#0F2958; text-align:left;">
                             📅 Đang lọc <b>${days.length} ngày</b> (Tháng ${thang}/${nam}) — ${tbInfo} <span style="font-weight:500; color:#475569;">(chưa tính vé bóc tháng; bỏ lọc ngày để xem tổng kết tháng &amp; năm)</span>
                         </div>
                     </td>
@@ -8575,15 +8851,15 @@ H. Nam Trực: 400_449`
 
             let veBocTextHtml = '';
             if (veBocKeHoach > 0) {
-                veBocTextHtml = `<div class="footer-text-main" style="color:#1d4ed8; font-weight:600;">🎟️ ${veBocLabel}: <b>${fmtNum(veBocKeHoach)}</b></div>`;
+                veBocTextHtml = `<div class="footer-text-main" style="color:#1D4ED8; font-weight:600;">🎟️ ${veBocLabel}: <b>${fmtNum(veBocKeHoach)}</b></div>`;
             } else {
                 veBocTextHtml = `<div class="footer-text-main" style="color:#64748b; font-weight:500;">🎟️ Chưa tính vé bóc</div>`;
             }
 
-            html += `<tr class="daily-summary-footer summary-footer-plan" style="background:#dbeafe;">
+            html += `<tr class="daily-summary-footer summary-footer-plan" style="background:#F1F5F9;">
                 <td class="summary-footer-cell" colspan="${totalCols}">
                     <div style="display:flex; flex-direction:column; gap:4px; text-align:left;">
-                        <div class="footer-text-main" style="color:#1d4ed8;">
+                        <div class="footer-text-main" style="color:#0F2958;">
                             ${planFooterSummaryHtml}
                         </div>
                         ${veBocTextHtml}
@@ -8611,8 +8887,8 @@ H. Nam Trực: 400_449`
 
                 const renderEvalItem = (ev, label, colorTheme) => {
                     if (!ev) return '';
-                    const mainColor = colorTheme === 'teal' ? '#0f766e' : '#92400e';
-                    const successColor = colorTheme === 'teal' ? '#0d9488' : '#15803d';
+                    const mainColor = colorTheme === 'teal' ? '#1D4ED8' : '#92400E';
+                    const successColor = '#15803D';
                     
                     if (isMonthlySummary) {
                         if (ev.remain > 0) {
@@ -8650,7 +8926,7 @@ H. Nam Trực: 400_449`
                 const item2Html = renderEvalItem(ev2, 'KH2', 'teal');
 
                 const isAllCompleted = (!ev1 || ev1.remain <= 0) && (!ev2 || ev2.remain <= 0);
-                const bgStyle = isAllCompleted ? 'background:#dcfce7; color:#15803d;' : 'background:#fef9c3; color:#92400e;';
+                const bgStyle = isAllCompleted ? 'background:#ECFDF5; color:#15803D;' : 'background:#FFFBEB; color:#92400E;';
 
                 html += `<tr class="daily-summary-footer summary-footer-eval" style="${bgStyle}">
                     <td class="summary-footer-cell" colspan="${totalCols}" style="text-align:left;">
@@ -8671,9 +8947,9 @@ H. Nam Trực: 400_449`
                 const cutoffDisp = cutoffParts.length === 3 ? `${cutoffParts[2]}/${cutoffParts[1]}` : cutoffDateStr;
 
                 if (!window._ytdDbDataCache[nam]) {
-                    html += `<tr class="daily-summary-footer summary-footer-ytd" style="background:#eef2ff; color:#3730a3;">
+                    html += `<tr class="daily-summary-footer summary-footer-ytd" style="background:#F8FAFC; color:#0F2958;">
                         <td class="summary-footer-cell" colspan="${totalCols}" style="text-align:left;">
-                            <div class="footer-text-main" style="color:#3730a3; font-weight:600;">⏳ Đang tính lũy kế từ 01/01/${nam} đến ${cutoffDisp} (% kế hoạch năm)...</div>
+                            <div class="footer-text-main" style="color:#0F2958; font-weight:600;">⏳ Đang tính lũy kế từ 01/01/${nam} đến ${cutoffDisp} (% kế hoạch năm)...</div>
                         </td>
                     </tr>`;
                     ensureYtdDataLoaded(nam);
@@ -8790,14 +9066,14 @@ H. Nam Trực: 400_449`
                         }
                     };
 
-                    const ytdLine1 = ypStatus.hasFullYearKH1 ? renderYtdLine(ypStatus.yearKH1, 'KH1', '#3730a3') : '';
-                    const ytdLine2 = ypStatus.hasFullYearKH2 ? renderYtdLine(ypStatus.yearKH2, 'KH2', '#0f766e') : '';
+                    const ytdLine1 = ypStatus.hasFullYearKH1 ? renderYtdLine(ypStatus.yearKH1, 'KH1', '#0F2958') : '';
+                    const ytdLine2 = ypStatus.hasFullYearKH2 ? renderYtdLine(ypStatus.yearKH2, 'KH2', '#1D4ED8') : '';
 
-                    html += `<tr class="daily-summary-footer summary-footer-ytd" style="background:#eef2ff; border-top:2px solid #818cf8;">
+                    html += `<tr class="daily-summary-footer summary-footer-ytd" style="background:#F8FAFC; border-top:2px solid #93C5FD;">
                         <td class="summary-footer-cell" colspan="${totalCols}" style="text-align:left;">
                             <div style="display:flex; flex-direction:column; gap:6px;">
                                 ${ytdLine1}
-                                ${ytdLine2 ? `<div style="border-top:1px dashed #a5b4fc; margin-top:2px; padding-top:4px;">${ytdLine2}</div>` : ''}
+                                ${ytdLine2 ? `<div style="border-top:1px dashed #CBD5E1; margin-top:2px; padding-top:4px;">${ytdLine2}</div>` : ''}
                             </div>
                         </td>
                     </tr>`;
@@ -8807,9 +9083,9 @@ H. Nam Trực: 400_449`
 
         html += '</tbody></table>';
 
-        const dailyUnitHtml = regVal === 'all' ? 'TẤT CẢ CÁC ĐƠN VỊ' : escapeHTML(regVal).replace(/\s*\(/g, '<br class="mobile-only-br">(');
+        const dailyUnitHtml = regVal === 'all' ? 'TẤT CẢ CÁC ĐƠN VỊ' : escapeHTML(regVal);
         const modeLabel = isExcludeXSKT ? ' (Không XSKT)' : '';
-        if (DOM.dailySummaryTitle) DOM.dailySummaryTitle.innerHTML = `TỔNG HỢP DOANH SỐ THEO NGÀY${escapeHTML(modeLabel)}<br><span style="color:var(--primary-color)">${dailyUnitHtml}</span>`;
+        if (DOM.dailySummaryTitle) DOM.dailySummaryTitle.innerHTML = `TỔNG HỢP DOANH SỐ THEO NGÀY${escapeHTML(modeLabel)}<br><span style="color:var(--success-color)">${dailyUnitHtml}</span>`;
         const dailyRangeText = (typeof getFormattedDateRange === 'function' ? getFormattedDateRange(sortedDays, true) : dateRangeText);
         const dailyPercentNum = grandTotRev > 0 ? (grandThuong / grandTotRev * 100) : 0;
         const dailyPercent = grandTotRev > 0 ? dailyPercentNum.toFixed(1) : '0';
@@ -15468,6 +15744,357 @@ H. Nam Trực: 400_449`
 
 
 
+    // ==================== ASSISTIVETOUCH CHUYỂN NHANH TỔNG HỢP ↔ TRA CỨU ====================
+    function initAssistiveTouch() {
+        const btn = document.getElementById('assistiveTouchBtn');
+        const menu = document.getElementById('assistiveTouchMenu');
+        const backdrop = document.getElementById('assistiveTouchBackdrop');
+        if (!btn || !menu || !backdrop) return;
+
+        const POS_KEY = 'namdinh_assistive_touch_pos_v1';
+        const ENABLED_KEY = 'namdinh_assistive_touch_enabled_v1';
+        const EDGE_MARGIN = 10;
+        const DRAG_THRESHOLD = 7;
+        const LONG_PRESS_MS = 420;
+        const IDLE_MS = 2800;
+
+        const cbToggle = document.getElementById('cbToggleAssistiveTouch');
+
+        function isAssistiveTouchEnabled() {
+            try {
+                return localStorage.getItem(ENABLED_KEY) !== '0';
+            } catch (_) {
+                return true;
+            }
+        }
+
+        function setAssistiveTouchEnabled(enabled) {
+            try {
+                localStorage.setItem(ENABLED_KEY, enabled ? '1' : '0');
+            } catch (_) {}
+            if (cbToggle) cbToggle.checked = !!enabled;
+            updateAssistiveTouchState(currentSectionId);
+        }
+
+        const ICON_SEARCH = '<svg class="at-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><span class="at-lbl">Tra cứu</span>';
+        const ICON_SUMMARY = '<svg class="at-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg><span class="at-lbl">Tổng hợp</span>';
+
+        let currentSectionId = 'summarySection';
+        let idleTimer = null;
+        let longPressTimer = null;
+        let dragging = false;
+        let pointerActive = false;
+        let pointerId = null;
+        let startX = 0;
+        let startY = 0;
+        let origLeft = 0;
+        let origTop = 0;
+        let longPressTriggered = false;
+        let suppressNextClick = false;
+        let menuOpen = false;
+
+        function getOrbSize() {
+            return (document.documentElement.clientWidth || window.innerWidth) <= 768 ? 54 : 58;
+        }
+
+        function getViewW() {
+            return document.documentElement.clientWidth || window.innerWidth;
+        }
+
+        function getViewH() {
+            return document.documentElement.clientHeight || window.innerHeight;
+        }
+
+        function clamp(val, min, max) {
+            return Math.min(Math.max(val, min), Math.max(min, max));
+        }
+
+        function loadPos() {
+            try {
+                const raw = localStorage.getItem(POS_KEY);
+                if (raw) {
+                    const p = JSON.parse(raw);
+                    if (p && (p.side === 'left' || p.side === 'right') && typeof p.topRatio === 'number') {
+                        return p;
+                    }
+                }
+            } catch (_) {}
+            return { side: 'right', topRatio: 0.72 };
+        }
+
+        function savePos(side, topPx) {
+            const size = getOrbSize();
+            const avail = Math.max(1, getViewH() - size - 24);
+            const topRatio = clamp((topPx - 12) / avail, 0, 1);
+            try {
+                localStorage.setItem(POS_KEY, JSON.stringify({ side, topRatio }));
+            } catch (_) {}
+        }
+
+        function applySnappedPos(pos, animate) {
+            const size = getOrbSize();
+            const viewW = getViewW();
+            const viewH = getViewH();
+            const maxTop = Math.max(12, viewH - size - 12);
+            const topPx = clamp(12 + pos.topRatio * (maxTop - 12), 12, maxTop);
+            const leftPx = pos.side === 'left' ? EDGE_MARGIN : Math.max(EDGE_MARGIN, viewW - size - EDGE_MARGIN);
+            if (animate) {
+                btn.classList.add('at-snapping');
+                setTimeout(() => btn.classList.remove('at-snapping'), 260);
+            }
+            btn.style.right = 'auto';
+            btn.style.bottom = 'auto';
+            btn.style.left = Math.round(leftPx) + 'px';
+            btn.style.top = Math.round(topPx) + 'px';
+        }
+
+        function resetIdle() {
+            btn.classList.remove('at-idle');
+            if (idleTimer) clearTimeout(idleTimer);
+            if (!menuOpen && !dragging && currentSectionId !== 'homePage') {
+                idleTimer = setTimeout(() => {
+                    if (!menuOpen && !dragging) btn.classList.add('at-idle');
+                }, IDLE_MS);
+            }
+        }
+
+        function clearLongPress() {
+            if (longPressTimer) {
+                clearTimeout(longPressTimer);
+                longPressTimer = null;
+            }
+        }
+
+        function closeMenu() {
+            menuOpen = false;
+            menu.style.display = 'none';
+            backdrop.style.display = 'none';
+            resetIdle();
+        }
+
+        function openMenu() {
+            if (!isAssistiveTouchEnabled() || currentSectionId === 'homePage') return;
+            menuOpen = true;
+            btn.classList.remove('at-idle');
+            if (idleTimer) clearTimeout(idleTimer);
+            backdrop.style.display = 'block';
+            menu.style.display = 'block';
+            const orbRect = btn.getBoundingClientRect();
+            const menuW = menu.offsetWidth || 228;
+            const menuH = menu.offsetHeight || 156;
+            const viewW = getViewW();
+            const viewH = getViewH();
+            let left = orbRect.left > viewW / 2
+                ? orbRect.right - menuW
+                : orbRect.left;
+            let top = orbRect.top > viewH / 2
+                ? orbRect.top - menuH - 10
+                : orbRect.bottom + 10;
+            left = clamp(left, 8, viewW - menuW - 8);
+            top = clamp(top, 8, viewH - menuH - 8);
+            menu.style.left = Math.round(left) + 'px';
+            menu.style.top = Math.round(top) + 'px';
+            syncMenuActive();
+        }
+
+        function syncMenuActive() {
+            const actionBySection = {
+                summarySection: 'summary',
+                reportSection: 'report',
+                kehoachSection: 'kehoach',
+                agentDirectorySection: 'agentdir'
+            };
+            const activeAction = actionBySection[currentSectionId] || '';
+            menu.querySelectorAll('.at-menu-item').forEach(item => {
+                item.classList.toggle('active', item.dataset.atAction === activeAction);
+            });
+        }
+
+        function quickToggleSummaryReport() {
+            if (currentSectionId === 'summarySection') {
+                showSection('reportSection');
+            } else {
+                showSection('summarySection');
+                if (typeof generateSummaryView === 'function') generateSummaryView();
+            }
+        }
+
+        function updateAssistiveTouchState(sectionId) {
+            currentSectionId = sectionId || 'homePage';
+            closeMenu();
+            if (!isAssistiveTouchEnabled() || currentSectionId === 'homePage') {
+                btn.style.display = 'none';
+                if (idleTimer) clearTimeout(idleTimer);
+                return;
+            }
+            const onSummary = currentSectionId === 'summarySection';
+            btn.innerHTML = onSummary ? ICON_SEARCH : ICON_SUMMARY;
+            btn.classList.toggle('at-to-report', onSummary);
+            btn.classList.toggle('at-to-summary', !onSummary);
+            btn.setAttribute('aria-label', onSummary ? 'Chuyển nhanh sang Tra cứu' : 'Chuyển nhanh sang Tổng hợp');
+            btn.style.display = 'flex';
+            applySnappedPos(loadPos(), false);
+            requestAnimationFrame(() => applySnappedPos(loadPos(), false));
+            syncMenuActive();
+            resetIdle();
+        }
+        window.updateAssistiveTouchState = updateAssistiveTouchState;
+
+        btn.addEventListener('pointerdown', (e) => {
+            if (e.pointerType === 'mouse' && e.button !== 0) return;
+            pointerActive = true;
+            pointerId = e.pointerId;
+            dragging = false;
+            longPressTriggered = false;
+            startX = e.clientX;
+            startY = e.clientY;
+            const rect = btn.getBoundingClientRect();
+            origLeft = rect.left;
+            origTop = rect.top;
+            btn.classList.remove('at-idle');
+            if (idleTimer) clearTimeout(idleTimer);
+            try { btn.setPointerCapture(e.pointerId); } catch (_) {}
+            clearLongPress();
+            longPressTimer = setTimeout(() => {
+                if (pointerActive && !dragging) {
+                    longPressTriggered = true;
+                    suppressNextClick = true;
+                    openMenu();
+                }
+            }, LONG_PRESS_MS);
+        });
+
+        btn.addEventListener('pointermove', (e) => {
+            if (!pointerActive || e.pointerId !== pointerId) return;
+            const dx = e.clientX - startX;
+            const dy = e.clientY - startY;
+            if (!dragging && Math.hypot(dx, dy) > DRAG_THRESHOLD) {
+                dragging = true;
+                clearLongPress();
+                closeMenu();
+                btn.classList.add('at-dragging');
+            }
+            if (dragging) {
+                const size = getOrbSize();
+                const nextLeft = clamp(origLeft + dx, 4, getViewW() - size - 4);
+                const nextTop = clamp(origTop + dy, 4, getViewH() - size - 4);
+                btn.style.right = 'auto';
+                btn.style.bottom = 'auto';
+                btn.style.left = Math.round(nextLeft) + 'px';
+                btn.style.top = Math.round(nextTop) + 'px';
+            }
+        });
+
+        function finishPointer(e, isCancel) {
+            if (!pointerActive || (e && e.pointerId !== pointerId)) return;
+            clearLongPress();
+            pointerActive = false;
+            try { if (pointerId !== null) btn.releasePointerCapture(pointerId); } catch (_) {}
+            pointerId = null;
+
+            if (dragging) {
+                dragging = false;
+                btn.classList.remove('at-dragging');
+                suppressNextClick = true;
+                const rect = btn.getBoundingClientRect();
+                const size = getOrbSize();
+                const side = (rect.left + size / 2) < (getViewW() / 2) ? 'left' : 'right';
+                savePos(side, rect.top);
+                applySnappedPos(loadPos(), true);
+                resetIdle();
+                return;
+            }
+            if (!isCancel && !longPressTriggered) {
+                suppressNextClick = true;
+                if (menuOpen) {
+                    closeMenu();
+                } else {
+                    quickToggleSummaryReport();
+                }
+            }
+            resetIdle();
+        }
+
+        btn.addEventListener('pointerup', (e) => finishPointer(e, false));
+        btn.addEventListener('pointercancel', (e) => finishPointer(e, true));
+
+        btn.addEventListener('click', (e) => {
+            if (suppressNextClick) {
+                suppressNextClick = false;
+                e.preventDefault();
+                e.stopPropagation();
+                return;
+            }
+            // Keyboard activation (Enter / Space)
+            if (menuOpen) {
+                closeMenu();
+            } else {
+                quickToggleSummaryReport();
+            }
+        });
+
+        btn.addEventListener('contextmenu', (e) => {
+            e.preventDefault();
+            clearLongPress();
+            if (menuOpen) {
+                closeMenu();
+            } else {
+                openMenu();
+            }
+        });
+
+        btn.addEventListener('mouseenter', () => {
+            btn.classList.remove('at-idle');
+            if (idleTimer) clearTimeout(idleTimer);
+        });
+        btn.addEventListener('mouseleave', resetIdle);
+
+        backdrop.addEventListener('click', closeMenu);
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && menuOpen) closeMenu();
+        });
+
+        menu.querySelectorAll('.at-menu-item').forEach(item => {
+            item.addEventListener('click', () => {
+                const action = item.dataset.atAction;
+                closeMenu();
+                if (action === 'summary') {
+                    showSection('summarySection');
+                    if (typeof generateSummaryView === 'function') generateSummaryView();
+                } else if (action === 'report') {
+                    showSection('reportSection');
+                } else if (action === 'kehoach') {
+                    showSection('kehoachSection');
+                    if (typeof populateKeHoachYears === 'function') populateKeHoachYears();
+                    if (typeof loadKeHoachEditor === 'function') loadKeHoachEditor();
+                } else if (action === 'agentdir') {
+                    if (typeof openAgentDirectory === 'function') openAgentDirectory();
+                    else showSection('agentDirectorySection');
+                } else if (action === 'top') {
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                } else if (action === 'home') {
+                    showSection('homePage');
+                }
+            });
+        });
+
+        const handleResize = () => {
+            if (menuOpen) closeMenu();
+            if (isAssistiveTouchEnabled() && currentSectionId !== 'homePage') {
+                applySnappedPos(loadPos(), false);
+            }
+        };
+        window.addEventListener('resize', handleResize);
+        window.addEventListener('orientationchange', handleResize);
+
+        if (cbToggle) {
+            cbToggle.checked = isAssistiveTouchEnabled();
+            cbToggle.addEventListener('change', () => setAssistiveTouchEnabled(cbToggle.checked));
+        }
+
+        applySnappedPos(loadPos(), false);
+    }
+
     try { localStorage.removeItem('cached_app_passwords'); } catch (_) {}
     loadAgentDirFromLocalCache();
 
@@ -15478,7 +16105,14 @@ H. Nam Trực: 400_449`
     initExtraSalesDateInputs();
     loadSelectedExtraSalesEditor();
     renderRecentAgentsBar();
-    if (!window.location.search.includes('home=1')) {
+    initAssistiveTouch();
+    if (window.location.search.includes('home=1')) {
+        showSection('homePage');
+    } else {
+        if (typeof window.updateAssistiveTouchState === 'function') {
+            window.updateAssistiveTouchState('summarySection');
+        }
+        showLoading();
         _cfgInitPromise.then(() => {
             const fromM = DOM.selFromMonthHome ? DOM.selFromMonthHome.value : (new Date().getMonth() + 1);
             const toM   = DOM.selToMonthHome ? DOM.selToMonthHome.value : fromM;
