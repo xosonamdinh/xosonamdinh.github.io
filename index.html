@@ -2823,7 +2823,7 @@
                 </button>
             </div>
 
-            <h3>Tra cứu & Tạo Báo Cáo</h3>
+            <h3 style="font-size: 19px; font-weight: 900; text-transform: uppercase; letter-spacing: 0.3px;">TRA CỨU &amp; TẠO BÁO CÁO</h3>
 
             <div class="controls-panel">
                 <!-- CHỌN CHẾ ĐỘ XEM: 1 (CSDL GỐC) VÀ 2 (GỘP) -->
@@ -8574,7 +8574,7 @@ H. Nam Trực: 400_449`
                 }
 
                 const firstCellTxt = firstTd.innerText.trim();
-                const isMonthTotal = (firstCellTxt.startsWith('Tháng') && !firstCellTxt.includes('/')) || firstCellTxt.startsWith('Tổng (') || firstCellTxt === 'Tổng bán' || firstCellTxt === 'Hoa hồng' || firstCellTxt === 'Tiền nộp';
+                const isMonthTotal = (firstCellTxt.startsWith('Tháng') && !firstCellTxt.includes('/')) || firstCellTxt === 'Tổng' || firstCellTxt.startsWith('Tổng (') || firstCellTxt === 'Tổng bán' || firstCellTxt === 'Hoa hồng' || firstCellTxt === 'Tiền nộp';
 
                 cells.forEach((td, colIdx) => {
                     let text = td.innerText.trim().replace(/\./g, '').replace(/,/g, '');
@@ -9207,13 +9207,13 @@ H. Nam Trực: 400_449`
         const sortedDays = [...dayMap.keys()].sort();
 
         // Tính grand totals trước để quyết định ẩn/hiện cột
-        let grandLotoDB = 0, grandLotoCap = 0, grandC323 = 0, grandC227 = 0, grandXSKT = 0, grandThuong = 0, grandTotRev = 0;
+        let grandLotoDB = 0, grandLotoCap = 0, grandC323 = 0, grandC227 = 0, grandXSKT = 0, grandThuong = 0, grandTotRev = 0, grandTotCom = 0;
         sortedDays.forEach(ngay => {
             const d = dayMap.get(ngay);
             grandLotoDB  += d.lotoDB; grandLotoCap += d.lotoCap;
             grandC323    += d.c323;   grandC227    += d.c227;
             grandXSKT    += d.xskt;   grandThuong  += d.thuong;
-            grandTotRev  += d.totRev;
+            grandTotRev  += d.totRev; grandTotCom  += (d.totCom || 0);
         });
 
         // Xác định cột nào cần hiện (tổng > 0)
@@ -9482,8 +9482,10 @@ H. Nam Trực: 400_449`
 
             const stickyMonthTd = `position:sticky; left:0; z-index:6; min-width:56px; width:56px; max-width:56px; background-color:#0F2958 !important; color:#ffffff !important; box-shadow: 2px 0 4px rgba(0,0,0,0.15);`;
             const mFinal = mTotRev - mTotCom - mThuong;
-            const summaryRowLabel = isPartialMonthFilter ? `Tổng (${days.length}N)` : `Tháng ${thang}`;
-            if (!isPartialMonthFilter || days.length > 1) html += `<tr style="background:#0F2958; color:#ffffff; font-weight:700;">
+            const summaryRowLabel = (isAgentQuickSearch && daysByMonth.size === 1)
+                ? 'Tổng'
+                : (isPartialMonthFilter ? `Tổng (${days.length}N)` : `Tháng ${thang}`);
+            if ((isAgentQuickSearch && daysByMonth.size === 1) || !isPartialMonthFilter || days.length > 1) html += `<tr style="background:#0F2958; color:#ffffff; font-weight:700;">
                 <td class="col-ngay" style="padding:6px 4px; text-align:center; border:1px solid #1E3A6E; white-space:nowrap; ${stickyMonthTd}">${summaryRowLabel}</td>
                 ${showLotoDB  ? `<td style="padding:6px 6px; text-align:right; border:1px solid #1E3A6E; color:#ffffff; white-space:nowrap;">${fmtK(mLotoDB)}</td>` : ''}
                 ${showLotoCap ? `<td style="padding:6px 6px; text-align:right; border:1px solid #1E3A6E; color:#ffffff; white-space:nowrap;">${fmtK(mLotoCap)}</td>` : ''}
@@ -9767,6 +9769,22 @@ H. Nam Trực: 400_449`
                 }
             }
         });
+
+        if (isAgentQuickSearch && daysByMonth.size > 1) {
+            const grandFinal = grandTotRev - grandTotCom - grandThuong;
+            const stickyGrandTd = `position:sticky; left:0; z-index:6; min-width:56px; width:56px; max-width:56px; background-color:#091B3A !important; color:#ffffff !important; box-shadow: 2px 0 4px rgba(0,0,0,0.15);`;
+            html += `<tr style="background:#091B3A; color:#ffffff; font-weight:700;">
+                <td class="col-ngay" style="padding:6px 4px; text-align:center; border:1px solid #1E3A6E; white-space:nowrap; ${stickyGrandTd}">Tổng</td>
+                ${showLotoDB  ? `<td style="padding:6px 6px; text-align:right; border:1px solid #1E3A6E; color:#ffffff; white-space:nowrap;">${fmtK(grandLotoDB)}</td>` : ''}
+                ${showLotoCap ? `<td style="padding:6px 6px; text-align:right; border:1px solid #1E3A6E; color:#ffffff; white-space:nowrap;">${fmtK(grandLotoCap)}</td>` : ''}
+                ${showC323    ? `<td style="padding:6px 6px; text-align:right; border:1px solid #1E3A6E; color:#ffffff; white-space:nowrap;">${fmtK(grandC323)}</td>` : ''}
+                ${showC227    ? `<td style="padding:6px 6px; text-align:right; border:1px solid #1E3A6E; color:#ffffff; white-space:nowrap;">${fmtK(grandC227)}</td>` : ''}
+                ${showXSKT    ? `<td style="padding:6px 6px; text-align:right; border:1px solid #1E3A6E; color:#ffffff; white-space:nowrap;">${fmtK(grandXSKT)}</td>` : ''}
+                <td style="padding:6px 6px; text-align:right; border:1px solid #1E3A6E; color:#86efac; font-size:13px; white-space:nowrap;">${fmtK(grandTotRev)}</td>
+                ${showThuong  ? `<td style="padding:6px 6px; text-align:right; border:1px solid #1E3A6E; color:#fca5a5; white-space:nowrap;">${fmtK(grandThuong)}</td>` : ''}
+                ${showTienNop ? `<td class="${grandFinal >= 0 ? 'final-amount-positive' : 'final-amount-negative'}" style="padding:6px 6px; text-align:right; border:1px solid #1E3A6E; color:#ffffff !important; font-weight:700; font-size:13px; white-space:nowrap;">${formatNumberHiddenK(grandFinal)}</td>` : ''}
+            </tr>`;
+        }
 
         html += '</tbody></table>';
 
