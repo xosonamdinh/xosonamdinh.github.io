@@ -2010,6 +2010,23 @@
         #summarySection .controls-panel > #summaryQuickSearchCount {
             order: 6;
         }
+        #reportSection .controls-panel > .combine-mode-bar {
+            order: 1;
+            margin-bottom: 0 !important;
+        }
+        #reportSection .controls-panel > .soso-search-bar {
+            order: 3;
+        }
+        #reportSection .controls-panel > .report-filters-grid {
+            order: 4;
+        }
+        #reportSection .controls-panel > .report-date-filter-block {
+            order: 2;
+            border-top: none;
+            padding-top: 0;
+            border-bottom: 1px dashed #E2E8F0;
+            padding-bottom: 8px;
+        }
         .unit-and-search-row {
             display: flex; align-items: center; gap: 6px; margin-top: 6px; flex-wrap: nowrap;
         }
@@ -2074,7 +2091,7 @@
         }
         .win-cal-presets button:hover { background: #e0f2fe; border-color: #0078d4; }
         .soso-search-bar { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
-        .soso-input-group { display: flex; align-items: stretch; gap: 3px; flex: 1.15; min-width: 175px; }
+        .soso-input-group { display: flex; align-items: center; gap: 8px; flex: 1.15; min-width: 175px; }
         .soso-step-btn {
             width: 34px; height: 38px; padding: 0; font-size: 13px; font-weight: 800;
             background: #ece9d8; color: #0a246a; border: 1.5px solid var(--primary-color);
@@ -2095,6 +2112,52 @@
         .soso-suggest-code { font-weight: 900; color: #c42b1c; min-width: 44px; }
         .soso-suggest-meta { flex: 1; color: #334155; font-size: 12px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
         .soso-action-btns { display: flex; gap: 6px; flex: 1; min-width: 150px; }
+        .report-filters-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 6px;
+            width: 100%;
+            align-items: stretch;
+        }
+        .report-filters-grid #selBranchMode_Detailed,
+        .report-filters-grid .filter-chip {
+            width: 100%;
+            height: 34px;
+            min-height: 34px;
+            margin: 0;
+            padding: 0 8px !important;
+            border-radius: 999px;
+            font-size: 12.5px;
+            font-weight: 700;
+            box-sizing: border-box;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .report-filters-grid #selBranchMode_Detailed {
+            border: 1px solid #CBD5E1;
+            background-color: #FFFFFF;
+            color: #1E293B;
+            padding: 0 20px 0 10px !important;
+            cursor: pointer;
+            text-align: center;
+        }
+        .report-filters-grid .filter-chip {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+        }
+        .report-filters-grid .filter-chip > span {
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            min-width: 0;
+        }
+        .report-filters-grid .filter-chip input[type="checkbox"] {
+            flex-shrink: 0;
+            margin: 0;
+        }
         .recent-agents-bar {
             display: flex; align-items: center; gap: 5px; flex-wrap: wrap;
             margin-top: 7px; padding-top: 6px; border-top: 1px dashed #e2e8f0;
@@ -2114,11 +2177,31 @@
             .unit-and-search-row #summaryAgentQuickSearch { font-size: 12px !important; height: 34px !important; padding: 3px 16px 3px 22px !important; }
             .summary-filter-action-btn,
             .unit-and-search-row #btnClearRevenueFilter { width: 84px !important; min-width: 84px !important; height: 34px !important; padding: 0 6px !important; font-size: 11.5px !important; font-weight: 700 !important; }
+            .report-filters-grid { gap: 4px; }
+            .report-filters-grid #selBranchMode_Detailed,
+            .report-filters-grid .filter-chip {
+                height: 32px;
+                min-height: 32px;
+                font-size: 10.5px !important;
+                padding: 0 4px !important;
+                gap: 3px;
+                border-radius: 8px;
+            }
+            .report-filters-grid #selBranchMode_Detailed { padding: 0 12px 0 4px !important; }
+            .report-filters-grid .filter-chip input[type="checkbox"] { width: 12px; height: 12px; }
         }
         @media (max-width: 560px) {
             .soso-search-bar { gap: 6px; }
             .soso-input-group { flex: 1 1 100%; }
             .soso-action-btns { flex: 1 1 100%; }
+            .report-filters-grid { gap: 3px; }
+            .report-filters-grid #selBranchMode_Detailed,
+            .report-filters-grid .filter-chip {
+                font-size: 9.8px !important;
+                padding: 0 3px !important;
+                gap: 2px;
+            }
+            .report-filters-grid #selBranchMode_Detailed { padding: 0 10px 0 3px !important; }
         }
         @media print {
             .quick-search-count, .soso-suggest-list, .recent-agents-bar, .win-cal-presets {
@@ -2582,7 +2665,7 @@
                     <div style="display: flex; justify-content: space-between; align-items: center;">
                         <label id="lblWinCalToggle" style="color: #0F2958; margin: 0; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; font-size: 15px; font-weight: 800;" onclick="toggleWinCalendar('winCalendarBox', event)">
                             <svg class="ui-ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1D4ED8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
-                            <span>Lọc Ngày (<span id="winCalSelectedCount" style="color: #DC2626; font-weight: 800;">Tất cả</span>) ▾</span>
+                            <span>Lịch Ngày Đang Chọn (<span id="winCalSelectedCount" style="color: #DC2626; font-weight: 800;">Tất cả</span>) ▾</span>
                         </label>
                         <button id="btnWinCalToggle" class="success summary-filter-action-btn" onclick="toggleWinCalendar('winCalendarBox', event)">ĐỔI NGÀY</button>
                     </div>
@@ -2728,7 +2811,7 @@
 
             <div class="controls-panel">
                 <!-- CHỌN CHẾ ĐỘ XEM: 1 (CSDL GỐC) VÀ 2 (GỘP) -->
-                <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin-bottom: 4px; padding-bottom: 8px; border-bottom: 1px dashed #E2E8F0;">
+                <div class="combine-mode-bar" style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin-bottom: 4px; padding-bottom: 8px; border-bottom: 1px dashed #E2E8F0;">
                     <div style="display: flex; align-items: center; gap: 8px;">
                         <div class="combine-mode-selector" style="display: inline-flex; border: 1.5px solid #0F2958; border-radius: 6px; overflow: hidden; background: #fff;">
                             <button type="button" id="btnCombineMode1_Det" class="combine-mode-btn" onclick="setCombineMode(1)" style="padding: 5px 12px; border: none; border-radius: 0; box-shadow: none; cursor: pointer; font-size: 12.5px; font-weight: 700; background: #0F2958; color: #ffffff;" title="Chế độ 1: CSDL Gốc">
@@ -2751,29 +2834,9 @@
                     </div>
                 </div>
 
-                <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 6px;">
-                    <div style="display: flex; align-items: center; gap: 6px;">
-                        <label style="margin: 0; font-size: 13px; color: #334155;">Chế độ Chi Nhánh:</label>
-                        <select id="selBranchMode_Detailed" style="padding: 4px 8px; font-size: 12.5px; font-weight: 700; width: auto;">
-                            <option value="all">Xem Tất Cả</option>
-                        </select>
-                    </div>
-                    <div style="display: flex; gap: 6px; flex-wrap: wrap;">
-                        <label class="filter-chip filter-chip--danger">
-                            <input type="checkbox" id="cbExcludeNumeric_Detailed"> <span>Bỏ Bán Vé</span>
-                        </label>
-                        <label class="filter-chip filter-chip--warn">
-                            <input type="checkbox" id="cbExcludeXSKT_Detailed"> <span>Bỏ XSKT</span>
-                        </label>
-                        <label class="filter-chip filter-chip--accent">
-                            <input type="checkbox" id="cbOnlyXSKT_Detailed"> <span>Xem Xổ Số bán</span>
-                        </label>
-                    </div>
-                </div>
-
                 <div class="soso-search-bar">
-                    <label for="soSoInput" style="margin: 0; white-space: nowrap; font-weight: 700;">Đại lý:</label>
                     <div class="soso-input-group">
+                        <label for="soSoInput" style="margin: 0; white-space: nowrap; font-weight: 800; font-size: 14px; text-transform: uppercase; flex-shrink: 0;">ĐẠI LÝ:</label>
                         <div class="soso-input-wrap">
                             <input type="text" id="soSoInput" inputmode="text" autocomplete="off" placeholder="Số sổ / Tên / SĐT" style="width: 100%; text-align: center; font-weight: 800; font-size: 16px; color: #B91C1C; border: 1.5px solid var(--primary-color); height: 38px; padding: 0 6px;">
                             <div id="soSoSuggestList" class="soso-suggest-list" style="display: none;"></div>
@@ -2784,16 +2847,29 @@
                         <button id="btnCreateSummaryReport" class="danger" style="flex: 1; padding: 9px 6px;">Công nợ</button>
                     </div>
                 </div>
-                <div id="recentAgentsBar" class="recent-agents-bar" style="display: none;"></div>
+                <div class="report-filters-grid">
+                    <select id="selBranchMode_Detailed" title="Chế độ Chi Nhánh" aria-label="Chế độ Chi Nhánh">
+                        <option value="all">Xem Tất Cả</option>
+                    </select>
+                    <label class="filter-chip filter-chip--danger">
+                        <input type="checkbox" id="cbExcludeNumeric_Detailed"> <span>Bỏ Bán Vé</span>
+                    </label>
+                    <label class="filter-chip filter-chip--warn">
+                        <input type="checkbox" id="cbExcludeXSKT_Detailed"> <span>Bỏ XSKT</span>
+                    </label>
+                    <label class="filter-chip filter-chip--accent">
+                        <input type="checkbox" id="cbOnlyXSKT_Detailed"> <span>Xem Xổ Số bán</span>
+                    </label>
+                </div>
 
                 <!-- LỊCH TRA CỨU ĐẠI LÝ -->
-                <div id="detailedDatePickerContainer" style="display: none; border-top: 1px dashed #E2E8F0; padding-top: 8px; margin-top: 6px;">
+                <div id="detailedDatePickerContainer" class="report-date-filter-block">
                     <div style="display: flex; justify-content: space-between; align-items: center;">
-                        <label id="lblDetailedWinCalToggle" style="font-size: 12.5px; color: #0F2958; margin: 0; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 5px;" onclick="toggleWinCalendar('detailedWinCalBox', event)">
-                            <svg class="ui-ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#1D4ED8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
-                            <span>Lịch Ngày Đang Chọn (<span id="detailedSelectedCount">Tất cả</span>) ▾</span>
+                        <label id="lblDetailedWinCalToggle" style="font-size: 15px; color: #0F2958; margin: 0; font-weight: 800; cursor: pointer; display: inline-flex; align-items: center; gap: 6px;" onclick="toggleWinCalendar('detailedWinCalBox', event)">
+                            <svg class="ui-ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1D4ED8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                            <span>Lịch Ngày Đang Chọn (<span id="detailedSelectedCount" style="color: #DC2626; font-weight: 800;">Tất cả</span>) ▾</span>
                         </label>
-                        <button id="btnDetailedWinCalToggle" class="secondary" style="padding: 2px 10px; font-size: 11.5px; height: 26px;" onclick="toggleWinCalendar('detailedWinCalBox', event)">Đổi ngày</button>
+                        <button id="btnDetailedWinCalToggle" class="success summary-filter-action-btn" onclick="toggleWinCalendar('detailedWinCalBox', event)">ĐỔI NGÀY</button>
                     </div>
 
                     <div id="detailedWinCalBox" class="win-calendar-box" style="display: none;">
@@ -5557,11 +5633,19 @@ H. Nam Trực: 400_449`
         block.classList.toggle('is-expanded', box.style.display === 'block');
     }
 
+    function syncDetailedDateFilterExpanded() {
+        const block = document.getElementById('detailedDatePickerContainer');
+        const box = document.getElementById('detailedWinCalBox');
+        if (!block || !box) return;
+        block.classList.toggle('is-expanded', box.style.display === 'block');
+    }
+
     window.toggleWinCalendar = function(boxId, event) {
         if (event) event.stopPropagation();
         const box = document.getElementById(boxId);
         if (box) box.style.display = (box.style.display === 'none' || !box.style.display) ? 'block' : 'none';
         if (boxId === 'winCalendarBox') syncSummaryDateFilterExpanded();
+        if (boxId === 'detailedWinCalBox') syncDetailedDateFilterExpanded();
     };
 
     document.addEventListener('click', function(e) {
@@ -5573,7 +5657,12 @@ H. Nam Trực: 400_449`
             cal1.style.display = 'none';
             syncSummaryDateFilterExpanded();
         }
-        if (cal2 && cal2.style.display === 'block' && !cal2.contains(e.target) && e.target.id !== 'btnDetailedWinCalToggle' && e.target.id !== 'lblDetailedWinCalToggle') cal2.style.display = 'none';
+        const lbl2 = document.getElementById('lblDetailedWinCalToggle');
+        const btn2 = document.getElementById('btnDetailedWinCalToggle');
+        if (cal2 && cal2.style.display === 'block' && !cal2.contains(e.target) && !(btn2 && btn2.contains(e.target)) && !(lbl2 && lbl2.contains(e.target))) {
+            cal2.style.display = 'none';
+            syncDetailedDateFilterExpanded();
+        }
     });
 
     window.navWinCalendar = function(dir, type, event) {
@@ -6703,21 +6792,36 @@ H. Nam Trực: 400_449`
             });
         }
         
+        DOM.detailedDatePickerContainer.style.display = 'block';
         if (!baseId || availableDates.size === 0) {
-            DOM.detailedDatePickerContainer.style.display = 'none';
+            currentSearchAgentCode = '';
+            if (globalAllDates.length > 0) {
+                currentSearchAllDates = [...globalAllDates];
+                const validGlobal = currentSearchSelectedDates.filter(d => currentSearchAllDates.includes(d));
+                if (validGlobal.length === 0) {
+                    currentSearchSelectedDates = globalSelectedDates.length > 0 ? [...globalSelectedDates] : [...currentSearchAllDates];
+                }
+                renderDetailedWinCalendar();
+            }
             return;
         }
 
-        DOM.detailedDatePickerContainer.style.display = 'block';
         currentSearchAllDates = globalAllDates.length > 0 ? [...globalAllDates] : Array.from(availableDates).sort();
         currentSearchAgentCode = baseId;
-        
-        currentSearchSelectedDates = globalSelectedDates.length > 0 ? [...globalSelectedDates] : [...currentSearchAllDates];
-        
+
+        const validExisting = currentSearchSelectedDates.filter(d => currentSearchAllDates.includes(d));
+        if (validExisting.length > 0) {
+            currentSearchSelectedDates = validExisting;
+        } else {
+            currentSearchSelectedDates = globalSelectedDates.length > 0 ? [...globalSelectedDates] : [...currentSearchAllDates];
+        }
+
         const lastDate = currentSearchAllDates[currentSearchAllDates.length - 1];
-        const p = lastDate.split('-');
-        detailedCalView.month = parseInt(p[1], 10);
-        detailedCalView.year = parseInt(p[0], 10);
+        if (lastDate) {
+            const p = lastDate.split('-');
+            detailedCalView.month = parseInt(p[1], 10);
+            detailedCalView.year = parseInt(p[0], 10);
+        }
         renderDetailedWinCalendar();
     });
 
@@ -7212,6 +7316,79 @@ H. Nam Trực: 400_449`
         return { rev, datesSet };
     }
 
+    function resolveAgentManagerLabel(agentCode) {
+        const rawCode = String(agentCode || '').trim();
+        if (!rawCode) return '';
+        const baseStr = typeof getBaseId === 'function'
+            ? String(getBaseId(rawCode) || '').trim()
+            : rawCode.replace(/\D/g, '');
+        const agentNum = parseInt(baseStr.replace(/\D/g, ''), 10);
+
+        const cleanUnitDisplayName = (raw) => String(raw || '').replace(/\s*\(Doanh\s*s[ốo]\)\s*$/i, '').trim();
+        const classifyManagerTier = (rawName) => {
+            const n = cleanUnitDisplayName(rawName);
+            if (!n) return 0;
+            const low = n.toLowerCase();
+            // Tier 1: Đơn vị quản lý (Chi nhánh, Huyện, Thành phố, Phòng, Công ty, Khu vực...)
+            if (/^(chi\s*nh[aá]nh|cn\s|h\.\s*|huy[ệe]n\b|tp\.?\s*|th[àa]nh\s*ph[ốo]\b|ph[òo]ng\b|c[ôo]ng\s*ty\b|[đd][ơo]n\s*v[ịi]\b|khu\s*v[ựư]c\b|t[ấa]t\s*c[ảa]\b)/i.test(low)) {
+                return 1;
+            }
+            // Tier 2: Tổ phụ trách (Tổ ..., Đội ..., Nhóm ...)
+            if (/^(t[ổo]\s*\d+|t[ổo]\b|[đd][ộo]i\b|nh[óo]m\b)/i.test(low)) {
+                return 2;
+            }
+            // Tier 3: Cán bộ chuyên quản (VD: "Dũng tổ 6 - CN Bắc", "Huyền tổ 4", tên cán bộ...)
+            return 3;
+        };
+
+        const candidates = [];
+
+        // 1. Kiểm tra danh bạ đại lý (nếu đã gán trực tiếp trong Danh sách Đại lý)
+        if (typeof agentDirectoryList !== 'undefined' && Array.isArray(agentDirectoryList)) {
+            const ag = agentDirectoryList.find(item => item && item.ma_dl && String(typeof getBaseId === 'function' ? getBaseId(item.ma_dl) : item.ma_dl).trim() === baseStr);
+            if (ag && ag.don_vi_quan_ly && String(ag.don_vi_quan_ly).trim()) {
+                const name = cleanUnitDisplayName(ag.don_vi_quan_ly);
+                const tier = classifyManagerTier(name);
+                if (tier > 0) candidates.push({ name, tier, span: 1, explicit: 1 });
+            }
+        }
+
+        // 2. Kiểm tra cấu hình phân cấp đơn vị (unitHierarchyList, nếu có)
+        if (!isNaN(agentNum) && typeof unitHierarchyList !== 'undefined' && Array.isArray(unitHierarchyList) && typeof parseRulesString === 'function') {
+            unitHierarchyList.forEach(u => {
+                if (!u || !u.name || !u.rules) return;
+                const rArr = parseRulesString(u.rules);
+                if (rArr.some(r => agentNum >= r.min && agentNum <= r.max)) {
+                    const name = cleanUnitDisplayName(u.name);
+                    const tier = classifyManagerTier(name);
+                    const span = rArr.reduce((acc, r) => acc + Math.max(1, (r.max - r.min + 1)), 0);
+                    if (tier > 0) candidates.push({ name, tier, span, explicit: 0 });
+                }
+            });
+        }
+
+        // 3. Kiểm tra cấu hình Đơn vị / Tổ / Cán bộ từ config_donvi (regionDefinitions)
+        if (!isNaN(agentNum) && typeof regionDefinitions !== 'undefined' && regionDefinitions) {
+            for (const [unitName, rules] of Object.entries(regionDefinitions)) {
+                if (!Array.isArray(rules) || rules.length === 0) continue;
+                if (rules.some(r => agentNum >= r.min && agentNum <= r.max)) {
+                    const name = cleanUnitDisplayName(unitName);
+                    const tier = classifyManagerTier(name);
+                    const span = rules.reduce((acc, r) => acc + Math.max(1, (r.max - r.min + 1)), 0);
+                    if (tier > 0) candidates.push({ name, tier, span, explicit: 0 });
+                }
+            }
+        }
+
+        if (candidates.length === 0) return '';
+        candidates.sort((a, b) => {
+            if (b.tier !== a.tier) return b.tier - a.tier;
+            if (b.explicit !== a.explicit) return b.explicit - a.explicit;
+            return a.span - b.span;
+        });
+        return candidates[0].name;
+    }
+
     window.updateDetailedAgentAvgBox = function() {
         const box = document.getElementById('detailedAgentAvgBox');
         if (!box) return;
@@ -7265,8 +7442,13 @@ H. Nam Trực: 400_449`
         }
 
         const agentLabel = escapeHTML([...state.accountCodes].join(', ') || state.currentSoSo);
+        const managerLabelRaw = resolveAgentManagerLabel(state.currentSoSo);
+        const managerLabelHtml = managerLabelRaw
+            ? ` <span style="color:#0F2958; font-weight:800;">- ${escapeHTML(managerLabelRaw)}</span>`
+            : '';
+        const titleTooltip = managerLabelRaw ? `${agentLabel} - ${escapeHTML(managerLabelRaw)}` : agentLabel;
         box.innerHTML = `
-            <div class="detailed-avg-title" title="Đại lý: ${agentLabel}">📊 BQ Doanh số • <span style="color:#c42b1c; font-weight:900; font-size:14px;">${agentLabel}</span></div>
+            <div class="detailed-avg-title" title="Đại lý: ${titleTooltip}">📊 BQ Doanh số • <span style="color:#c42b1c; font-weight:900; font-size:14px;">${agentLabel}</span>${managerLabelHtml}</div>
             <div class="detailed-avg-cards">
                 <div class="detailed-avg-card avg-day">
                     <div class="detailed-avg-label">📅 BQ Đợt (${dayDays}N)</div>
