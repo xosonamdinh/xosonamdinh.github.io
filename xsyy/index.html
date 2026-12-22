@@ -14,7 +14,7 @@
     <link rel="apple-touch-icon" href="icon-192.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Tinos:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
 
 
     <!-- xlsx-js-style & html2canvas được tải động (lazy-load) khi cần xuất Excel / chụp ảnh -->
@@ -58,7 +58,7 @@
         }
 
         body {
-            font-family: 'Be Vietnam Pro', 'Segoe UI', -apple-system, BlinkMacSystemFont, Tahoma, Arial, sans-serif;
+            font-family: 'Tinos', "Times New Roman", Times, serif;
             margin: 0; padding: 12px;
             background-color: var(--body-bg); color: var(--text-color);
             font-size: 13px; line-height: 1.45;
@@ -1205,7 +1205,7 @@
         .agent-dir-formal-container {
             background: #ffffff;
             padding: 8px 4px;
-            font-family: "Times New Roman", Times, serif;
+            font-family: 'Tinos', "Times New Roman", Times, serif;
             color: #000000;
         }
         
@@ -1293,7 +1293,7 @@
             border-collapse: separate !important;
             border-spacing: 0 !important;
             border: 1px solid #000000 !important;
-            font-family: "Times New Roman", Times, serif;
+            font-family: 'Tinos', "Times New Roman", Times, serif;
             font-size: 13px;
             color: #000000;
             background: #ffffff;
@@ -1458,7 +1458,7 @@
                 @bottom-left { content: ""; }
                 @bottom-center {
                     content: "Trang " counter(page) " / " counter(pages);
-                    font-family: Tahoma, Arial, sans-serif;
+                    font-family: 'Tinos', "Times New Roman", Times, serif;
                     font-size: 9.5pt;
                     font-weight: 600;
                     color: #334155;
@@ -1526,7 +1526,7 @@
                 min-height: 0 !important;
                 border: none !important;
                 box-shadow: none !important;
-                font-family: "Times New Roman", Times, serif !important;
+                font-family: 'Tinos', "Times New Roman", Times, serif !important;
             }
             body.printing-agent-dir .agent-dir-formal-header {
                 display: flex !important;
@@ -3273,7 +3273,7 @@
 
     <!-- MODAL THÊM / SỬA THÔNG TIN ĐẠI LÝ -->
     <div id="agentDirEditModal" class="modal-overlay" style="display: none; z-index: 10005;" onclick="if(event.target===this) closeAgentDirEditModal()">
-        <div class="auth-modal-card" style="max-width: 650px; width: 96%; max-height: 90vh; overflow-y: auto; text-align: left; background: #ffffff; border: 2px solid #000000; padding: 18px; font-family:'Times New Roman',Times,serif;" onclick="event.stopPropagation()">
+        <div class="auth-modal-card" style="max-width: 650px; width: 96%; max-height: 90vh; overflow-y: auto; text-align: left; background: #ffffff; border: 2px solid #000000; padding: 18px; font-family: 'Tinos', 'Times New Roman', Times, serif;" onclick="event.stopPropagation()">
             <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1.5px solid #000000; padding-bottom: 8px; margin-bottom: 12px;">
                 <h3 id="agentDirModalTitle" style="margin: 0; font-size: 17px; font-weight: bold; color: #000000; text-transform: uppercase;">➕ Thêm / Cập Nhật Đại Lý</h3>
                 <button type="button" onclick="closeAgentDirEditModal()" style="border: 1px solid #94a3b8; background: #f1f5f9; font-size: 16px; width: 26px; height: 26px; padding: 0; cursor: pointer;">&times;</button>
@@ -15414,7 +15414,7 @@
             styleTag.id = 'dynamicPrintLandscapeStyle';
             document.head.appendChild(styleTag);
         }
-        styleTag.textContent = '@media print { @page { size: A4 landscape !important; margin: 8mm 10mm 12mm 10mm !important; @top-left { content: ""; } @top-center { content: ""; } @top-right { content: ""; } @bottom-left { content: ""; } @bottom-center { content: "Trang " counter(page) " / " counter(pages); font-family: Tahoma, Arial, sans-serif; font-size: 9.5pt; font-weight: 600; color: #334155; } @bottom-right { content: ""; } } }';
+        styleTag.textContent = '@media print { @page { size: A4 landscape !important; margin: 8mm 10mm 12mm 10mm !important; @top-left { content: ""; } @top-center { content: ""; } @top-right { content: ""; } @bottom-left { content: ""; } @bottom-center { content: "Trang " counter(page) " / " counter(pages); font-family: \'Tinos\', "Times New Roman", Times, serif; font-size: 9.5pt; font-weight: 600; color: #334155; } @bottom-right { content: ""; } } }';
         
         document.body.classList.add('printing-agent-dir');
         window.print();
